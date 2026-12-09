@@ -8,7 +8,7 @@ export const team: Founder[] = [
     initials: 'MB',
     photo: '/assets/img/mitch-boraski.webp',
     linkedin: LINKS.mitchLinkedin,
-    bio: "Mitch has sold $78M+ in luxury residential real estate, so he knows how teams actually run. Before real estate, he bought, built and sold a food franchise: 2 locations, 32 employees, $2M+ in revenue. He leads sales and client relationships and is on every client call.",
+    bio: "Mitch has sold $78M+ in luxury residential real estate, so he knows how teams actually run. Before real estate, he ran a full buy, build and exit with a national healthy food franchise, taking its first Class A metro market from zero to $2M+ in sales and 32 employees. He leads sales and client relationships and is on every client call.",
     short: "Co-founder of Deepvine.AI. Deepvine is an AI managed service for real estate teams: we connect your CRM, lead sources and data, then deliver the work, from leadership reports to content and lead follow-up.",
   },
   {

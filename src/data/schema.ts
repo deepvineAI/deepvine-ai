@@ -58,7 +58,7 @@ export const mitch = {
   url: `${SITE}/about/`,
   image: `${SITE}/assets/img/mitch-boraski.webp`,
   sameAs: [LINKS.mitchLinkedin],
-  description: 'Co-founder of Deepvine.AI, leading sales and client relationships. Luxury residential real estate agent with $78M+ in sales, and former owner of a food franchise he built and sold.',
+  description: 'Co-founder of Deepvine.AI, leading sales and client relationships. Luxury residential real estate agent with $78M+ in sales. Previously bought, built and exited the first Class A metro market of a national healthy food franchise.',
   knowsAbout: ['real estate team operations', 'luxury residential real estate', 'lead generation and follow-up', 'franchise operations'],
 };
 
