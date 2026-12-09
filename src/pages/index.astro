@@ -80,17 +80,17 @@ const faq = [
   graph={[organization, ...persons, website, webPage({ path: '/', name: title, description, image: og }), faqPage('/', faq)]}
   preloadHero
 >
-  <section class="hero">
+  <section class="hero hero--home">
     <div class="container hero__inner">
       <div class="hero__copy">
         <div class="hero__stage">
           <img class="hero__bg" src="/assets/img/hero-desk.webp" width="1672" height="941" alt="" fetchpriority="high">
           <div class="hero__title">
             <p class="eyebrow">AI managed services for real estate teams</p>
-            <h1>Your team's AI department.<br>We run it, you get the results.</h1>
+            <h1>Your team's AI <br class="hero__br-m">department.<br class="hero__br"> We run it, <br class="hero__br-m">you get the results.</h1>
           </div>
         </div>
-        <p class="lead">You built a team to sell homes, not to run software. Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up. AI does the heavy lifting. A founder is accountable for the result.</p>
+        <p class="lead"><span class="hero__more">You built a team to sell homes, not to run software. </span>Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up.<span class="hero__more"> AI does the heavy lifting. A founder is accountable for the result.</span></p>
         <ul class="pills" aria-label="What you get">
           <li class="pill"><Fragment set:html={check} />Built on your CRM</li>
           <li class="pill"><Fragment set:html={check} />Reports in under a minute</li>
@@ -311,6 +311,24 @@ const faq = [
     .pillars__grid .pillar{padding:0}
     .pillars__grid .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
     .result__grid{grid-template-columns:1fr;gap:36px}
+  }
+  .hero__br-m{display:none}
+  @media (max-width:960px){
+    .hero--home .hero__title .eyebrow{max-width:none}
+  }
+  /* Phones: headline gets the full width under the photo instead of half of it beside the device. */
+  @media (max-width:640px){
+    .hero--home .hero__stage{display:flex;flex-direction:column;height:auto;overflow:visible;margin-bottom:22px}
+    .hero--home .hero__title{position:static;transform:none;max-width:none;padding:26px var(--gutter) 20px}
+    .hero--home .hero__title .eyebrow{max-width:none;font-size:11px;letter-spacing:.14em;line-height:1.5;margin-bottom:12px}
+    .hero--home .hero__title h1{font-size:clamp(27px,7.8vw,34px);line-height:1.14}
+    .hero--home .hero__br{display:none}
+    .hero--home .hero__br-m{display:inline}
+    .hero--home .hero__bg{position:static;height:clamp(180px,52vw,250px);object-position:84% 100%}
+    .hero--home .hero__more{display:none}
+    .hero--home .lead{margin-bottom:22px}
+    .hero--home .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+    .hero--home .pill{padding:9px 10px 9px 9px}
   }
   @media (max-width:760px){
     .stats__grid{grid-template-columns:1fr}
