@@ -1,48 +1,257 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Pillars from '../components/Pillars.astro';
-import VideoSection from '../components/VideoSection.astro';
-import MemoryLayer from '../components/MemoryLayer.astro';
-import Difference from '../components/Difference.astro';
-import SecurityRow from '../components/SecurityRow.astro';
-import BuiltFor from '../components/BuiltFor.astro';
+import Founders from '../components/Founders.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { organization, persons, website, webPage, faqPage, demoVideo, SITE } from '../data/schema';
+import { organization, persons, website, webPage, faqPage, SITE, CALENDLY } from '../data/schema';
 
-const title = 'Private AI Memory Your Firm Owns | Deepvine.AI';
-const description = 'Private AI memory your firm owns: years of history backfilled, updated daily, answerable in Slack with sources. For law firms, RIAs, and CPA firms.';
+const title = 'AI Managed Services for Real Estate Teams | Deepvine.AI';
+const description = "Your team's AI department, run for you. Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up.";
 const og = `${SITE}/og/home.jpg`;
 
+const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1f4a32"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const phases = [
+  {
+    n: 'Phase 1',
+    name: 'Team Brain',
+    line: 'Know your numbers in a minute, not a month.',
+    points: [
+      'Your CRM, lead source reports, recruiting and inventory connected in one place',
+      'Ask it anything in Slack and get the answer with the source',
+      'Leadership reports that took 5 to 10 hours now run in under a minute',
+      'See which leads were never called and which ones dropped',
+    ],
+    price: '$10,000',
+    monthly: '$2,000/mo',
+  },
+  {
+    n: 'Phase 2',
+    name: 'Lead Engine',
+    line: 'Film once a month. Show up everywhere.',
+    points: [
+      'AI picks the topics your market is searching for',
+      'You film for 90 minutes. We turn it into about 400 videos with copy',
+      'Seller, buyer and agent recruiting funnels with landing pages',
+      'Commenters get followed up by DM and land in your CRM. You approve in Slack',
+    ],
+    price: '$6,500',
+    monthly: '$1,500/mo',
+  },
+  {
+    n: 'Phase 3',
+    name: 'Full Marketing',
+    line: 'One system running all of your online marketing.',
+    points: [
+      'SEO, plus showing up in ChatGPT and AI search answers',
+      'Social media and online ads',
+      'Run from the same Team Brain',
+      'Measured against your CRM, not vanity metrics',
+    ],
+    price: '',
+    monthly: 'Scoped after Phase 2',
+  },
+];
+
+const steps = [
+  { n: '1', title: 'Map how your team runs', text: 'A founder sits down with you and maps your lead sources, your CRM and where time and leads leak.' },
+  { n: '2', title: 'Build on your tools', text: 'We connect what you already use. No new CRM. We pick the right AI for each job, so you are never locked into one provider.' },
+  { n: '3', title: 'Deliver the work', text: 'Reports, videos and follow-up, delivered. You approve in Slack. You do not operate software.' },
+  { n: '4', title: 'Improve every month', text: 'The system learns what converts and steers next month. We monitor it, fix it and report on it.' },
+];
+
 const faq = [
-  { q: 'What is Deepvine.AI?', a: 'Deepvine.AI is a private AI memory layer for professional firms. It connects to the systems a firm already uses (document management, email, Slack, CRM, finance tools), backfills years of history, keeps it updated daily, and answers questions in Slack with source-backed citations. It runs on infrastructure the firm controls and works with any AI model.' },
-  { q: 'Does our data ever leave our environment?', a: 'No. Deepvine.AI is deployed inside your own environment, in a private cloud or on-premise. Your documents and prompts stay under your control, and they are never used to train shared models.' },
-  { q: 'Which AI models does it work with?', a: 'Any of them. Deepvine.AI is the memory layer, not the model. Run the model you prefer today and swap it later without losing a day of history, because the memory belongs to you rather than to a vendor.' },
-  { q: 'How is this different from ChatGPT or Claude with memory built in?', a: 'Those memories are thin, per-user, and stored on the vendor\'s servers. Deepvine.AI\'s memory is company-wide, spans years of history, survives staff turnover, and sits where you control it. That is the difference between a feature and a compounding asset.' },
-  { q: 'How long does deployment take?', a: 'Connection and the initial backfill are typically measured in weeks, not months. After that, daily diffs keep the knowledge base current and Deepvine.AI handles the maintenance, so your team is never responsible for operating the system.' },
-  { q: 'Who is Deepvine.AI built for?', a: 'Law firms, RIAs, CPA firms, real estate brokerages, and community association managers: document-dense firms of roughly 10 to 75 professionals whose institutional memory is concentrated in a few people.' },
-  { q: 'What does it cost?', a: 'Pricing depends on firm size, the systems being connected, and the depth of historical backfill, so it is scoped on a call rather than listed as a single number. Engagements are structured as a managed service that includes deployment, maintenance, and updates.' },
-  { q: 'What happens if we stop working with Deepvine.AI?', a: 'You keep everything. The knowledge base lives in your environment from day one, so ending the engagement means Deepvine.AI stops managing the system, not that your firm\'s memory leaves with a vendor.' },
+  { q: 'Do we have to switch CRMs?', a: 'No. We build on the CRM you already use, along with Slack and your shared drive. Your agents keep working the way they do today.' },
+  { q: 'What do we actually have to do?', a: 'Give us access, approve things in Slack, and for the Lead Engine, film for 90 minutes once a month. We do the rest.' },
+  { q: 'What does it cost?', a: 'Each phase has a one-time setup fee and a monthly managed-service fee on a 12-month agreement. The Team Brain starts at $10,000 setup plus $2,000 a month. The Lead Engine starts at $6,500 setup plus $1,500 a month. Full Marketing is scoped after Phase 2.' },
+  { q: 'Which AI do you use?', a: 'Whatever fits the job: OpenAI, Claude, Gemini or open-source models. When a better one ships, we swap it in. You are never locked into a single AI company.' },
+  { q: 'Is our data safe?', a: 'Yes. Your data stays in systems your team controls and is never used to train public AI models. If you ever stop working with us, you keep everything.' },
+  { q: 'Do you work with commercial real estate?', a: 'Yes. We are working with a commercial broker today. Book a call and we will walk through what fits your business.' },
 ];
 ---
 <Base
   title={title}
   description={description}
   path="/"
-  ogTitle="Own your memory. Watch it compound. | Deepvine.AI"
-  ogDescription="Company memory, privately owned. Years of history backfilled, updated daily, answerable in Slack with sources. Runs where you control it and works with any model."
+  ogTitle="Your team's AI department. We run it, you get the results. | Deepvine.AI"
+  ogDescription={description}
   ogImage={og}
-  graph={[organization, ...persons, website, webPage({ path: '/', name: title, description, image: og }), demoVideo, faqPage('/', faq)]}
+  graph={[organization, ...persons, website, webPage({ path: '/', name: title, description, image: og }), faqPage('/', faq)]}
   preloadHero
 >
-  <Hero />
-  <Pillars />
-  <VideoSection />
-  <MemoryLayer />
-  <Difference />
-  <SecurityRow />
-  <BuiltFor />
-  <Faq items={faq} heading="Straight answers." lead="The questions firms ask before a first call, answered the way we answer them on the call." />
-  <CtaBand />
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <div class="hero__stage">
+          <img class="hero__bg" src="/assets/img/hero-desk.webp" width="1672" height="941" alt="" fetchpriority="high">
+          <div class="hero__title">
+            <p class="eyebrow">AI managed services for real estate teams</p>
+            <h1>Your team's AI department.<br>We run it, you get the results.</h1>
+          </div>
+        </div>
+        <p class="lead">You built a team to sell homes, not to run software. Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up. AI does the heavy lifting. A founder is accountable for the result.</p>
+        <ul class="pills" aria-label="What you get">
+          <li class="pill"><Fragment set:html={check} />Built on your CRM</li>
+          <li class="pill"><Fragment set:html={check} />Reports in under a minute</li>
+          <li class="pill"><Fragment set:html={check} />About 400 videos a month</li>
+          <li class="pill"><Fragment set:html={check} />Founder-led</li>
+        </ul>
+        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener">Book a call <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Results">
+    <div class="container stats__grid">
+      <div class="stat"><strong>5 to 10 hrs → 1 min</strong><span>Monthly leadership reports, now on demand</span></div>
+      <div class="stat"><strong>90 min → 400 videos</strong><span>One filming session a month</span></div>
+      <div class="stat"><strong>50+ agents · $2B+</strong><span>Our first client. Signed, then expanded</span></div>
+    </div>
+  </section>
+
+  <section class="pillars" aria-label="The problem">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Teams are run by top producers, not operators.</h2>
+      </div>
+      <div class="pillars__grid">
+        <div class="pillar">
+          <h3>You buy leads you can't work.</h3>
+          <p>Zillow, Realtor.com, Google and social leads come in faster than your agents follow up. In a 2026 study of 2,198 online inquiries, 68% got no response within 24 hours.</p>
+        </div>
+        <div class="pillar">
+          <h3>Your content isn't connected to anything.</h3>
+          <p>Posts go out. Comments come in. Nobody moves those people into a conversation or into your CRM.</p>
+        </div>
+        <div class="pillar">
+          <h3>Your reports are built by hand.</h3>
+          <p>You run a multi-million-dollar team on numbers someone pulls together once a month. By the time you see a problem, it's a month old.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phases" id="phases">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">What we do</p>
+        <h2>One system. Three phases. Start with the first.</h2>
+        <p class="lead">We don't sell you AI tools. We deliver the work. Each phase builds on the last, and every phase runs on your own data.</p>
+      </div>
+      <div class="phases__grid">
+        {phases.map((p) => (
+          <article class="phase">
+            <p class="phase__n">{p.n}</p>
+            <h3>{p.name}</h3>
+            <p class="phase__line">{p.line}</p>
+            <ul class="phase__list">
+              {p.points.map((pt) => <li><Fragment set:html={check} />{pt}</li>)}
+            </ul>
+            <div class="phase__price">
+              {p.price ? (
+                <><span class="phase__from">Starting at</span><strong>{p.price}</strong><span class="phase__terms">setup + {p.monthly}</span></>
+              ) : (
+                <span class="phase__terms phase__terms--solo">{p.monthly}</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="phases__note">Managed service on a 12-month agreement. Setup and monthly fees are per phase.</p>
+    </div>
+  </section>
+
+  <section class="result" id="results">
+    <div class="container result__grid">
+      <div>
+        <p class="eyebrow result__eyebrow">Client results</p>
+        <h2>A 50+ agent mega team.<br>$2B+ in lifetime sales.</h2>
+        <p class="result__lead">They started with the Team Brain. Leadership reports that used to take a day each month now run in under a minute, whenever the owner asks. Then they signed on for the Lead Engine.</p>
+      </div>
+      <ul class="result__list">
+        <li><strong>Phase 1: Delivered</strong><span>CRM, lead source reports and team data connected, answering leadership in Slack.</span></li>
+        <li><strong>Phase 2: Launching</strong><span>One 90-minute filming session a month, turned into about 400 pieces of content with follow-up into the CRM.</span></li>
+        <li><strong>Next: Every agent</strong><span>The owner asked us to bring AI into every part of the business, starting with a rollout to the full team.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>We build it around your team. Then we run it.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li class="step"><span class="step__n">{s.n}</span><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Founders
+    eyebrow="Who you'll work with"
+    heading="Built by real estate operators."
+    lead="Two founders. No sales team. The people who scope your system are the people accountable for it."
+    bios={{
+      'Mitch Boraski': "Mitch has sold $78M+ in luxury residential real estate, so he knows how teams actually run. Before real estate, he bought, built and sold a food franchise: 2 locations, 32 employees, $2M+ in revenue. He leads sales and client relationships and is on every client call.",
+      'Adam Kerr': "Adam founded Nativ, a commercial real estate software platform. He bootstrapped it to $1M in annual revenue and sold it to Built. He designs and builds every client's AI system.",
+    }}
+  />
+
+  <Faq items={faq} heading="Straight answers." lead="What team owners ask before the first call." />
+
+  <CtaBand
+    heading="Stop running your team on spreadsheets."
+    sub="Book 30 minutes with a founder. We'll map where your team is leaking time and leads, and tell you which phase pays back first."
+    label="Book a call"
+    caption=""
+  />
 </Base>
+
+<style is:global>
+  .pillars .sec-head{margin-bottom:48px}
+  .pillars__grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .pillar h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
+
+  .phases{background:var(--band);border-top:1px solid var(--line);padding:96px 0 100px}
+  .phases__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .phase{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px 28px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,16,16,.04)}
+  .phase__n{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-tint);margin-bottom:10px}
+  .phase h3{font-size:28px;letter-spacing:-.03em;margin-bottom:8px}
+  .phase__line{font-size:16px;color:var(--ink-2);margin-bottom:22px}
+  .phase__list{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+  .phase__list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--muted)}
+  .phase__list svg{flex:none;width:16px;height:16px;margin-top:3px}
+  .phase__price{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+  .phase__from{width:100%;font-size:12.5px;color:var(--subtle);text-transform:uppercase;letter-spacing:.1em}
+  .phase__price strong{font-size:30px;font-weight:600;letter-spacing:-.03em}
+  .phase__terms{font-size:14.5px;color:var(--muted)}
+  .phase__terms--solo{font-size:16px;color:var(--ink-2);font-weight:500;padding:8px 0}
+  .phases__note{margin-top:22px;font-size:14.5px;color:var(--muted)}
+
+  .result{background:var(--green-900);color:#fff;padding:96px 0}
+  .result__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .result__eyebrow{color:#7fd39a}
+  .result h2{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.03em;line-height:1.12;margin-bottom:22px;color:#fff}
+  .result__lead{font-size:17.5px;line-height:1.6;color:#c9d3cb}
+  .result__list{list-style:none;display:grid;gap:14px}
+  .result__list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 22px}
+  .result__list strong{display:block;font-size:16.5px;margin-bottom:6px;color:#fff}
+  .result__list span{font-size:15px;line-height:1.55;color:#c9d3cb}
+
+  .how{background:var(--white);padding:96px 0 100px}
+  .step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+
+  @media (max-width:960px){
+    .pillars__grid,.phases__grid{grid-template-columns:1fr}
+    .pillars__grid .pillar{padding:0}
+    .pillars__grid .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
+    .result__grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:760px){
+    .stats__grid{grid-template-columns:1fr}
+    .stats .stat{padding:14px 0}
+    .stats .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
