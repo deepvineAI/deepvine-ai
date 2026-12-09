@@ -17,10 +17,10 @@ const phases = [
     name: 'Team Brain',
     line: 'Know your numbers in a minute, not a month.',
     points: [
+      'Every lead you paid for, tracked: who got called, who didn\'t, who dropped',
       'Your CRM, lead source reports, recruiting and inventory connected in one place',
-      'Ask it anything in Slack and get the answer with the source',
       'Leadership reports that took 5 to 10 hours now run in under a minute',
-      'See which leads were never called and which ones dropped',
+      'Ask it anything in Slack and get the answer with the source',
     ],
     price: '$10,000',
     monthly: '$2,000/mo',
@@ -52,6 +52,13 @@ const phases = [
     monthly: 'Scoped after Phase 2',
   },
 ];
+
+// Lead spend calculator defaults (server-rendered; the script below recalculates on input).
+const L = { spend: 15000, cpl: 50, gci: 11250 };
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const leadsYr = (L.spend * 12) / L.cpl;
+const atRate = (r: number) => leadsYr * r * L.gci;
+const perPoint = atRate(0.01);
 
 const steps = [
   { n: '1', title: 'Map how your team runs', text: 'A founder sits down with you and maps your lead sources, your CRM and where time and leads leak.' },
@@ -118,7 +125,7 @@ const faq = [
       <div class="pillars__grid">
         <div class="pillar">
           <h3>You buy leads you can't work.</h3>
-          <p>Zillow, Realtor.com, Google and social leads come in faster than your agents follow up. In a 2026 study of 2,198 online inquiries, 68% got no response within 24 hours.</p>
+          <p>More than a third of teams with 6+ agents spend $5,000 or more a month on leads. Then 68% of online inquiries get no reply within 24 hours, and only 10% hear from an agent within the hour.</p>
         </div>
         <div class="pillar">
           <h3>Your content isn't connected to anything.</h3>
@@ -129,6 +136,51 @@ const faq = [
           <p>You run a multi-million-dollar team on numbers someone pulls together once a month. By the time you see a problem, it's a month old.</p>
         </div>
       </div>
+      <p class="srcline">Sources: 2024 Teams Report (RealScout, Tom Ferry, T3 Sixty), survey of 350 team leaders; Pied Piper 2026 Lead Handling Effectiveness Study, 2,198 inquiries across 21 brokerage brands.</p>
+    </div>
+  </section>
+
+  <section class="leadmath" id="lead-math">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">The math</p>
+        <h2>What your lead spend is really worth.</h2>
+        <p class="lead">Industry estimates put purchased-lead conversion at 1 to 3%. You don't need more leads. You need more of the ones you already paid for to close.</p>
+      </div>
+      <div class="calc" data-leadcalc>
+        <div class="calc__inputs">
+          <label class="calc__field">
+            <span class="calc__label">Monthly lead spend <output data-out="spend">{usd(L.spend)}</output></span>
+            <input type="range" min="2500" max="100000" step="500" value={L.spend} data-in="spend" aria-label="Monthly lead spend">
+            <span class="calc__scale"><span>$2,500</span><span>$100,000</span></span>
+          </label>
+          <label class="calc__field">
+            <span class="calc__label">Average cost per lead <output data-out="cpl">{usd(L.cpl)}</output></span>
+            <input type="range" min="10" max="200" step="5" value={L.cpl} data-in="cpl" aria-label="Average cost per lead">
+            <span class="calc__scale"><span>$10</span><span>$200</span></span>
+          </label>
+          <label class="calc__field">
+            <span class="calc__label">Average commission per closing <output data-out="gci">{usd(L.gci)}</output></span>
+            <input type="range" min="5000" max="30000" step="250" value={L.gci} data-in="gci" aria-label="Average commission per closing">
+            <span class="calc__scale"><span>$5,000</span><span>$30,000</span></span>
+          </label>
+          <p class="calc__punch" aria-live="polite"><span>Every 1% more of your leads that close is worth</span><strong data-out="point">{usd(perPoint)}</strong><span class="calc__punch-sub">a year in commission</span></p>
+        </div>
+        <div class="calc__results" aria-live="polite">
+          <div class="calc__cost">
+            <span class="calc__cap">You spend</span>
+            <strong data-out="annual">{usd(L.spend * 12)}<small> / year</small></strong>
+            <span class="calc__sub"><b data-out="leads">{Math.round(leadsYr).toLocaleString('en-US')}</b> leads a year</span>
+          </div>
+          <div class="calc__bars">
+            {[1, 2, 3].map((r) => (
+              <div class="calc__bar"><span>{r}% of leads close</span><b data-out={`r${r}`}>{usd(atRate(r / 100))}</b><i><em data-bar={`r${r}`} style={`width:${(r / 3) * 100}%`}></em></i></div>
+            ))}
+          </div>
+          <p class="calc__fine">Gross commission before agent splits, same leads and same spend. Illustrative only. Your lead sources and conversion will differ.</p>
+        </div>
+      </div>
+      <p class="leadmath__next">Phase 1 shows you exactly where your leads leak, by agent and by source. <a href="#phases">See the phases →</a></p>
     </div>
   </section>
 
@@ -209,7 +261,40 @@ const faq = [
   />
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-leadcalc]').forEach((root) => {
+    const $ = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+    const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+    const inputs = root.querySelectorAll<HTMLInputElement>('[data-in]');
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value);
+    const fill = (el: HTMLInputElement) => el.style.setProperty('--fill', `${((+el.value - +el.min) / (+el.max - +el.min)) * 100}%`);
+    const run = () => {
+      const spend = val('spend'), cpl = val('cpl'), gci = val('gci');
+      const leads = (spend * 12) / cpl;
+      $('[data-out="spend"]').textContent = usd(spend);
+      $('[data-out="cpl"]').textContent = usd(cpl);
+      $('[data-out="gci"]').textContent = usd(gci);
+      $('[data-out="annual"]').innerHTML = `${usd(spend * 12)}<small> / year</small>`;
+      $('[data-out="leads"]').textContent = Math.round(leads).toLocaleString('en-US');
+      $('[data-out="point"]').textContent = usd(leads * 0.01 * gci);
+      [1, 2, 3].forEach((r) => { $(`[data-out="r${r}"]`).textContent = usd(leads * (r / 100) * gci); });
+      inputs.forEach(fill);
+    };
+    inputs.forEach((el) => el.addEventListener('input', run));
+    run();
+  });
+</script>
+
 <style is:global>
+  .srcline{margin-top:40px;font-size:13px;line-height:1.5;color:var(--subtle);max-width:900px}
+  .leadmath{background:var(--white);border-top:1px solid var(--line);padding:96px 0 100px}
+  .leadmath .calc{margin:0}
+  .calc__punch-sub{font-size:14px!important;font-weight:500!important;margin-top:6px}
+  .calc__bars .calc__bar:last-child em{background:#7fd39a}
+  .calc__fine{font-size:13px;line-height:1.5;color:#9aa79e}
+  .calc__cost b{color:#fff;font-weight:600}
+  .leadmath__next{margin-top:22px;font-size:16px;color:var(--ink-2)}
+  .leadmath__next a{color:var(--green-700);font-weight:600}
   .pillars .sec-head{margin-bottom:48px}
   .pillars__grid{display:grid;grid-template-columns:repeat(3,1fr)}
   .pillar h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
