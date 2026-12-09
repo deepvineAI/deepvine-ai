@@ -1,48 +1,340 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Pillars from '../components/Pillars.astro';
-import VideoSection from '../components/VideoSection.astro';
-import MemoryLayer from '../components/MemoryLayer.astro';
-import Difference from '../components/Difference.astro';
-import SecurityRow from '../components/SecurityRow.astro';
-import BuiltFor from '../components/BuiltFor.astro';
+import Founders from '../components/Founders.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { organization, persons, website, webPage, faqPage, demoVideo, SITE } from '../data/schema';
+import { organization, persons, website, webPage, faqPage, SITE, CALENDLY } from '../data/schema';
 
-const title = 'Private AI Memory Your Firm Owns | Deepvine.AI';
-const description = 'Private AI memory your firm owns: years of history backfilled, updated daily, answerable in Slack with sources. For law firms, RIAs, and CPA firms.';
+const title = 'AI Managed Services for Real Estate Teams | Deepvine.AI';
+const description = "Your team's AI department, run for you. Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up.";
 const og = `${SITE}/og/home.jpg`;
 
+const check = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1f4a32"/><path d="m4.8 8.3 2.1 2.1 4.3-4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const phases = [
+  {
+    n: 'Phase 1',
+    name: 'Team Brain',
+    line: 'Know your numbers in a minute, not a month.',
+    points: [
+      'Every lead you paid for, tracked: who got called, who didn\'t, who dropped',
+      'Your CRM, lead source reports, recruiting and inventory connected in one place',
+      'Leadership reports that took 5 to 10 hours now run in under a minute',
+      'Ask it anything in Slack and get the answer with the source',
+    ],
+  },
+  {
+    n: 'Phase 2',
+    name: 'Lead Engine',
+    line: 'Film once a month. Show up everywhere.',
+    points: [
+      'AI picks the topics your market is searching for',
+      'You film for 90 minutes. We turn it into about 400 videos with copy',
+      'Seller, buyer and agent recruiting funnels with landing pages',
+      'Commenters get followed up by DM and land in your CRM. You approve in Slack',
+    ],
+  },
+  {
+    n: 'Phase 3',
+    name: 'Full Marketing',
+    line: 'One system running all of your online marketing.',
+    points: [
+      'SEO, plus showing up in ChatGPT and AI search answers',
+      'Social media and online ads',
+      'Run from the same Team Brain',
+      'Measured against your CRM, not vanity metrics',
+    ],
+  },
+];
+
+// Lead spend calculator defaults (server-rendered; the script below recalculates on input).
+const L = { spend: 15000, cpl: 50, gci: 11250 };
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const leadsYr = (L.spend * 12) / L.cpl;
+const atRate = (r: number) => leadsYr * r * L.gci;
+const perPoint = atRate(0.01);
+
+const steps = [
+  { n: '1', title: 'Map how your team runs', text: 'A founder sits down with you and maps your lead sources, your CRM and where time and leads leak.' },
+  { n: '2', title: 'Build on your tools', text: 'We connect what you already use. No new CRM. We pick the right AI for each job, so you are never locked into one provider.' },
+  { n: '3', title: 'Deliver the work', text: 'Reports, videos and follow-up, delivered. You approve in Slack. You do not operate software.' },
+  { n: '4', title: 'Improve every month', text: 'The system learns what converts and steers next month. We monitor it, fix it and report on it.' },
+];
+
 const faq = [
-  { q: 'What is Deepvine.AI?', a: 'Deepvine.AI is a private AI memory layer for professional firms. It connects to the systems a firm already uses (document management, email, Slack, CRM, finance tools), backfills years of history, keeps it updated daily, and answers questions in Slack with source-backed citations. It runs on infrastructure the firm controls and works with any AI model.' },
-  { q: 'Does our data ever leave our environment?', a: 'No. Deepvine.AI is deployed inside your own environment, in a private cloud or on-premise. Your documents and prompts stay under your control, and they are never used to train shared models.' },
-  { q: 'Which AI models does it work with?', a: 'Any of them. Deepvine.AI is the memory layer, not the model. Run the model you prefer today and swap it later without losing a day of history, because the memory belongs to you rather than to a vendor.' },
-  { q: 'How is this different from ChatGPT or Claude with memory built in?', a: 'Those memories are thin, per-user, and stored on the vendor\'s servers. Deepvine.AI\'s memory is company-wide, spans years of history, survives staff turnover, and sits where you control it. That is the difference between a feature and a compounding asset.' },
-  { q: 'How long does deployment take?', a: 'Connection and the initial backfill are typically measured in weeks, not months. After that, daily diffs keep the knowledge base current and Deepvine.AI handles the maintenance, so your team is never responsible for operating the system.' },
-  { q: 'Who is Deepvine.AI built for?', a: 'Law firms, RIAs, CPA firms, real estate brokerages, and community association managers: document-dense firms of roughly 10 to 75 professionals whose institutional memory is concentrated in a few people.' },
-  { q: 'What does it cost?', a: 'Pricing depends on firm size, the systems being connected, and the depth of historical backfill, so it is scoped on a call rather than listed as a single number. Engagements are structured as a managed service that includes deployment, maintenance, and updates.' },
-  { q: 'What happens if we stop working with Deepvine.AI?', a: 'You keep everything. The knowledge base lives in your environment from day one, so ending the engagement means Deepvine.AI stops managing the system, not that your firm\'s memory leaves with a vendor.' },
+  { q: 'Do we have to switch CRMs?', a: 'No. We build on the CRM you already use, along with Slack and your shared drive. Your agents keep working the way they do today.' },
+  { q: 'What do we actually have to do?', a: 'Give us access, approve things in Slack, and for the Lead Engine, film for 90 minutes once a month. We do the rest.' },
+  { q: 'What does it cost?', a: 'It depends on your team size, your systems and which phase you start with. Each phase has a one-time setup fee and a monthly managed-service fee. You get a number on the first call.' },
+  { q: 'Which AI do you use?', a: 'Whatever fits the job: OpenAI, Claude, Gemini or open-source models. When a better one ships, we swap it in. You are never locked into a single AI company.' },
+  { q: 'Is our data safe?', a: 'Yes. Your data stays in systems your team controls and is never used to train public AI models. If you ever stop working with us, you keep everything.' },
+  { q: 'Do you work with commercial real estate?', a: 'Yes. We are working with a commercial broker today. Book a call and we will walk through what fits your business.' },
 ];
 ---
 <Base
   title={title}
   description={description}
   path="/"
-  ogTitle="Own your memory. Watch it compound. | Deepvine.AI"
-  ogDescription="Company memory, privately owned. Years of history backfilled, updated daily, answerable in Slack with sources. Runs where you control it and works with any model."
+  ogTitle="Your team's AI department. We run it, you get the results. | Deepvine.AI"
+  ogDescription={description}
   ogImage={og}
-  graph={[organization, ...persons, website, webPage({ path: '/', name: title, description, image: og }), demoVideo, faqPage('/', faq)]}
+  graph={[organization, ...persons, website, webPage({ path: '/', name: title, description, image: og }), faqPage('/', faq)]}
   preloadHero
 >
-  <Hero />
-  <Pillars />
-  <VideoSection />
-  <MemoryLayer />
-  <Difference />
-  <SecurityRow />
-  <BuiltFor />
-  <Faq items={faq} heading="Straight answers." lead="The questions firms ask before a first call, answered the way we answer them on the call." />
-  <CtaBand />
+  <section class="hero hero--home">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <div class="hero__stage">
+          <img class="hero__bg" src="/assets/img/hero-desk.webp" width="1672" height="941" alt="" fetchpriority="high">
+          <div class="hero__title">
+            <p class="eyebrow">AI managed services for residential &amp; commercial real estate teams</p>
+            <h1>Your team's AI <br class="hero__br-m">department.<br class="hero__br"> We run it, <br class="hero__br-m">you get the results.</h1>
+          </div>
+        </div>
+        <p class="lead">Deepvine connects your CRM, lead sources and team data, then delivers the work: leadership reports, content and follow-up.<span class="hero__more"> AI does the heavy lifting. A founder is accountable for the result.</span></p>
+        <ul class="pills" aria-label="What you get">
+          <li class="pill"><Fragment set:html={check} />Built on your CRM</li>
+          <li class="pill"><Fragment set:html={check} />Reports in under a minute</li>
+          <li class="pill"><Fragment set:html={check} />About 400 videos a month</li>
+          <li class="pill"><Fragment set:html={check} />Founder-led</li>
+        </ul>
+        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener">Book a call <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Results">
+    <div class="container stats__grid stats__grid--two">
+      <div class="stat"><strong>5 to 10 hrs → 1 min</strong><span>Monthly leadership reports, now on demand</span></div>
+      <div class="stat"><strong>50+ agents · $2B+</strong><span>Our first client. Signed, then expanded</span></div>
+    </div>
+  </section>
+
+  <section class="pillars" aria-label="The problem">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">The problem</p>
+        <h2>You started a team to grow.<br class="hero__br"> Not to run a tech department.</h2>
+        <p class="lead">A CRM, multiple lead sources, a website, social media, monthly reports, the P&amp;L and admin work. Plus knowing which of it to automate. That is a full-time job, and nobody on your team was hired to do it.</p>
+      </div>
+      <div class="pillars__grid">
+        <div class="pillar">
+          <h3>You buy leads you can't work.</h3>
+          <p>More than a third of teams with 6+ agents spend $5,000 or more a month on leads. Then 68% of online inquiries get no reply within 24 hours, and only 10% hear from an agent within the hour.</p>
+        </div>
+        <div class="pillar">
+          <h3>Your content isn't connected to anything.</h3>
+          <p>Content gets created at random, with no strategy. Posts go out. Comments come in. Nobody moves those people into a conversation or into your CRM. Follow-up and leads are lost, and leads are why you started posting. Nothing is tracked, stored, analyzed or managed to create a true flywheel of what is working and what is not.</p>
+        </div>
+        <div class="pillar">
+          <h3>Your reports are built by hand.</h3>
+          <p>You run a multi-million-dollar team on numbers someone pulls together once a month. By the time you see a problem, it's a month old. You're stuck in Excel files, Google Drive and manual work to see your true numbers. Nothing is connected. No team brain exists, which puts you at a bigger disadvantage every month against the competitors that have one.</p>
+        </div>
+      </div>
+      <p class="srcline">Sources: 2024 Teams Report (RealScout, Tom Ferry, T3 Sixty), survey of 350 team leaders; Pied Piper 2026 Lead Handling Effectiveness Study, 2,198 inquiries across 21 brokerage brands.</p>
+    </div>
+  </section>
+
+  <section class="leadmath" id="lead-math">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">The math</p>
+        <h2>What your lead spend is really worth.</h2>
+        <p class="lead">Industry estimates put purchased-lead conversion at 1 to 3%. You don't need more leads. You need more of the ones you already paid for to close.</p>
+      </div>
+      <div class="calc" data-leadcalc>
+        <div class="calc__inputs">
+          <label class="calc__field">
+            <span class="calc__label">Monthly lead spend <output data-out="spend">{usd(L.spend)}</output></span>
+            <input type="range" min="2500" max="100000" step="500" value={L.spend} data-in="spend" aria-label="Monthly lead spend">
+            <span class="calc__scale"><span>$2,500</span><span>$100,000</span></span>
+          </label>
+          <label class="calc__field">
+            <span class="calc__label">Average cost per lead <output data-out="cpl">{usd(L.cpl)}</output></span>
+            <input type="range" min="10" max="200" step="5" value={L.cpl} data-in="cpl" aria-label="Average cost per lead">
+            <span class="calc__scale"><span>$10</span><span>$200</span></span>
+          </label>
+          <label class="calc__field">
+            <span class="calc__label">Average commission per closing <output data-out="gci">{usd(L.gci)}</output></span>
+            <input type="range" min="5000" max="30000" step="250" value={L.gci} data-in="gci" aria-label="Average commission per closing">
+            <span class="calc__scale"><span>$5,000</span><span>$30,000</span></span>
+          </label>
+          <p class="calc__punch" aria-live="polite"><span>Every 1% more of your leads that close is worth</span><strong data-out="point">{usd(perPoint)}</strong><span class="calc__punch-sub">a year in commission</span></p>
+        </div>
+        <div class="calc__results" aria-live="polite">
+          <div class="calc__cost">
+            <span class="calc__cap">You spend</span>
+            <strong data-out="annual">{usd(L.spend * 12)}<small> / year</small></strong>
+            <span class="calc__sub"><b data-out="leads">{Math.round(leadsYr).toLocaleString('en-US')}</b> leads a year</span>
+          </div>
+          <div class="calc__bars">
+            {[1, 2, 3].map((r) => (
+              <div class="calc__bar"><span>{r}% of leads close</span><b data-out={`r${r}`}>{usd(atRate(r / 100))}</b><i><em data-bar={`r${r}`} style={`width:${(r / 3) * 100}%`}></em></i></div>
+            ))}
+          </div>
+          <p class="calc__fine">Gross commission before agent splits, same leads and same spend. Illustrative only. Your lead sources and conversion will differ.</p>
+        </div>
+      </div>
+      <p class="leadmath__next">Phase 1 shows you exactly where your leads leak, by agent and by source. <a href="#phases">See the phases →</a></p>
+    </div>
+  </section>
+
+  <section class="phases" id="phases">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">What we do</p>
+        <h2>One system. Three phases. Start with the first.</h2>
+        <p class="lead">We don't sell you AI tools. We deliver the work. Each phase builds on the last, and every phase runs on your own data.</p>
+      </div>
+      <div class="phases__grid">
+        {phases.map((p) => (
+          <article class="phase">
+            <p class="phase__n">{p.n}</p>
+            <h3>{p.name}</h3>
+            <p class="phase__line">{p.line}</p>
+            <ul class="phase__list">
+              {p.points.map((pt) => <li><Fragment set:html={check} />{pt}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="phases__note">Each phase is scoped to your team on a call.</p>
+    </div>
+  </section>
+
+  <section class="result" id="results">
+    <div class="container result__grid">
+      <div>
+        <p class="eyebrow result__eyebrow">Client results</p>
+        <h2>A 50+ agent mega team.<br>$2B+ in lifetime sales.</h2>
+        <p class="result__lead">They started with the Team Brain. Leadership reports that used to take a day each month now run in under a minute, whenever the owner asks. Then they signed on for the Lead Engine.</p>
+      </div>
+      <ul class="result__list">
+        <li><strong>Phase 1: Delivered</strong><span>CRM, lead source reports and team data connected, answering leadership in Slack.</span></li>
+        <li><strong>Phase 2: Launching</strong><span>One 90-minute filming session a month, turned into about 400 pieces of content with follow-up into the CRM.</span></li>
+        <li><strong>Next: Every agent</strong><span>The owner asked us to bring AI into every part of the business, starting with a rollout to the full team.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>We build it around your team. Then we run it.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li class="step"><span class="step__n">{s.n}</span><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Founders
+    eyebrow="Who you'll work with"
+    heading="Built by real estate operators."
+    lead="Two founders. No sales team. The people who scope your system are the people accountable for it."
+  />
+
+  <Faq items={faq} heading="Straight answers." lead="What team owners ask before the first call." />
+
+  <CtaBand
+    heading="Stop running your team on spreadsheets."
+    sub="Book 30 minutes with a founder. We'll map where your team is leaking time and leads, and tell you which phase pays back first."
+    label="Book a call"
+    caption=""
+  />
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-leadcalc]').forEach((root) => {
+    const $ = (sel: string) => root.querySelector<HTMLElement>(sel)!;
+    const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+    const inputs = root.querySelectorAll<HTMLInputElement>('[data-in]');
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!.value);
+    const fill = (el: HTMLInputElement) => el.style.setProperty('--fill', `${((+el.value - +el.min) / (+el.max - +el.min)) * 100}%`);
+    const run = () => {
+      const spend = val('spend'), cpl = val('cpl'), gci = val('gci');
+      const leads = (spend * 12) / cpl;
+      $('[data-out="spend"]').textContent = usd(spend);
+      $('[data-out="cpl"]').textContent = usd(cpl);
+      $('[data-out="gci"]').textContent = usd(gci);
+      $('[data-out="annual"]').innerHTML = `${usd(spend * 12)}<small> / year</small>`;
+      $('[data-out="leads"]').textContent = Math.round(leads).toLocaleString('en-US');
+      $('[data-out="point"]').textContent = usd(leads * 0.01 * gci);
+      [1, 2, 3].forEach((r) => { $(`[data-out="r${r}"]`).textContent = usd(leads * (r / 100) * gci); });
+      inputs.forEach(fill);
+    };
+    inputs.forEach((el) => el.addEventListener('input', run));
+    run();
+  });
+</script>
+
+<style is:global>
+  .srcline{margin-top:40px;font-size:13px;line-height:1.5;color:var(--subtle);max-width:900px}
+  .leadmath{background:var(--white);border-top:1px solid var(--line);padding:96px 0 100px}
+  .leadmath .calc{margin:0}
+  .calc__punch-sub{font-size:14px!important;font-weight:500!important;margin-top:6px}
+  .calc__bars .calc__bar:last-child em{background:#7fd39a}
+  .calc__fine{font-size:13px;line-height:1.5;color:#9aa79e}
+  .calc__cost b{color:#fff;font-weight:600}
+  .leadmath__next{margin-top:22px;font-size:16px;color:var(--ink-2)}
+  .leadmath__next a{color:var(--green-700);font-weight:600}
+  .pillars .sec-head{margin-bottom:48px}
+  .pillars__grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .pillar h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
+
+  .phases{background:var(--band);border-top:1px solid var(--line);padding:96px 0 100px}
+  .phases__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .phase{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px 28px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,16,16,.04)}
+  .phase__n{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-tint);margin-bottom:10px}
+  .phase h3{font-size:28px;letter-spacing:-.03em;margin-bottom:8px}
+  .phase__line{font-size:16px;color:var(--ink-2);margin-bottom:22px}
+  .phase__list{list-style:none;display:grid;gap:12px}
+  .phase__list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--muted)}
+  .phase__list svg{flex:none;width:16px;height:16px;margin-top:3px}
+  .phases__note{margin-top:22px;font-size:14.5px;color:var(--muted)}
+
+  .result{background:var(--green-900);color:#fff;padding:96px 0}
+  .result__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .result__eyebrow{color:#7fd39a}
+  .result h2{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.03em;line-height:1.12;margin-bottom:22px;color:#fff}
+  .result__lead{font-size:17.5px;line-height:1.6;color:#c9d3cb}
+  .result__list{list-style:none;display:grid;gap:14px}
+  .result__list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 22px}
+  .result__list strong{display:block;font-size:16.5px;margin-bottom:6px;color:#fff}
+  .result__list span{font-size:15px;line-height:1.55;color:#c9d3cb}
+
+  .how{background:var(--white);padding:96px 0 100px}
+  .step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+
+  @media (max-width:960px){
+    .pillars__grid,.phases__grid{grid-template-columns:1fr}
+    .pillars__grid .pillar{padding:0}
+    .pillars__grid .pillar+.pillar{border-left:0;border-top:1px solid var(--line);padding-top:28px;margin-top:28px}
+    .result__grid{grid-template-columns:1fr;gap:36px}
+  }
+  .hero__br-m{display:none}
+  @media (min-width:761px){.stats__grid.stats__grid--two{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:960px){
+    .hero--home .hero__title .eyebrow{max-width:none}
+  }
+  /* Phones: headline gets the full width under the photo instead of half of it beside the device. */
+  @media (max-width:640px){
+    .hero--home .hero__stage{display:flex;flex-direction:column;height:auto;overflow:visible;margin-bottom:22px}
+    .hero--home .hero__title{position:static;transform:none;max-width:none;padding:26px var(--gutter) 20px}
+    .hero--home .hero__title .eyebrow{max-width:none;font-size:11px;letter-spacing:.14em;line-height:1.5;margin-bottom:12px}
+    .hero--home .hero__title h1{font-size:clamp(27px,7.8vw,34px);line-height:1.14}
+    .hero--home .hero__br,.pillars .hero__br{display:none}
+    .pillars .sec-head h2{text-wrap:balance}
+    .hero--home .hero__br-m{display:inline}
+    .hero--home .hero__bg{position:static;height:clamp(180px,52vw,250px);object-position:84% 100%}
+    .hero--home .hero__more{display:none}
+    .hero--home .lead{margin-bottom:22px}
+    .hero--home .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+    .hero--home .pill{padding:9px 10px 9px 9px}
+  }
+  @media (max-width:760px){
+    .stats__grid{grid-template-columns:1fr}
+    .stats .stat{padding:14px 0}
+    .stats .stat+.stat{border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
