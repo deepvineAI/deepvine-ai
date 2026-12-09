@@ -103,9 +103,8 @@ const faq = [
   </section>
 
   <section class="stats" aria-label="Results">
-    <div class="container stats__grid">
+    <div class="container stats__grid stats__grid--two">
       <div class="stat"><strong>5 to 10 hrs → 1 min</strong><span>Monthly leadership reports, now on demand</span></div>
-      <div class="stat"><strong>90 min → 400 videos</strong><span>One filming session a month</span></div>
       <div class="stat"><strong>50+ agents · $2B+</strong><span>Our first client. Signed, then expanded</span></div>
     </div>
   </section>
@@ -314,6 +313,7 @@ const faq = [
     .result__grid{grid-template-columns:1fr;gap:36px}
   }
   .hero__br-m{display:none}
+  @media (min-width:761px){.stats__grid.stats__grid--two{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:960px){
     .hero--home .hero__title .eyebrow{max-width:none}
   }
