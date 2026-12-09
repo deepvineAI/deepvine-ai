@@ -1,30 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Founders from '../components/Founders.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { SITE, organization, persons, website, webPage, breadcrumb } from '../data/schema';
+import { SITE, CALENDLY, organization, persons, website, webPage, breadcrumb } from '../data/schema';
 
-const title = 'About Deepvine.AI | Founders & Company';
-const description = 'Deepvine.AI installs private AI knowledge systems for law firms, RIAs and CPA firms. Founded in 2025 in Charlotte, NC by Mitch Boraski and Adam Kerr.';
+const title = 'About Deepvine.AI | Built by Real Estate Operators';
+const description = 'Deepvine.AI is an AI managed service for real estate teams, founded in 2025 in Charlotte, NC by Mitch Boraski and Adam Kerr. We sell the work, not the software.';
 const og = `${SITE}/og/about.jpg`;
 const graph = [
   organization, ...persons, website,
   { ...webPage({ path: '/about/', name: title, description, type: 'AboutPage', image: og }), mainEntity: { '@id': organization['@id'] } },
   breadcrumb('/about/', [{ name: 'About', path: '/about/' }]),
 ];
+
+const beliefs = [
+  { t: 'Sell the work, not the software.', d: 'You get reports, videos and followed-up leads. Not a login and a training video.' },
+  { t: 'A founder owns every result.', d: 'No account managers, no handoffs. The person who scoped your system answers for it.' },
+  { t: 'Build on what you already use.', d: 'Your CRM, your Slack, your drive. Your agents keep working the way they do today.' },
+  { t: 'Use the best AI for the job.', d: 'OpenAI, Claude, Gemini or open source. When a better one ships, we swap it in. You are never locked in.' },
+  { t: 'Your data stays yours.', d: 'It lives in systems your team controls and is never used to train public AI models. If you leave, you keep everything.' },
+  { t: 'Prove it in dollars.', d: 'Every phase is measured against your CRM: leads worked, deals closed, hours saved.' },
+];
+
 const facts = [
   { k: 'Founded', v: '2025' },
   { k: 'Headquarters', v: 'Charlotte, North Carolina' },
-  { k: 'Serves', v: 'United States' },
+  { k: 'Focus', v: 'Residential & commercial real estate' },
+  { k: 'Ownership', v: 'Founder-owned, bootstrapped' },
   { k: 'Contact', v: 'info@deepvine.ai', href: 'mailto:info@deepvine.ai' },
 ];
 ---
 <Base title={title} description={description} path="/about/" ogImage={og} graph={graph}>
   <PageHero
-    eyebrow="About"
-    title="Own the intelligence.<br>Don't rent it."
-    lead="Deepvine.AI is a Charlotte, NC company that installs private AI knowledge systems for law firms, RIAs, CPA firms, and other knowledge-driven businesses. Deepvine connects a firm's existing systems (Slack, document management, CRM, finance tools, databases), backfills years of institutional history, and deploys a private AI that answers questions in Slack with source-backed citations. Unlike cloud AI tools, Deepvine runs in the client's own environment: data never leaves the firm's control and is never used to train shared models."
-    chips={['Founded 2025', 'Charlotte, North Carolina', 'Serving the United States']}
+    eyebrow="About Deepvine.AI"
+    title="Built by real estate operators.<br>Not a software company."
+    lead="Deepvine.AI is an AI managed service for real estate teams. We connect your CRM, lead sources and team data into one system, then deliver the work: leadership reports, content, lead follow-up and marketing. AI does the heavy lifting. A founder is accountable for the result."
+    chips={['Founded 2025', 'Charlotte, North Carolina', 'Founder-led', 'Bootstrapped']}
+    actions={[{ label: 'Book a call', href: CALENDLY }, { label: 'See what we do', href: '/#phases', variant: 'light' }]}
   />
 
   <section class="qa">
@@ -34,19 +47,55 @@ const facts = [
         <h2>Why we built this</h2>
       </div>
       <div class="qa__body">
-        <p>Every professional-services firm is sitting on an asset it never put on the balance sheet: years of institutional knowledge. Pricing judgment, negotiation history, the reasoning behind past decisions, the work product of everyone who ever worked there. In most firms that knowledge lives in people's heads and in files nobody reopens, and it walks out the door every time someone leaves.</p>
-        <p>We also watched regulated firms reach for cloud AI and hit a wall. Law firms, RIAs, and CPA firms operate under confidentiality and recordkeeping duties that consumer AI tools were never designed to respect. Putting client information into a shared model creates compliance friction at best and a genuine breach at worst. The firms that wanted the productivity could not accept the terms.</p>
-        <p>So we built Deepvine on a simple premise: a firm should own its intelligence rather than rent it. Deepvine deploys inside the client's own environment, connects to the systems they already use, backfills their history, and answers questions with source-backed citations, without their data ever leaving their control or training someone else's model. Ownership beats renting, especially when the thing being rented is built out of your own knowledge.</p>
+        <p>Real estate teams are run by top producers, not operators. When a great agent builds a team, the playbook says buy leads to feed the agents under you. So team leaders spend heavily on Zillow, Realtor.com, Google and social leads, without the systems to follow up on them.</p>
+        <p>Mitch has lived this from the inside as a top-producing agent. The leads come in. Too many never get a real conversation. The owner builds leadership reports by hand once a month, and by the time a problem shows up, it is a month old.</p>
+        <p>AI can fix most of this. But team owners don't have the time or the technical depth to pick tools, wire them together and keep them running. Most AI companies sell a login and leave. So we built Deepvine to do the opposite: we build the system around how your team already works, then we run it.</p>
       </div>
     </div>
   </section>
 
+  <section class="qa qa--band">
+    <div class="container qa__row">
+      <div class="qa__side">
+        <span class="qa__num">02</span>
+        <h2>What we believe</h2>
+      </div>
+      <div class="qa__body">
+        <ul class="ucards">
+          {beliefs.map((b) => <li class="ucard"><strong>{b.t}</strong><span>{b.d}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="qa">
+    <div class="container qa__row">
+      <div class="qa__side">
+        <span class="qa__num">03</span>
+        <h2>Why we stay small</h2>
+      </div>
+      <div class="qa__body">
+        <p>Deepvine is two founders, and we intend to keep it lean. We run our own business on the same AI we build for clients, for research, writing, building and client operations. That lets a small team deliver like a much bigger one.</p>
+        <p>It also means you never get handed off. The founders who scope your system build it, run it and answer for it. Real estate is a relationship business, and we have found that how we show up for clients matters as much as the technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <Founders
+    eyebrow="The founders"
+    heading="Two exits. One focus."
+    lead="We've known each other for more than eight years and backed each other through both of our exits. Deepvine combines real estate operating experience with proven software building."
+    bios={{
+      'Mitch Boraski': "Mitch leads sales, client relationships and go-to-market. He has sold $78M+ in luxury residential real estate in Charlotte and Lake Norman and ranks in the top 1.5% of eXp Realty agents worldwide, so he sells to team owners as a peer. Before real estate, he bought, built and sold a food franchise: 2 locations, 32 employees and $2M+ in revenue, with the full P&L, payroll, leases and staffing on his desk. He started his career in GE's Financial Management Program and holds an MBA.",
+      'Adam Kerr': "Adam leads technology and designs every client's AI system. Before Deepvine, he founded Nativ, a commercial real estate software platform. He bootstrapped it to $1M in annual revenue, raised a Seed and Series A, and sold it to Built, a strategic acquirer. Since early 2024 he has been building the AI systems that let two founders deliver at the scale of a much larger team.",
+    }}
+  />
 
   <section class="facts">
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow">Company facts</p>
-        <h2>Experienced team. Founder-led engagements.</h2>
+        <h2>The short version.</h2>
       </div>
       <dl class="facts__grid">
         {facts.map((f) => (
@@ -59,5 +108,10 @@ const facts = [
     </div>
   </section>
 
-  <CtaBand heading="See what a private AI brain<br>does for your firm." sub="Bring us one real question. We'll show you where the answer comes from." label="Book a live demo" caption="Owned,<br>not<br>rented." />
+  <CtaBand
+    heading="Talk to a founder, not a sales team."
+    sub="Book 30 minutes. We'll map where your team is leaking time and leads, and tell you which phase pays back first."
+    label="Book a call"
+    caption=""
+  />
 </Base>

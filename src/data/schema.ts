@@ -23,7 +23,7 @@ export const ADAM_ID = `${SITE}/#adam-kerr`;
 export const DEFAULT_OG = `${SITE}/og/home.jpg`;
 
 const DESCRIPTION =
-  'Deepvine.AI builds private AI memory for professional firms: connected to the systems a firm already uses, backfilled with years of history, updated daily, and answerable in Slack with source-backed citations. It runs in the client\'s own environment, works with any AI model, and the data is never used to train shared models.';
+  'Deepvine.AI is an AI managed service for real estate teams. It connects a team\'s CRM, lead sources and data into one system, then delivers the work: leadership reports, content, lead follow-up and marketing, with AI doing the heavy lifting and a founder accountable for the result.';
 
 export const organization = {
   '@type': 'Organization',
@@ -35,7 +35,7 @@ export const organization = {
   logo: { '@type': 'ImageObject', '@id': LOGO_ID, url: `${SITE}/web-app-manifest-512x512.png`, width: 512, height: 512, caption: BRAND },
   image: { '@id': LOGO_ID },
   description: DESCRIPTION,
-  slogan: 'Own your memory. Watch it compound.',
+  slogan: 'Your team\'s AI department. We run it, you get the results.',
   email: 'info@deepvine.ai',
   foundingDate: '2025',
   founder: [{ '@id': MITCH_ID }, { '@id': ADAM_ID }],
@@ -44,9 +44,8 @@ export const organization = {
   sameAs: [LINKS.linkedin, LINKS.youtube],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: 'info@deepvine.ai', url: CALENDLY, areaServed: 'US', availableLanguage: 'English' }],
   knowsAbout: [
-    'private AI deployment', 'on-premises artificial intelligence', 'AI knowledge management',
-    'retrieval-augmented generation', 'institutional knowledge preservation', 'company memory',
-    'law firm AI compliance', 'RIA data governance', 'CPA firm data security', 'community association governing documents',
+    'AI managed services', 'real estate team operations', 'real estate lead follow-up', 'real estate CRM automation',
+    'real estate marketing automation', 'AI agents', 'leadership reporting', 'commercial real estate',
   ],
 };
 
@@ -59,8 +58,8 @@ export const mitch = {
   url: `${SITE}/about/`,
   image: `${SITE}/assets/img/mitch-boraski.webp`,
   sameAs: [LINKS.mitchLinkedin],
-  description: 'Co-founder of Deepvine.AI. A decade leading one of North Carolina\'s top luxury real estate practices before building Deepvine to implement AI the way an owner evaluates it: ROI, risk, and enterprise value.',
-  knowsAbout: ['private AI deployment', 'real estate brokerage operations', 'community association governance', 'institutional knowledge'],
+  description: 'Co-founder of Deepvine.AI, leading sales and client relationships. Luxury residential real estate agent with $78M+ in sales, and former owner of a food franchise he built and sold.',
+  knowsAbout: ['real estate team operations', 'luxury residential real estate', 'lead generation and follow-up', 'franchise operations'],
 };
 
 export const adam = {
@@ -73,8 +72,8 @@ export const adam = {
   url: `${SITE}/about/`,
   image: `${SITE}/assets/img/adam-kerr.webp`,
   sameAs: [LINKS.adamLinkedin],
-  description: 'Technical co-founder of Deepvine.AI. Adam architects the private stack that client documents run on.',
-  knowsAbout: ['private AI infrastructure', 'retrieval-augmented generation', 'data security'],
+  description: 'Co-founder of Deepvine.AI, leading technology. Founded Nativ, a commercial real estate software platform acquired by Built.',
+  knowsAbout: ['AI systems architecture', 'AI agents', 'commercial real estate software', 'software product development'],
 };
 
 export const persons = [mitch, adam];
@@ -84,7 +83,7 @@ export const website = {
   '@id': WEBSITE_ID,
   url: `${SITE}/`,
   name: BRAND,
-  description: 'Private AI memory your firm owns.',
+  description: 'AI managed services for real estate teams.',
   publisher: { '@id': ORG_ID },
   inLanguage: 'en-US',
 };
