@@ -102,13 +102,6 @@ const faq = [
     </div>
   </section>
 
-  <section class="stats" aria-label="Results">
-    <div class="container stats__grid stats__grid--two">
-      <div class="stat"><strong>5 to 10 hrs → 1 min</strong><span>Monthly leadership reports, now on demand</span></div>
-      <div class="stat"><strong>50+ agents · $2B+</strong><span>Our first client. Signed, then expanded</span></div>
-    </div>
-  </section>
-
   <section class="pillars" aria-label="The problem">
     <div class="container">
       <div class="sec-head">
@@ -313,7 +306,6 @@ const faq = [
     .result__grid{grid-template-columns:1fr;gap:36px}
   }
   .hero__br-m{display:none}
-  @media (min-width:761px){.stats__grid.stats__grid--two{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:960px){
     .hero--home .hero__title .eyebrow{max-width:none}
   }
@@ -331,10 +323,5 @@ const faq = [
     .hero--home .lead{margin-bottom:22px}
     .hero--home .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
     .hero--home .pill{padding:9px 10px 9px 9px}
-  }
-  @media (max-width:760px){
-    .stats__grid{grid-template-columns:1fr}
-    .stats .stat{padding:14px 0}
-    .stats .stat+.stat{border-left:0;border-top:1px solid var(--line)}
   }
 </style>
