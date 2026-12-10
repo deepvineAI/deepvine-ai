@@ -1,7 +1,8 @@
 ---
 import { team } from '../data/team';
-interface Props { eyebrow?: string; heading?: string; lead?: string; band?: boolean; bios?: Record<string, string> } // bios: optional per-page bio text keyed by founder name
-const { eyebrow = 'Who you will talk to', heading = 'Founder-led, start to finish.', lead, band = true, bios = {} } = Astro.props;
+interface Props { eyebrow?: string; heading?: string; lead?: string; band?: boolean; bios?: Record<string, string>; first?: string } // bios: optional per-page bio text keyed by founder name. first: founder name to list first on this page
+const { eyebrow = 'Who you will talk to', heading = 'Founder-led, start to finish.', lead, band = true, bios = {}, first } = Astro.props;
+const people = first ? [...team].sort((a, b) => Number(b.name === first) - Number(a.name === first)) : team;
 ---
 <section class:list={['founders', { 'founders--band': band }]}>
   <div class="container">
@@ -11,7 +12,7 @@ const { eyebrow = 'Who you will talk to', heading = 'Founder-led, start to finis
       {lead && <p class="lead">{lead}</p>}
     </div>
     <div class="founders__grid">
-      {team.map((f) => (
+      {people.map((f) => (
         <article class="founder">
           {f.photo ? <img class="founder__photo" src={f.photo} width="144" height="144" alt={`${f.name}, ${f.role.toLowerCase()} of Deepvine.AI`} loading="lazy" /> : <div class="founder__photo founder__photo--initials" aria-hidden="true">{f.initials}</div>}
           <div>
