@@ -1,0 +1,219 @@
+---
+// UNLISTED PAGE for commercial brokerage outreach. Shared by direct link only.
+// Not in the nav, footer or sitemap (see UNLISTED in astro.config.mjs); noindex via <Base noindex> and vercel.json.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Founders from '../components/Founders.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { CALENDLY } from '../data/schema';
+
+const title = 'AI for Commercial Real Estate Brokerages | Deepvine.AI';
+const description = 'Deepvine connects a commercial brokerage\'s leases, rent rolls and deal history into one private system brokers can ask questions of. We build it and run it.';
+
+const gets = [
+  { t: 'Ask your documents', d: 'Leases, rent rolls, LOIs and offering memos. Ask in plain English and get the answer with the page it came from.' },
+  { t: 'Lease terms on demand', d: 'Renewal options, escalations, termination rights and key dates, pulled from the lease in seconds, with the clause cited so your team can check it.' },
+  { t: 'Deal memory', d: 'Every past deal, owner and tenant in your files, searchable by anyone on your team. New brokers start with what the firm already knows.' },
+  { t: 'A weekly report for principals', d: 'Pipeline, stalled deals and broker activity from your CRM, delivered without anyone building it.' },
+];
+
+const privacy = [
+  { t: 'A private system for your firm', d: 'Your documents are indexed in an environment set up only for your firm, not in a shared public tool.' },
+  { t: 'Private models when you need them', d: 'For sensitive files we can run open-source AI on private infrastructure, so the content never reaches a public AI service.' },
+  { t: 'Never used for training', d: 'Your documents are not used to train anyone\'s AI models.' },
+  { t: 'Only your own files', d: 'The system works from documents your firm owns. Licensed market data stays inside its license.' },
+];
+
+const steps = [
+  { n: '1', title: 'Map your files and deals', text: 'A founder sits down with you and maps where your leases, deal files and CRM live.' },
+  { n: '2', title: 'Connect what you have', text: 'No new CRM. We connect your drive and your CRM and pick the right AI for each job.' },
+  { n: '3', title: 'Your team starts asking', text: 'Brokers ask in Slack and get answers with sources. Principals get the weekly report.' },
+  { n: '4', title: 'We run it', text: 'We monitor it, fix it and add to it as your team finds new uses.' },
+];
+
+const faq = [
+  { q: 'What kinds of firms is this for?', a: 'Independent commercial brokerages: investment sales, office and retail leasing, industrial, multifamily and land. The system is the same. The documents are yours.' },
+  { q: 'Do we have to change our CRM or where we keep files?', a: 'No. We connect what you already use.' },
+  { q: 'Is our data used to train AI?', a: 'No. Your documents are never used to train AI models, and for sensitive files we can run private models.' },
+  { q: 'What about CoStar and other licensed data?', a: 'The system works from files your firm owns. We do not feed licensed third-party data into AI. If you hold data rights that allow it, we will review them with you.' },
+  { q: 'How do we know an answer is right?', a: 'Every answer cites the document and page it came from, so your team can check it. Financial figures and lease readings should be reviewed by a person before they go to a client.' },
+  { q: 'What does it cost?', a: 'It depends on the size of your firm and how many document sets you connect. There is a one-time setup fee and a monthly managed-service fee. You get a number on the first call.' },
+  { q: 'Who will we work with?', a: 'The two founders. Adam builds your system and Mitch is on every call.' },
+];
+---
+<Base title={title} description={description} path="/commercial/" noindex minimal>
+  <a slot="header-cta" class="btn btn--dark btn--sm" href={CALENDLY} target="_blank" rel="noopener">Book a call <span class="arrow">→</span></a>
+
+  <PageHero
+    split
+    eyebrow="For commercial real estate brokerages"
+    title="Every lease and deal file your firm has. Answered in seconds."
+    lead="Deepvine connects your leases, rent rolls, offering memos and deal history into one private system your brokers can ask questions of. We build it and we run it. You don't hire a tech team."
+    chips={['Built on your own files', 'Private by design', 'Answers cite the page', 'Founder-led']}
+    actions={[{ label: 'Book a call', href: CALENDLY }, { label: 'See what you get', href: '#get', variant: 'light' }]}
+  >
+    <figure slot="aside" class="cm-ask" aria-label="Example of a broker asking a question and getting a sourced answer">
+      <div class="cm-ask__q">
+        <span class="cm-ask__who">Broker</span>
+        <p>What are the renewal terms on the 410 Miller Street lease?</p>
+      </div>
+      <div class="cm-ask__a">
+        <span class="cm-ask__who">Deepvine</span>
+        <p>Two 5-year renewal options. Written notice is due 9 months before expiry, by March 31, 2028. Rent steps up 3% each year.</p>
+        <p class="cm-ask__src">Source: Lease, Section 4.2, page 11</p>
+      </div>
+      <figcaption>Example. Not a real lease.</figcaption>
+    </figure>
+  </PageHero>
+
+  <section class="pillars" aria-label="The problem">
+    <div class="container">
+      <div class="sec-head cm-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Your firm's edge is sitting in folders.</h2>
+        <p class="lead">Years of leases, deals and relationships. Finding one answer still means opening files and asking around.</p>
+      </div>
+      <div class="pillars__grid">
+        <div class="pillar">
+          <h2>Lease terms live in PDFs.</h2>
+          <p>A renewal option, an escalation, a termination clause. Someone has to open the lease and read it, every time.</p>
+        </div>
+        <div class="pillar">
+          <h2>Deal history leaves with the broker.</h2>
+          <p>What your firm knows about a building, an owner or a tenant sits in one person's inbox. When they go, it goes.</p>
+        </div>
+        <div class="pillar">
+          <h2>Reports are built by hand.</h2>
+          <p>Pipeline and production numbers get pulled together for the Monday meeting. By the time you see a stalled deal, it has been stalled for weeks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-get" id="get">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">What we build</p>
+        <h2>One place your whole firm can ask.</h2>
+        <p class="lead">Your brokers ask in Slack. No new software to learn.</p>
+      </div>
+      <ul class="cm-get__grid">
+        {gets.map((g) => <li class="cm-card"><strong>{g.t}</strong><span>{g.d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cm-private">
+    <div class="container cm-private__grid">
+      <div>
+        <p class="eyebrow cm-private__eyebrow">Your documents</p>
+        <h2>Confidential files stay confidential.</h2>
+        <p class="cm-private__lead">Leases, rent rolls and client financials are not something you paste into a public chatbot. We build for that from the start.</p>
+      </div>
+      <ul class="cm-private__list">
+        {privacy.map((p) => <li><strong>{p.t}</strong><span>{p.d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cm-proof" aria-label="Who we work with">
+    <div class="container cm-proof__grid">
+      <div class="cm-proof__item">
+        <p class="cm-proof__label">Commercial</p>
+        <p class="cm-proof__text">Working with a commercial brokerage today.</p>
+      </div>
+      <div class="cm-proof__item">
+        <p class="cm-proof__label">Residential client</p>
+        <p class="cm-proof__text">For a 50+ agent team, leadership reports that took 5 to 10 hours now run in under a minute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cm-how" id="how">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>We build it around your firm. Then we run it.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => <li class="step"><span class="cm-step__n">{s.n}</span><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Founders
+    first="Adam Kerr"
+    eyebrow="Who you'll work with"
+    heading="Built by a founder who has built for commercial real estate."
+    lead="Two founders. No sales team. The people who scope your system are the people accountable for it."
+  />
+
+  <Faq items={faq} heading="Straight answers." lead="What principals ask before the first call." />
+
+  <CtaBand
+    heading="Put what your firm knows to work."
+    sub="Book 30 minutes with a founder. We'll look at where your leases and deal files live and tell you what we would connect first."
+    label="Book a call"
+    caption=""
+  />
+</Base>
+
+<style is:global>
+  /* Commercial page. All classes are prefixed cm- so nothing here touches other pages. */
+  .cm-head{margin-bottom:48px}
+
+  .cm-ask{margin:0;display:grid;gap:12px}
+  .cm-ask__q,.cm-ask__a{border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+  .cm-ask__q{background:var(--white);margin-right:14%}
+  .cm-ask__a{background:var(--green-900);border-color:var(--green-900);color:#fff;margin-left:8%}
+  .cm-ask__who{display:block;font-size:12.5px;font-weight:600;color:var(--subtle);margin-bottom:6px}
+  .cm-ask__a .cm-ask__who{color:#7fd39a}
+  .cm-ask p{font-size:16px;line-height:1.5}
+  .cm-ask__q p{color:var(--ink)}
+  .cm-ask__src{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);font-size:14px!important;color:#c9d3cb}
+  .cm-ask figcaption{font-size:13px;color:var(--subtle);text-align:right}
+
+  .cm-get{background:var(--band);padding:92px 0 96px}
+  .cm-get__grid{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cm-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px 28px 30px}
+  .cm-card strong{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:10px}
+  .cm-card span{display:block;font-size:16px;line-height:1.6;color:var(--muted)}
+
+  .cm-private{background:var(--green-900);color:#fff;padding:96px 0}
+  .cm-private__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+  .cm-private__eyebrow{color:#7fd39a}
+  .cm-private h2{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.03em;line-height:1.12;margin-bottom:22px;color:#fff}
+  .cm-private__lead{font-size:17.5px;line-height:1.6;color:#c9d3cb}
+  .cm-private__list{list-style:none;padding:0;display:grid;gap:14px}
+  .cm-private__list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 22px}
+  .cm-private__list strong{display:block;font-size:16.5px;margin-bottom:6px;color:#fff}
+  .cm-private__list span{font-size:15px;line-height:1.55;color:#c9d3cb}
+
+  .cm-proof{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0}
+  .cm-proof__grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .cm-proof__item{padding:0 44px}
+  .cm-proof__item:first-child{padding-left:0}
+  .cm-proof__item+.cm-proof__item{border-left:1px solid var(--line)}
+  .cm-proof__label{font-size:13px;font-weight:600;color:var(--green-700);margin-bottom:8px}
+  .cm-proof__text{font-size:clamp(20px,2vw,25px);line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+
+  .cm-how{background:var(--white);padding:96px 0 100px}
+  .cm-step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
+
+  @media (max-width:960px){
+    .cm-private__grid{grid-template-columns:1fr;gap:36px}
+    .cm-ask__q{margin-right:8%}
+    .cm-ask__a{margin-left:4%}
+  }
+  @media (max-width:760px){
+    .cm-get{padding:64px 0}
+    .cm-get__grid{grid-template-columns:1fr}
+    .cm-private{padding:64px 0}
+    .cm-proof{padding:40px 0}
+    .cm-proof__grid{grid-template-columns:1fr}
+    .cm-proof__item{padding:0}
+    .cm-proof__item+.cm-proof__item{border-left:0;border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
+    .cm-how{padding:64px 0}
+  }
+</style>
