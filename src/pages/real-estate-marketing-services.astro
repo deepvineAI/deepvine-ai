@@ -8,9 +8,10 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CheckIcon from '../components/CheckIcon.astro';
 import BookingDialog from '../components/BookingDialog.astro';
-import { CALENDLY } from '../data/schema';
+import { CALENDLY, SITE } from '../data/schema';
 
 const title = 'Real Estate Marketing Services & Growth Operations | Deepvine.AI';
+const og = `${SITE}/og/real-estate-marketing-services.jpg`;
 const description = 'Deepvine manages real estate content, automated engagement, landing pages, lead capture and CRM integration. Film for 90 minutes and let us manage your growth infrastructure.';
 
 const cta = 'Book My Free Growth Strategy Call';
@@ -86,7 +87,7 @@ const faq = [
   { q: 'Do you guarantee leads or sales?', a: 'No. Results depend on your market, your content and your team\'s follow-up. We commit to doing the work and showing you the numbers each month.' },
 ];
 ---
-<Base title={title} description={description} path="/real-estate-marketing-services/" noindex minimal homeLink bodyClass="rm-page">
+<Base title={title} description={description} path="/real-estate-marketing-services/" ogImage={og} noindex minimal homeLink bodyClass="rm-page">
   <a slot="header-cta" class="btn btn--dark btn--sm" href={CALENDLY} target="_blank" rel="noopener" data-cta="header">
     <span class="rm-cta-long">{cta}</span><span class="rm-cta-short">{ctaShort}</span> <span class="arrow">→</span>
   </a>
