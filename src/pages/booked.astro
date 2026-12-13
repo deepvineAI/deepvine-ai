@@ -1,0 +1,91 @@
+---
+// Thank-you page shown after a Growth Strategy Call is booked. Unlisted and not indexed.
+// It counts one booking_confirmed event per booking: mark that event as a key event in GA4,
+// then import it into Google Ads as the campaign's conversion.
+import Base from '../layouts/Base.astro';
+
+const steps = [
+  'Have your CRM and your main lead sources in mind.',
+  'Pick the one thing you most want your marketing to fix.',
+  'Invite anyone else who helps make the decision.',
+];
+---
+<Base title="You're booked | Deepvine.AI" description="Your Growth Strategy Call with Deepvine is confirmed." path="/booked/" noindex minimal homeLink bodyClass="bkd-page">
+  <section class="bkd">
+    <div class="container bkd__in">
+      <p class="bkd__preview" data-bkd="preview" hidden>Preview only. Nothing was booked.</p>
+      <span class="bkd__check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <h1>You're booked.</h1>
+      <p class="bkd__when" data-bkd="when" hidden></p>
+      <p class="bkd__lead">Your Growth Strategy Call with a Deepvine founder is confirmed. Look for the confirmation in your email.</p>
+
+      <div class="bkd__card">
+        <h2>To get the most from 30 minutes</h2>
+        <ol>
+          {steps.map((s, i) => <li><span>{i + 1}</span>{s}</li>)}
+        </ol>
+      </div>
+
+      <p class="bkd__help">Need a different time? Email <a href="mailto:info@deepvine.ai">info@deepvine.ai</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const when = document.querySelector<HTMLElement>('[data-bkd="when"]');
+  const preview = document.querySelector<HTMLElement>('[data-bkd="preview"]');
+  if (preview && (window as any).__bkPreview) preview.hidden = false;
+
+  // The booking dialog passes the confirmed time after the #, so it never reaches a server or a report.
+  const t = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  const ms = Date.parse(t);
+  if (when && t && !Number.isNaN(ms)) {
+    const d = new Date(ms);
+    const day = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    when.textContent = `${day} at ${time}`;
+    when.hidden = false;
+  }
+
+  // Count each booking once. It counts when the booking dialog just confirmed this time,
+  // or when the visitor arrives straight from the backup calendar's own confirmation.
+  let confirmed = '';
+  let counted = '';
+  let storage = true;
+  try {
+    confirmed = sessionStorage.getItem('bk_confirmed') || '';
+    counted = sessionStorage.getItem('bk_counted') || '';
+  } catch (e) { storage = false; }
+  let fromBackup = false;
+  try { fromBackup = /(^|\.)calendly\.com$/.test(new URL(document.referrer).hostname); } catch (e) { /* no referrer */ }
+  const onPage = Boolean(t) && (storage ? confirmed === t : !Number.isNaN(ms));
+  if ((onPage || fromBackup) && !counted) {
+    const w = window as any;
+    if (typeof w.gtag === 'function') w.gtag('event', 'booking_confirmed', { booking_path: onPage ? 'on_page' : 'backup_calendar' });
+    try { sessionStorage.setItem('bk_counted', '1'); sessionStorage.removeItem('bk_confirmed'); } catch (e) { /* storage is off */ }
+  }
+</script>
+
+<style is:global>
+  /* Thank-you page. All classes are prefixed bkd. */
+  .bkd-page .footer--minimal span{color:var(--muted)}
+  .bkd{background:var(--band);padding:clamp(56px,9vw,112px) 0 clamp(64px,9vw,120px);min-height:62vh}
+  .bkd__in{max-width:680px;text-align:left}
+  .bkd__preview{border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:24px;background:#fff6e0;border:1px solid #ecd49a;color:#4a3a08}
+  .bkd__check{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--green-800);color:#fff;margin-bottom:24px}
+  .bkd h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.045em;line-height:1.02;margin-bottom:18px}
+  .bkd__when{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--green-700);margin-bottom:14px}
+  .bkd__lead{font-size:18px;line-height:1.55;color:var(--muted);margin-bottom:34px}
+  .bkd__card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 28px 26px}
+  .bkd__card h2{font-size:20px;letter-spacing:-.02em;margin-bottom:18px}
+  .bkd__card ol{list-style:none;padding:0;display:grid;gap:14px}
+  .bkd__card li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;line-height:1.5;color:var(--ink-2)}
+  .bkd__card li span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--green-800);color:#fff;font-size:13.5px;font-weight:600}
+  .bkd__help{margin-top:26px;font-size:15.5px;color:var(--muted)}
+  .bkd__help a{color:var(--green-700);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:760px){
+    .bkd__card{padding:24px 22px}
+  }
+</style>
