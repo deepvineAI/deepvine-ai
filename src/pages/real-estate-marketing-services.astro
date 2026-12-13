@@ -32,12 +32,12 @@ const problems = [
 const steps = [
   { n: '1', title: 'We prepare', text: 'We research your market, pick the topics and write the scripts for your session.' },
   { n: '2', title: 'You record', text: 'Your team spends about 90 minutes a month filming what we prepared.' },
-  { n: '3', title: 'We run it', text: 'We edit, publish, set up the replies and landing pages, send leads to your CRM and review the results.' },
+  { n: '3', title: 'We run it', text: 'We edit, publish, run your three funnels, send leads to your CRM and review the results.' },
 ];
 
 const layers = [
   { n: '1', g: 'Marketing', t: 'Get attention', items: ['Topic research', 'Content plan and scripts', 'Short and long video editing', 'Publishing to your channels'] },
-  { n: '2', g: 'Infrastructure', t: 'Start conversations', items: ['Automatic comment replies', 'Landing pages', 'Lead capture'] },
+  { n: '2', g: 'Infrastructure', t: 'Start conversations', items: ['Three funnels: buyer, seller and one you choose', 'A landing page for each', 'Automatic comment replies'] },
   { n: '3', g: 'Infrastructure', t: 'Into your CRM', items: ['Follow Up Boss connection', 'Lead source recorded', 'Ready for your agents to call'] },
   { n: '4', g: 'Intelligence', t: 'Learn and adjust', items: ['What got watched', 'What got leads', 'Next month\'s plan'] },
 ];
@@ -46,7 +46,7 @@ const journey = [
   { t: 'An agent films', d: 'A short video about buying in one neighborhood.' },
   { t: 'We edit and post it', d: 'Cut for each platform and published to your channels.' },
   { t: 'A viewer comments', d: 'They type the keyword from the video to ask for more.' },
-  { t: 'They get a reply', d: 'An automatic message sends a link to a page for that neighborhood.' },
+  { t: 'They get a reply', d: 'An automatic message sends a link to your buyer landing page.' },
   { t: 'They leave their details', d: 'The lead lands in your CRM with the video it came from.' },
   { t: 'We review the month', d: 'What worked shapes the next round of topics.' },
 ];
@@ -55,7 +55,8 @@ const included = [
   'Topics, content plan and scripts for one filming session a month',
   'Short and long video editing from your footage',
   'Publishing to your social channels',
-  'Automatic comment replies and landing pages',
+  'Three lead funnels, each with its own landing page: buyer, seller and one you choose',
+  'Automatic comment replies that send viewers to the right page',
   'Lead capture connected to Follow Up Boss',
   'A monthly review of what performed',
 ];
@@ -77,7 +78,7 @@ const faq = [
   { q: 'How many videos are included?', a: 'For our current client, one 90-minute session produces about 380 short videos and 3 long-form videos a month. Your volume depends on how much you film and how many channels you publish to.' },
   { q: 'What other time does it take from our team?', a: 'Filming is about 90 minutes a month. Onboarding, approvals and an occasional strategy call take additional time.' },
   { q: 'How is performance measured?', a: 'We track what gets watched, what gets comments and which pages capture leads, then use that to plan the next month. Where your CRM shows it, we report which leads came from which content.' },
-  { q: 'What does it cost?', a: 'The core service is $2,000 a month plus a one-time $6,500 setup. The setup covers building your system: landing pages, comment replies, the CRM connection and your first content plan. Scope, channels and any third-party costs are confirmed before you sign.' },
+  { q: 'What does it cost?', a: 'The core service is $2,000 a month plus a one-time $6,500 setup. The setup covers building your system: three funnels and landing pages (buyer, seller and one you choose), comment replies, the CRM connection and your first content plan. Scope, channels and any third-party costs are confirmed before you sign.' },
   { q: 'Do you guarantee leads or sales?', a: 'No. Results depend on your market, your content and your team\'s follow-up. We commit to doing the work and showing you the numbers each month.' },
 ];
 ---
@@ -184,7 +185,7 @@ const faq = [
         <p class="eyebrow">Pricing</p>
         <p class="rm-price__num">$2,000<span> a month</span></p>
         <p class="rm-price__setup">Plus a one-time $6,500 setup.</p>
-        <p class="rm-price__why">Setup covers building your system: landing pages, comment replies, the CRM connection and your first content plan.</p>
+        <p class="rm-price__why">Setup covers building your system: three funnels and landing pages (buyer, seller and one you choose), comment replies, the CRM connection and your first content plan.</p>
         <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="pricing">{cta} <span class="arrow">→</span></a>
         <p class="rm-fine">Scope, channels and any third-party costs are confirmed before you sign.</p>
       </div>
