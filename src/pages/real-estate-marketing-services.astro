@@ -18,8 +18,9 @@ const HAS_VIDEO = false; // set true and add the player once the founder video e
 
 const stats = [
   { n: '90 min', l: 'of filming a month' },
-  { n: 'About 380', l: 'short videos a month' },
+  { n: '70+', l: 'short videos a month' },
   { n: '3', l: 'long-form videos a month' },
+  { n: '350+', l: 'posts a month across six channels' },
 ];
 
 const problems = [
@@ -86,7 +87,7 @@ const faq = [
   { q: 'How do leads get into my CRM? Do you support Follow Up Boss?', a: 'Yes. Leads captured on your landing pages are sent to Follow Up Boss with the source recorded. If you use a different CRM, we will confirm on the call whether we can connect it.' },
   { q: 'Do I need another software platform?', a: 'No new platform for your team to learn. We work with your existing CRM and social accounts, and we confirm any third-party tool costs before you sign.' },
   { q: 'Which social channels do you publish to?', a: 'Facebook, Instagram, TikTok, YouTube, X and LinkedIn. If you need another channel, ask us on the call.' },
-  { q: 'How many videos are included?', a: 'For our current client, one 90-minute session produces about 380 short videos and 3 long-form videos a month. Your volume depends on how much you film and how many channels you publish to.' },
+  { q: 'How many videos are included?', a: 'For our current client, one 90-minute session produces 70+ short videos and 3 long-form videos a month. Posted across six channels, that is 350 to 450 posts. Your volume depends on how much you film and how many channels you publish to.' },
   { q: 'What other time does it take from our team?', a: 'Filming is about 90 minutes a month. Onboarding, approvals and an occasional strategy call take additional time.' },
   { q: 'How is performance measured?', a: 'Every 30 days we review what got watched, what got responses and which pages captured leads. That record is saved to your Team Brain and fed back into the research system, so each month builds on the last. Where your CRM shows it, we report which leads came from which content.' },
   { q: 'What does it cost?', a: 'The core service is $2,000 a month plus a one-time $6,500 setup. The setup covers building your system: three funnels and landing pages (buyer, seller and one you choose), comment replies, the CRM connection and your first content plan. Scope, channels and any third-party costs are confirmed before you sign.' },
@@ -125,7 +126,7 @@ const faq = [
       <ul class="rm-stats">
         {stats.map((s) => <li><strong>{s.n}</strong><span>{s.l}</span></li>)}
       </ul>
-      <p class="rm-proof__note">Production numbers from a current client, a real estate team with 50+ agents. Leads go to their Follow Up Boss. These are output figures, not sales results.</p>
+      <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
     </div>
   </section>
 
@@ -344,11 +345,11 @@ const faq = [
   .rm-vsl figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:right}
 
   .rm-proof{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0 52px}
-  .rm-stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:22px}
-  .rm-stats li{padding:4px 40px}
+  .rm-stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:22px}
+  .rm-stats li{padding:4px 28px}
   .rm-stats li:first-child{padding-left:0}
   .rm-stats li+li{border-left:1px solid var(--line)}
-  .rm-stats strong{display:block;font-size:clamp(34px,4.4vw,58px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+  .rm-stats strong{display:block;font-size:clamp(34px,3.8vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
   .rm-stats span{display:block;margin-top:8px;font-size:16px;color:var(--muted)}
   .rm-proof__note{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:760px}
 
@@ -434,6 +435,8 @@ const faq = [
   .rm-book .lead{color:var(--muted);margin-bottom:26px}
 
   @media (max-width:1100px){
+    .rm-stats{grid-template-columns:1fr 1fr;row-gap:28px}
+    .rm-stats li:nth-child(3){border-left:0;padding-left:0}
     .rm-cards--4{grid-template-columns:1fr 1fr}
     .rm-flow{grid-template-columns:1fr 1fr}
     .rm-layer:nth-child(3)::before{display:none}
