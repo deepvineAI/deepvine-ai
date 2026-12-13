@@ -1,0 +1,457 @@
+---
+// On-page booking, connected to the Deepvine GoHighLevel calendar through /api/slots and /api/book.
+// Every link to the backup calendar on the page opens this dialog instead. Until the GHL settings exist
+// in Vercel (or whenever the calendar cannot be read) those links simply work as normal links.
+// The answer options must match the lists in api/book.js.
+interface Props { fallback: string; booked?: string; api?: string }
+const { fallback, booked = '/booked/', api = '/api' } = Astro.props;
+
+const agents = ['Just me', '2 to 4', '5 to 10', '11 to 25', '26 or more'];
+const crms = ['Follow Up Boss', 'BoldTrail or kvCORE', 'Lofty', 'Sierra Interactive', 'Another CRM', 'No CRM yet'];
+const video = ['Nobody consistently', 'Me or an agent', 'An in-house marketing person', 'An outside agency'];
+---
+<dialog class="bk" id="bk" aria-labelledby="bk-title" data-api={api} data-booked={booked} data-fallback={fallback}>
+  <div class="bk__top">
+    <p>Free Growth Strategy Call<span>30 minutes with a Deepvine founder</span></p>
+    <button type="button" class="bk__close" aria-label="Close" data-bk="close">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </div>
+
+  <div class="bk__body">
+    <p class="bk__preview" data-bk="preview" hidden>Preview only. These are sample times and nothing gets booked.</p>
+
+    <div class="bk__head">
+      <h2 id="bk-title" tabindex="-1" data-bk="title">Choose a time</h2>
+      <p class="bk__meta" data-bk="meta"></p>
+    </div>
+
+    <p class="bk__notice" data-bk="notice" role="status" hidden></p>
+    <p class="bk__loading" data-bk="loading" aria-live="polite">Loading open times</p>
+
+    <div class="bk__pick" data-bk="pick" hidden>
+      <div>
+        <div class="bk__nav">
+          <button type="button" aria-label="Earlier days" data-bk="prev">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span data-bk="month"></span>
+          <button type="button" aria-label="Later days" data-bk="next">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="bk__days" data-bk="days" role="group" aria-label="Day"></div>
+      </div>
+      <div>
+        <p class="bk__times-label" data-bk="daylabel"></p>
+        <div class="bk__times" data-bk="times" role="group" aria-label="Time"></div>
+      </div>
+    </div>
+
+    <form class="bk__form" data-bk="form" novalidate hidden>
+      <p class="bk__chosen">
+        <strong data-bk="chosen-day"></strong>
+        <span data-bk="chosen-time"></span>
+        <button type="button" data-bk="change">Change</button>
+      </p>
+      <div class="bk__fields">
+        <div class="bk__f">
+          <label for="bk-name">Full name</label>
+          <input id="bk-name" name="name" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="bk__f">
+          <label for="bk-email">Work email</label>
+          <input id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
+        </div>
+        <div class="bk__f">
+          <label for="bk-phone">Mobile phone</label>
+          <input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+        </div>
+        <div class="bk__f">
+          <label for="bk-agents">How many agents are on your team?</label>
+          <select id="bk-agents" name="agents" required>
+            <option value="">Choose one</option>
+            {agents.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div class="bk__f">
+          <label for="bk-crm">Which CRM does your team use?</label>
+          <select id="bk-crm" name="crm" required>
+            <option value="">Choose one</option>
+            {crms.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div class="bk__f">
+          <label for="bk-video">Who handles your video and social today?</label>
+          <select id="bk-video" name="video" required>
+            <option value="">Choose one</option>
+            {video.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+        <div class="bk__f bk__f--wide">
+          <label for="bk-goal">What's the one thing you want your marketing to fix? <span>Optional</span></label>
+          <input id="bk-goal" name="goal" type="text" maxlength="300" autocomplete="off">
+        </div>
+        <div class="bk__hp" aria-hidden="true">
+          <label for="bk-site">Leave this empty</label>
+          <input id="bk-site" name="company_site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+      </div>
+      <p class="bk__error" data-bk="error" role="alert" hidden></p>
+      <button type="submit" class="btn btn--dark bk__submit" data-bk="submit">Confirm my call</button>
+      <p class="bk__fine">We use these details to confirm and prepare for your call. <a href="/privacy/" target="_blank" rel="noopener">Privacy</a></p>
+    </form>
+
+    <div class="bk__fail" data-bk="fail" hidden>
+      <p data-bk="fail-text">The calendar isn't loading right now.</p>
+      <a class="btn btn--dark" href={fallback} target="_blank" rel="noopener" data-bk="backup">Open our backup calendar <span class="arrow">→</span></a>
+      <p class="bk__fine">Or email <a href="mailto:info@deepvine.ai">info@deepvine.ai</a> and we'll find a time.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type Day = { date: string; slots: string[] };
+  const dlg = document.querySelector<HTMLDialogElement>('#bk');
+
+  if (dlg && typeof dlg.showModal === 'function') {
+    const api = dlg.dataset.api || '/api';
+    const bookedUrl = dlg.dataset.booked || '/booked/';
+    const $ = <T extends HTMLElement = HTMLElement>(name: string) => dlg.querySelector<T>(`[data-bk="${name}"]`)!;
+    const el = {
+      title: $('title'), meta: $('meta'), notice: $('notice'), loading: $('loading'), pick: $('pick'),
+      prev: $<HTMLButtonElement>('prev'), next: $<HTMLButtonElement>('next'), month: $('month'), days: $('days'),
+      daylabel: $('daylabel'), times: $('times'), form: $<HTMLFormElement>('form'), chosenDay: $('chosen-day'),
+      chosenTime: $('chosen-time'), error: $('error'), submit: $<HTMLButtonElement>('submit'), fail: $('fail'),
+      failText: $('fail-text'), backup: $<HTMLAnchorElement>('backup'), preview: $('preview'),
+    };
+
+    let tz = 'America/New_York';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) { /* keep Eastern */ }
+    const tzName = (() => {
+      try {
+        const p = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'long' }).formatToParts(new Date()).find((x) => x.type === 'timeZoneName');
+        return p ? p.value : tz;
+      } catch (e) { return tz; }
+    })();
+    const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleString('en-US', { timeZone: tz, ...o });
+    // A calendar date (2026-12-15) shown as written, whatever the visitor's zone
+    const fmtDate = (date: string, o: Intl.DateTimeFormatOptions) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...o });
+
+    const PER_PAGE = 9;
+    let status: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+    let days: Day[] = [];
+    let minutes = 30;
+    let day = 0;
+    let page = 0;
+    let slot: string | null = null;
+    let cta = 'page';
+    let sending = false;
+
+    const track = (name: string, params: Record<string, unknown> = {}) => {
+      const w = window as any;
+      if (typeof w.gtag === 'function') w.gtag('event', name, params);
+    };
+    const show = (node: HTMLElement, on: boolean) => { node.hidden = !on; };
+    const notice = (text: string) => { el.notice.textContent = text; show(el.notice, Boolean(text)); };
+
+    function view() {
+      const ready = status === 'ready';
+      show(el.loading, status === 'loading' || status === 'idle');
+      show(el.fail, status === 'failed');
+      show(el.pick, ready && !slot);
+      show(el.form, ready && Boolean(slot));
+      show(el.meta, status !== 'failed');
+      el.title.textContent = status === 'failed' ? 'Book your call' : slot ? 'Your details' : 'Choose a time';
+      el.meta.textContent = `${minutes} minutes · ${tzName}`;
+      show(el.preview, Boolean((window as any).__bkPreview));
+    }
+
+    function renderDays() {
+      const visible = days.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+      el.prev.disabled = page === 0;
+      el.next.disabled = (page + 1) * PER_PAGE >= days.length;
+      el.month.textContent = visible.length ? fmtDate(visible[0].date, { month: 'long', year: 'numeric' }) : '';
+      el.days.replaceChildren(...visible.map((d) => {
+        const i = days.indexOf(d);
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bk__day';
+        b.setAttribute('aria-pressed', String(i === day));
+        b.setAttribute('aria-label', fmtDate(d.date, { weekday: 'long', month: 'long', day: 'numeric' }));
+        for (const [cls, o] of [['dow', { weekday: 'short' }], ['num', { day: 'numeric' }], ['mon', { month: 'short' }]] as [string, Intl.DateTimeFormatOptions][]) {
+          const s = document.createElement('span');
+          s.className = `bk__${cls}`;
+          s.textContent = fmtDate(d.date, o);
+          b.append(s);
+        }
+        b.addEventListener('click', () => { day = i; renderDays(); renderTimes(); });
+        return b;
+      }));
+    }
+
+    function renderTimes() {
+      const d = days[day];
+      el.daylabel.textContent = d ? fmtDate(d.date, { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+      el.times.replaceChildren(...(d ? d.slots : []).map((s) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bk__time';
+        b.textContent = fmt(s, { hour: 'numeric', minute: '2-digit' });
+        b.addEventListener('click', () => choose(s));
+        return b;
+      }));
+    }
+
+    function choose(s: string) {
+      slot = s;
+      notice('');
+      el.chosenDay.textContent = fmt(s, { weekday: 'long', month: 'long', day: 'numeric' });
+      el.chosenTime.textContent = `${fmt(s, { hour: 'numeric', minute: '2-digit' })} · ${minutes} minutes`;
+      view();
+      track('booking_time_selected', { cta_location: cta });
+      el.title.focus();
+    }
+
+    async function load() {
+      status = 'loading';
+      view();
+      try {
+        const r = await fetch(`${api}/slots?tz=${encodeURIComponent(tz)}`, { headers: { Accept: 'application/json' } });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || `HTTP ${r.status}`);
+        days = j.days || [];
+        minutes = j.minutes || 30;
+        if (!days.length) {
+          status = 'failed';
+          el.failText.textContent = 'There are no open times in the next three weeks.';
+        } else {
+          status = 'ready';
+          day = Math.min(day, days.length - 1);
+          page = Math.floor(day / PER_PAGE);
+          renderDays();
+          renderTimes();
+        }
+      } catch (e) {
+        status = 'failed';
+      }
+      view();
+    }
+
+    // The backup link carries the same ad tags as the page's other links
+    const q = new URLSearchParams(location.search);
+    const utm: Record<string, string> = {};
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid']) {
+      const v = q.get(k);
+      if (v) utm[k] = v.slice(0, 200);
+    }
+    try {
+      const u = new URL(el.backup.href);
+      Object.entries(utm).forEach(([k, v]) => { if (k !== 'gclid') u.searchParams.set(k, v); });
+      el.backup.href = u.toString();
+    } catch (e) { /* leave the link as it is */ }
+
+    function open(from: string) {
+      cta = from;
+      if (!dlg!.open) dlg!.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      if (status === 'idle') load();
+      else view();
+      track('booking_open', { cta_location: cta });
+      el.title.focus();
+    }
+
+    // Read the calendar once the page is idle, so the dialog opens with times already there.
+    // If the calendar cannot be read, booking links stay ordinary links to the backup calendar.
+    const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 1200));
+    idle(() => { if (status === 'idle') load(); });
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-booking], a[href*="calendly.com"]');
+      if (!a || dlg!.contains(a) || status === 'failed') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || (e as MouseEvent).button === 1) return;
+      e.preventDefault();
+      open(a.dataset.cta || (a.closest('.cta') ? 'final' : a.closest('.phero') ? 'hero' : 'page'));
+    });
+
+    $('close').addEventListener('click', () => dlg!.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg!.close(); });
+    dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    el.prev.addEventListener('click', () => { page -= 1; day = page * PER_PAGE; renderDays(); renderTimes(); });
+    el.next.addEventListener('click', () => { page += 1; day = page * PER_PAGE; renderDays(); renderTimes(); });
+    $('change').addEventListener('click', () => { slot = null; view(); el.title.focus(); });
+
+    const MESSAGES: Record<string, string> = {
+      name: 'Enter your name.',
+      email: 'Enter a valid email address.',
+      phone: 'Enter a mobile number with the area code.',
+      agents: 'Choose one.',
+      crm: 'Choose one.',
+      video: 'Choose one.',
+    };
+    function mark(name: string, bad: boolean) {
+      const input = el.form.elements.namedItem(name) as HTMLInputElement | null;
+      if (!input) return;
+      const field = input.closest('.bk__f')!;
+      let msg = field.querySelector<HTMLElement>('.bk__err');
+      if (bad) {
+        input.setAttribute('aria-invalid', 'true');
+        if (!msg) { msg = document.createElement('p'); msg.className = 'bk__err'; msg.id = `${input.id}-err`; field.append(msg); }
+        msg.textContent = MESSAGES[name] || 'Check this field.';
+        input.setAttribute('aria-describedby', msg.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+        if (msg) msg.remove();
+      }
+    }
+    function validate(v: Record<string, string>) {
+      const bad: string[] = [];
+      if (v.name.trim().length < 2) bad.push('name');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) bad.push('email');
+      const digits = v.phone.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 15) bad.push('phone');
+      for (const k of ['agents', 'crm', 'video']) if (!v[k]) bad.push(k);
+      return bad;
+    }
+    function flag(bad: string[]) {
+      Object.keys(MESSAGES).forEach((k) => mark(k, bad.includes(k)));
+      if (bad.length) (el.form.elements.namedItem(bad[0]) as HTMLElement | null)?.focus();
+    }
+    const fail = (text: string) => { el.error.textContent = text; show(el.error, Boolean(text)); };
+    el.form.addEventListener('input', (e) => { const t = e.target as HTMLInputElement; if (t.name && t.getAttribute('aria-invalid')) mark(t.name, false); });
+
+    el.form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending || !slot) return;
+      const v = Object.fromEntries(new FormData(el.form).entries()) as Record<string, string>;
+      const bad = validate(v);
+      flag(bad);
+      fail('');
+      if (bad.length) return;
+
+      sending = true;
+      el.submit.disabled = true;
+      el.submit.textContent = 'Booking your call';
+      track('booking_submit', { cta_location: cta });
+      const backupNote = 'Email info@deepvine.ai and we will set the time with you.';
+      try {
+        const r = await fetch(`${api}/book`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...v, slot, utm, page: location.pathname, cta, tz }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok && j.when) {
+          try { sessionStorage.setItem('bk_confirmed', j.when); } catch (err) { /* storage is off: the page still shows the time */ }
+          location.assign(`${bookedUrl}#t=${encodeURIComponent(j.when)}`);
+          return;
+        }
+        if (r.status === 409) {
+          slot = null;
+          status = 'idle';
+          await load();
+          notice('That time was just taken. Please choose another.');
+          el.title.focus();
+        } else if (r.status === 422 && j.fields) {
+          flag(Object.keys(j.fields));
+        } else if (r.status === 422) {
+          slot = null;
+          view();
+          notice('That time is no longer open. Please choose another.');
+        } else if (r.status === 429) {
+          fail(`Too many tries in a short time. Wait a few minutes, or ${backupNote.charAt(0).toLowerCase()}${backupNote.slice(1)}`);
+        } else if (r.ok && j.ok) {
+          dlg!.close();
+        } else {
+          fail(`The calendar did not confirm that time. ${backupNote}`);
+          track('booking_error', { reason: j.error || `http_${r.status}` });
+        }
+      } catch (err) {
+        fail(`We could not reach the calendar. Check your connection and try again. ${backupNote}`);
+        track('booking_error', { reason: 'network' });
+      }
+      sending = false;
+      el.submit.disabled = false;
+      el.submit.textContent = 'Confirm my call';
+    });
+  }
+</script>
+
+<style is:global>
+  /* Booking dialog. All classes are prefixed bk so nothing here touches the pages it sits on. */
+  .bk{border:0;padding:0;margin:auto;width:min(780px,calc(100vw - 32px));max-width:none;max-height:min(880px,calc(100dvh - 32px));border-radius:20px;
+    background:var(--white);color:var(--ink);box-shadow:0 40px 90px -30px rgba(14,27,17,.6);overflow:hidden}
+  .bk[open]{display:flex;flex-direction:column}
+  .bk::backdrop{background:rgba(14,27,17,.62)}
+  .bk [hidden]{display:none!important}
+  .bk button{font:inherit;cursor:pointer}
+  .bk :focus-visible{outline:2px solid var(--green-500);outline-offset:2px}
+  .bk__top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--green-900);color:#fff;padding:16px 16px 16px 26px}
+  .bk__top p{font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .bk__top span{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#b9c7bd}
+  .bk__close{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .bk__close:hover{background:rgba(255,255,255,.12)}
+  .bk__body{flex:1;overflow:auto;overscroll-behavior:contain;padding:26px 26px 30px}
+  .bk__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:20px}
+  .bk__head h2{font-size:28px;letter-spacing:-.03em;line-height:1.1;outline:0}
+  .bk__meta{font-size:14.5px;color:var(--muted)}
+  .bk__loading{padding:48px 0;text-align:center;font-size:16px;color:var(--muted)}
+  .bk__notice,.bk__preview{border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.45;margin-bottom:18px;background:#fff6e0;border:1px solid #ecd49a;color:#4a3a08}
+
+  .bk__pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+  .bk__nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .bk__nav span{font-size:15px;font-weight:600}
+  .bk__nav button{width:40px;height:40px;border:1px solid var(--line-2);border-radius:12px;background:var(--white);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+  .bk__nav button:disabled{opacity:.35;cursor:default}
+  .bk__days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bk__day{border:1px solid var(--line-2);border-radius:14px;background:var(--white);color:var(--ink);padding:12px 4px 11px;text-align:center}
+  .bk__day span{display:block}
+  .bk__dow,.bk__mon{font-size:13px;color:var(--muted)}
+  .bk__num{font-size:25px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .bk__day:hover{border-color:var(--green-700)}
+  .bk__day[aria-pressed="true"]{background:var(--green-800);border-color:var(--green-800);color:#fff}
+  .bk__day[aria-pressed="true"] .bk__dow,.bk__day[aria-pressed="true"] .bk__mon{color:#cfe0d4}
+  .bk__times-label{font-size:15px;font-weight:600;margin-bottom:12px;min-height:40px;display:flex;align-items:center}
+  .bk__times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bk__time{min-height:48px;border:1px solid var(--line-2);border-radius:12px;background:var(--white);color:var(--ink);font-size:15px;font-weight:500;padding:10px 4px}
+  .bk__time:hover{border-color:var(--green-700);background:#f0f6f2}
+
+  .bk__chosen{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--band);border-radius:14px;padding:14px 18px;margin-bottom:22px}
+  .bk__chosen strong{font-size:16.5px}
+  .bk__chosen span{font-size:15px;color:var(--muted)}
+  .bk__chosen button{margin-left:auto;border:0;background:none;padding:4px 0;font-size:15px;font-weight:600;color:var(--green-700);text-decoration:underline;text-underline-offset:3px}
+  .bk__fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px;position:relative}
+  .bk__f{display:grid;gap:6px;align-content:start}
+  .bk__f--wide{grid-column:1/-1}
+  .bk__f label{font-size:14.5px;font-weight:600;line-height:1.35}
+  .bk__f label span{font-weight:400;color:var(--muted)}
+  .bk__f input,.bk__f select{width:100%;min-height:50px;font:inherit;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px}
+  .bk__f select{appearance:none;-webkit-appearance:none;padding-right:38px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m2 5 5 5 5-5' fill='none' stroke='%235f5f5c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center}
+  .bk__f [aria-invalid="true"]{border-color:#b42318}
+  .bk__err,.bk__error{font-size:14px;line-height:1.45;color:#b42318}
+  .bk__error{margin-top:16px}
+  .bk__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .bk__submit{margin-top:20px;width:100%;justify-content:center;border:0}
+  .bk__submit:disabled{opacity:.7;cursor:default}
+  .bk__fine{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .bk__fine a{text-decoration:underline;text-underline-offset:3px}
+  .bk__fail{padding:8px 0 4px}
+  .bk__fail>p:first-child{font-size:17px;margin-bottom:18px}
+
+  @media (max-width:760px){
+    .bk{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+    .bk__top{padding:14px 10px 14px 20px}
+    .bk__body{padding:22px 20px 28px}
+    .bk__head h2{font-size:25px}
+    .bk__pick{grid-template-columns:minmax(0,1fr);gap:24px}
+    .bk__times-label{min-height:0}
+    .bk__fields{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .bk[open]{animation:bk-in .18s ease-out}
+    @keyframes bk-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>

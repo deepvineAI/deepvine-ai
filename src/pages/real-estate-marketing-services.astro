@@ -7,6 +7,7 @@ import Founders from '../components/Founders.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CheckIcon from '../components/CheckIcon.astro';
+import BookingDialog from '../components/BookingDialog.astro';
 import { CALENDLY } from '../data/schema';
 
 const title = 'Real Estate Marketing Services & Growth Operations | Deepvine.AI';
@@ -269,13 +270,18 @@ const faq = [
     label={cta}
     caption=""
   />
+
+  <!-- On-page booking through GoHighLevel. Every booking button above opens it; CALENDLY stays as the backup. -->
+  <BookingDialog fallback={CALENDLY} />
 </Base>
 
 <script>
-  // Carry ad attribution (UTM tags only, never personal data) through to the booking link, and log CTA clicks.
+  // Carry ad attribution (UTM tags only, never personal data) through to the backup calendar link, and log clicks on booking buttons.
+  // The booking dialog (BookingDialog.astro) opens from these same links.
   const params = new URLSearchParams(location.search);
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].filter((k) => params.get(k));
-  document.querySelectorAll<HTMLAnchorElement>('a[href*="calendly.com"]').forEach((a) => {
+  document.querySelectorAll<HTMLAnchorElement>('main a[href*="calendly.com"], header a[href*="calendly.com"]').forEach((a) => {
+    if (a.closest('.bk')) return;
     if (utm.length) {
       try {
         const u = new URL(a.href);
