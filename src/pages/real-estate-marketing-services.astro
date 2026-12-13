@@ -26,8 +26,8 @@ const stats = [
 ];
 
 const problems = [
-  { t: 'Agents don\'t have time to make content.', d: 'It gets done for two weeks, then a busy month hits and the posting stops.' },
-  { t: 'Interest never reaches your CRM.', d: 'Someone asks about a neighborhood in the comments. Nobody captures them, so no agent ever calls.' },
+  { t: 'Your agents are not social media marketers.', d: 'Showing up every week matters more than ever. But research, scripts, filming, editing, scheduling and automations add up to a full-time job.', k: 'That job shouldn\'t be on your agents, or on you.' },
+  { t: 'People engage. Then nothing happens.', d: 'There is no single system to capture them, nurture them, follow up and measure what worked. Everyone does it their own way, so nothing connects and nothing builds.', k: 'Then you wonder why you\'re falling behind.' },
 ];
 
 const steps = [
@@ -127,13 +127,14 @@ const faq = [
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow">The problem</p>
-        <h2>Your marketing shouldn't run separately from your sales.</h2>
+        <h2>You sell real estate. You shouldn't have to run a marketing company too.</h2>
       </div>
       <ul class="rm-cards rm-cards--2">
-        {problems.map((p) => <li class="rm-card"><strong>{p.t}</strong><span>{p.d}</span></li>)}
+        {problems.map((p) => <li class="rm-card"><strong>{p.t}</strong><span>{p.d}</span><em class="rm-card__k">{p.k}</em></li>)}
         <li class="rm-card rm-card--wide">
           <strong>Every agent runs their own AI.</strong>
-          <span>One is on ChatGPT, one on Claude, another on Grok. None of them share what they learn or know what the others posted. You can't build marketing that improves every month on tools that don't talk to each other. This is where Deepvine comes in: one connected system for the whole team.</span>
+          <span>One is on ChatGPT, one on Claude, another on Grok, often on a personal subscription. Generic questions get generic answers. Nothing connects, so nothing scales, yet you still expect results.</span>
+          <em class="rm-card__k">This is where Deepvine comes in.</em>
         </li>
       </ul>
     </div>
@@ -350,11 +351,13 @@ const faq = [
   .rm-cards{list-style:none;padding:0;display:grid;gap:14px}
   .rm-cards--2{grid-template-columns:1fr 1fr}
   .rm-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px}
-  .rm-card strong{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+  .rm-card strong{display:block;font-size:21px;letter-spacing:-.025em;line-height:1.22;margin-bottom:10px}
   .rm-card span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted)}
   .rm-card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 40px;align-items:start;background:var(--green-900);border-color:var(--green-900)}
   .rm-card--wide strong{color:#fff;font-size:22px;margin-bottom:0}
   .rm-card--wide span{color:#dfe7e1;font-size:16px}
+  .rm-card__k{display:block;margin-top:14px;font-style:normal;font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.01em;color:var(--ink)}
+  .rm-card--wide .rm-card__k{grid-column:2;margin-top:6px;color:#7fd39a}
 
   .rm-steps3{grid-template-columns:repeat(3,1fr)}
   .rm-step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
@@ -428,6 +431,7 @@ const faq = [
     .rm-stats{grid-template-columns:1fr 1fr;row-gap:28px}
     .rm-stats li:nth-child(3){border-left:0;padding-left:0}
     .rm-card--wide{grid-template-columns:1fr}
+    .rm-card--wide .rm-card__k{grid-column:auto;margin-top:8px}
   }
   @media (max-width:960px){
     .rm-price,.rm-research,.rm-trust{grid-template-columns:minmax(0,1fr)}
