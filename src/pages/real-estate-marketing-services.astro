@@ -30,13 +30,21 @@ const problems = [
 ];
 
 const steps = [
-  { n: '1', title: 'We prepare', text: 'We research your market, pick the topics and write the scripts for your session.' },
+  { n: '1', title: 'We prepare', text: 'Our research system ranks the topics your market is searching for and watching. We write the scripts.' },
   { n: '2', title: 'You record', text: 'Your team spends about 90 minutes a month filming what we prepared.' },
   { n: '3', title: 'We run it', text: 'We edit, publish, run your three funnels, send leads to your CRM and review the results.' },
 ];
 
+const topics = [
+  { t: 'What $600K buys in your city right now', w: 96 },
+  { t: 'Best neighborhoods for families moving here', w: 84 },
+  { t: 'Should you sell before spring?', w: 71 },
+  { t: 'New construction or resale: which costs more?', w: 58 },
+  { t: 'Property taxes explained for first-time buyers', w: 47 },
+];
+
 const layers = [
-  { n: '1', g: 'Marketing', t: 'Get attention', items: ['Topic research', 'Content plan and scripts', 'Short and long video editing', 'Publishing to five social channels'] },
+  { n: '1', g: 'Marketing', t: 'Get attention', items: ['Topics ranked by our research system', 'Content plan and scripts', 'Short and long video editing', 'Publishing to five social channels'] },
   { n: '2', g: 'Infrastructure', t: 'Start conversations', items: ['Three funnels: buyer, seller and one you choose', 'A landing page for each', 'Automatic comment replies'] },
   { n: '3', g: 'Infrastructure', t: 'Into your CRM', items: ['Follow Up Boss connection', 'Lead source recorded', 'Ready for your agents to call'] },
   { n: '4', g: 'Intelligence', t: 'Learn and adjust', items: ['What got watched', 'What got leads', 'Next month\'s plan'] },
@@ -52,7 +60,7 @@ const journey = [
 ];
 
 const included = [
-  'Topics, content plan and scripts for one filming session a month',
+  'Research-backed topics, ranked for your market, with scripts for one filming session a month',
   'Short and long video editing from your footage',
   'Publishing to Facebook, Instagram, TikTok, YouTube and X',
   'Three lead funnels, each with its own landing page: buyer, seller and one you choose',
@@ -141,6 +149,33 @@ const faq = [
         {steps.map((s) => <li class="step"><span class="rm-step__n">{s.n}</span><strong>{s.title}</strong><span>{s.text}</span></li>)}
       </ol>
       <p class="rm-fine">90 minutes is filming time. Onboarding, approvals and an occasional strategy call take a little more.</p>
+    </div>
+  </section>
+
+  <section class="rm-sec rm-sec--band" aria-label="Content research">
+    <div class="container rm-research">
+      <div>
+        <p class="eyebrow">Proprietary content research</p>
+        <h2>No more guessing what to film.</h2>
+        <p class="lead">Deepvine's proprietary research system analyzes trending topics, search keywords and video views, then ranks the topics worth filming for your market.</p>
+        <ul class="rm-list">
+          <li><CheckIcon />Built for your market, not a generic list</li>
+          <li><CheckIcon />Ranked, so you film the strongest topics first</li>
+          <li><CheckIcon />Backed by research, not a hunch</li>
+        </ul>
+      </div>
+      <figure class="rm-rank" aria-label="Illustration of a ranked topic list">
+        <p class="rm-rank__head">This month's topics, ranked</p>
+        <ol>
+          {topics.map((t, i) => (
+            <li>
+              <span class="rm-rank__n">{i + 1}</span>
+              <span class="rm-rank__t">{t.t}<i style={`width:${t.w}%`}></i></span>
+            </li>
+          ))}
+        </ol>
+        <figcaption>Example topics. Yours are built from your own market.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -294,6 +329,17 @@ const faq = [
   .rm-step__n,.rm-journey__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
     background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
 
+  .rm-research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .rm-research h2{font-size:clamp(30px,3vw,40px);margin-bottom:14px}
+  .rm-research .lead{color:var(--muted);margin-bottom:26px}
+  .rm-rank{margin:0;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 28px 22px;box-shadow:0 24px 50px -36px rgba(16,16,16,.35)}
+  .rm-rank__head{font-size:15px;font-weight:600;margin-bottom:16px}
+  .rm-rank ol{list-style:none;padding:0;display:grid;gap:14px}
+  .rm-rank li{display:flex;gap:14px;align-items:flex-start}
+  .rm-rank__n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green-800);color:#fff;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+  .rm-rank__t{flex:1;font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .rm-rank__t i{display:block;height:6px;border-radius:3px;background:var(--green-500);margin-top:8px}
+  .rm-rank figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   .rm-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:none}
   .rm-layer{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px 22px 26px}
   .rm-layer+.rm-layer::before{content:'';position:absolute;left:-19px;top:50%;width:10px;height:10px;border-top:2px solid #7fd39a;border-right:2px solid #7fd39a;transform:translateY(-50%) rotate(45deg)}
@@ -335,7 +381,7 @@ const faq = [
     .rm-layer:nth-child(3)::before{display:none}
   }
   @media (max-width:960px){
-    .rm-price,.rm-book{grid-template-columns:minmax(0,1fr)}
+    .rm-price,.rm-book,.rm-research{grid-template-columns:minmax(0,1fr)}
     .rm-journey{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
