@@ -98,7 +98,7 @@ export async function canBook() {
 }
 
 /** Create or match the contact by email or phone. Returns the contact id. */
-export async function upsertContact({ name, email, phone, source }) {
+export async function upsertContact({ name, email, phone, source, timezone }) {
   const [firstName, ...rest] = name.split(/\s+/);
   const r = await withRetry(() =>
     fetch(`${BASE}/contacts/upsert`, {
@@ -113,6 +113,8 @@ export async function upsertContact({ name, email, phone, source }) {
         email,
         phone,
         source,
+        // Their own time zone, so GHL shows appointment times in confirmations and reminders the way they see them
+        timezone: timezone || undefined,
         assignedTo: process.env.GHL_OWNER_ID || undefined,
       }),
     }),

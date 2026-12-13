@@ -1,7 +1,7 @@
 // POST /api/book
 // Books a Growth Strategy Call: checks the time is still open, creates or matches the GHL contact,
 // tags it, creates the appointment and leaves a note with the answers and the ad source.
-import { configured, freeSlots, upsertContact, addTags, addNote, createAppointment, alertFailure, whenET, minutes, json } from './_ghl.js';
+import { configured, freeSlots, upsertContact, addTags, addNote, createAppointment, alertFailure, whenET, minutes, json, safeTz } from './_ghl.js';
 
 // Must match the options in src/components/BookingDialog.astro
 const AGENTS = ['Just me', '2 to 4', '5 to 10', '11 to 25', '26 or more'];
@@ -98,7 +98,9 @@ export default {
     const channel = paidClick ? 'google ads' : src || 'direct';
     const when = whenET(startTime);
 
-    const contact = await upsertContact({ name, email, phone, source: `deepvine.ai${page} · ${channel}` });
+    const theirTz = clean(b.tz, 64);
+    const timezone = theirTz && safeTz(theirTz) === theirTz ? theirTz : undefined;
+    const contact = await upsertContact({ name, email, phone, source: `deepvine.ai${page} · ${channel}`, timezone });
     if (!contact.id) {
       console.error('book:', contact.error);
       await alertFailure(`Deepvine booking failed (contact not saved). ${name}, ${email}, ${phone}. Wanted ${when}. ${contact.error}`);
