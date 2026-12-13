@@ -25,9 +25,7 @@ const stats = [
 
 const problems = [
   { t: 'Agents don\'t have time to make content.', d: 'It gets done for two weeks, then a busy month hits and the posting stops.' },
-  { t: 'The post goes out, then nothing.', d: 'Many vendors publish and stop there. Comments and messages sit unanswered.' },
   { t: 'Interest never reaches your CRM.', d: 'Someone asks about a neighborhood in the comments. Nobody captures them, so no agent ever calls.' },
-  { t: 'Nobody can tell you what worked.', d: 'You see views and followers. You don\'t see which videos brought in people your agents can talk to.' },
 ];
 
 const steps = [
@@ -53,15 +51,6 @@ const layers = [
   { n: '4', g: 'Intelligence', t: 'Learn and adjust', items: ['A 30-day review of content, results and responses', 'A leadership report in your inbox', 'Saved to your Team Brain and fed back into research'] },
 ];
 
-const journey = [
-  { t: 'An agent films', d: 'A short video about buying in one neighborhood.' },
-  { t: 'We edit and post it', d: 'Cut for each platform and published to Facebook, Instagram, TikTok, YouTube, X and LinkedIn.' },
-  { t: 'A viewer comments', d: 'They type the keyword from the video to ask for more.' },
-  { t: 'They get a reply', d: 'An automatic message sends a link to your buyer landing page.' },
-  { t: 'They leave their details', d: 'The lead lands in your CRM with the video it came from.' },
-  { t: 'We review the month', d: 'Results are saved to your Team Brain and shape next month\'s topics.' },
-];
-
 const included = [
   'Research-backed topics, ranked for your market, with scripts for one filming session a month',
   'Short and long video editing from your footage',
@@ -73,13 +62,11 @@ const included = [
   'Your Team Brain, included: every month of content and results saved, so each month builds on the last',
 ];
 
-const callAgenda = [
-  'Look at how your marketing runs today',
-  'Find where interest is getting lost before it reaches your CRM',
-  'Show you the system we run for a current client',
-  'Talk through content and lead capture for your market',
-  'Check what your CRM needs to connect',
-];
+// Shorter founder bios for this page only. Same facts as the About page, fewer of them.
+const founderBios = {
+  'Mitch Boraski': 'Mitch has sold $78M+ in luxury residential real estate, so he knows how teams actually run. He is on every client call.',
+  'Adam Kerr': 'Adam founded Nativ, a commercial real estate software platform, and sold it to Built. He designs and builds every client\'s system.',
+};
 
 const faq = [
   { q: 'How is Deepvine different from a real estate marketing agency?', a: 'Most agencies stop when the post goes out. We also set up the comment replies, the landing pages and the CRM connection, then review what worked each month. It is one service, run by one team.' },
@@ -93,6 +80,7 @@ const faq = [
   { q: 'How is performance measured?', a: 'Every 30 days we review what got watched, what got responses and which pages captured leads. You get a leadership report on performance in your inbox automatically each month. The record is saved to your Team Brain and fed back into the research engine, so each month builds on the last.' },
   { q: 'What is the Team Brain, and is it included?', a: 'It is your team\'s own record of its marketing: every video, its results and the responses it drew. It is included in the service, and it is what lets your marketing improve month after month.' },
   { q: 'What does it cost?', a: 'The core service is $2,000 a month plus a one-time $6,500 setup. The setup covers building your system: three funnels and their landing pages, your social channel setup, the automatic comment responder, CRM lead capture, your Team Brain and the research engine. Scope, channels and any third-party costs are confirmed before you sign.' },
+  { q: 'What happens on the first call?', a: 'It is 30 minutes with a founder. We look at how your marketing runs today, find where interest is getting lost before it reaches your CRM, show you the system we run for a current client and check what your CRM needs to connect.' },
   { q: 'Do you guarantee leads or sales?', a: 'No. Results depend on your market, your content and your team\'s follow-up. We commit to doing the work and showing you the numbers each month.' },
 ];
 ---
@@ -138,7 +126,7 @@ const faq = [
         <p class="eyebrow">The problem</p>
         <h2>Your marketing shouldn't run separately from your sales.</h2>
       </div>
-      <ul class="rm-cards rm-cards--4">
+      <ul class="rm-cards rm-cards--2">
         {problems.map((p) => <li class="rm-card"><strong>{p.t}</strong><span>{p.d}</span></li>)}
         <li class="rm-card rm-card--wide">
           <strong>Every agent runs their own AI.</strong>
@@ -200,8 +188,7 @@ const faq = [
       <div>
         <p class="eyebrow">Why real video</p>
         <h2>Your clients trust you. Not AI slop.</h2>
-        <p class="lead">A home is the largest purchase most people ever make. Before they trust you with it, they want to see your face and hear how you explain things. In a feed full of AI-generated content, real video of you and your team stands out.</p>
-        <p class="lead">You film and build the relationship. We apply AI where it helps and never where it would cost you a client's trust.</p>
+        <p class="lead">A home is the largest purchase most people ever make. They want to see your face before they trust you with it. You film and build the relationship. We use AI only where it won't cost you that trust.</p>
         <p class="rm-trust__close">Trust matters. Let's start building it.</p>
         <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="trust">{cta} <span class="arrow">→</span></a>
       </div>
@@ -210,8 +197,7 @@ const faq = [
           <p class="rm-split__head">On camera: you</p>
           <ul>
             <li>Your face, your voice, your delivery</li>
-            <li>Your team and your market knowledge</li>
-            <li>The relationship with your clients</li>
+            <li>Your relationship with your clients</li>
           </ul>
         </div>
         <div class="rm-split__col rm-split__col--ai">
@@ -219,7 +205,6 @@ const faq = [
           <ul>
             <li>Researching and ranking topics</li>
             <li>Sending viewers the link they asked for</li>
-            <li>Studying what worked each month</li>
           </ul>
         </div>
         <p class="rm-split__never">No AI-generated faces or voices. Ever.</p>
@@ -250,19 +235,6 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-sec" aria-label="Example">
-    <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow">An example</p>
-        <h2>From a video to a lead in your CRM.</h2>
-      </div>
-      <ol class="rm-journey">
-        {journey.map((j, i) => <li><span class="rm-journey__n">{i + 1}</span><strong>{j.t}</strong><span>{j.d}</span></li>)}
-      </ol>
-      <p class="rm-fine">Illustration of the workflow. Client work is not shown. Not every view or comment becomes a lead.</p>
-    </div>
-  </section>
-
   <section class="rm-sec rm-sec--band" id="pricing">
     <div class="container rm-price">
       <div class="rm-price__box">
@@ -286,27 +258,14 @@ const faq = [
     eyebrow="Who you'll work with"
     heading="Built by people who know real estate and the technology behind it."
     lead="Two founders. No account managers. The people on your first call are the people who run your account."
+    bios={founderBios}
   />
-
-  <section class="rm-sec" id="book">
-    <div class="container rm-book">
-      <div>
-        <p class="eyebrow">Free Growth Strategy Call</p>
-        <h2>See what this could look like for your team.</h2>
-        <p class="lead">30 minutes with a Deepvine founder. No generic demo. No obligation.</p>
-        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="book">{cta} <span class="arrow">→</span></a>
-      </div>
-      <ul class="rm-list rm-list--card">
-        {callAgenda.map((i) => <li><CheckIcon />{i}</li>)}
-      </ul>
-    </div>
-  </section>
 
   <Faq items={faq} heading="Straight answers." lead="What team owners ask before the first call." />
 
   <CtaBand
     heading="You sell real estate.<br>We operate your growth engine."
-    sub="Content, replies, lead capture and your CRM. One connected system, fully managed by Deepvine."
+    sub="30 minutes with a Deepvine founder. We look at how your marketing runs today and where leads are getting lost. No obligation."
     label={cta}
     caption=""
   />
@@ -338,6 +297,7 @@ const faq = [
   .rm-page .phero--split h1{text-wrap:initial}
   .rm-page .footer--minimal span{color:var(--muted)}
   .rm-page .founder__role a{text-decoration:underline;text-underline-offset:3px}
+  .rm-page .cta p{max-width:600px}
 
   .rm-vsl{margin:0}
   .rm-vsl__frame{position:relative;aspect-ratio:16/9;border-radius:18px;background:
@@ -368,7 +328,7 @@ const faq = [
   .rm-fine{margin-top:20px;font-size:14px;line-height:1.55;color:var(--muted)}
 
   .rm-cards{list-style:none;padding:0;display:grid;gap:14px}
-  .rm-cards--4{grid-template-columns:repeat(4,1fr)}
+  .rm-cards--2{grid-template-columns:1fr 1fr}
   .rm-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px}
   .rm-card strong{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
   .rm-card span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted)}
@@ -377,7 +337,7 @@ const faq = [
   .rm-card--wide span{color:#dfe7e1;font-size:16px}
 
   .rm-steps3{grid-template-columns:repeat(3,1fr)}
-  .rm-step__n,.rm-journey__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  .rm-step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
     background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
 
   .rm-chans{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
@@ -421,11 +381,6 @@ const faq = [
   .rm-loop{margin-top:22px;display:flex;align-items:center;gap:12px;border:1px dashed rgba(127,211,154,.55);border-radius:14px;padding:16px 20px;font-size:16px;color:#e4ece6}
   .rm-loop svg{flex:none;color:#7fd39a}
 
-  .rm-journey{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .rm-journey li{border:1px solid var(--line);border-radius:16px;padding:22px 22px 24px;background:var(--bg)}
-  .rm-journey strong{display:block;font-size:17px;letter-spacing:-.015em;margin-bottom:6px}
-  .rm-journey li>span:last-child{display:block;font-size:15px;line-height:1.55;color:var(--muted)}
-
   .rm-price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
   .rm-price__box{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:36px 34px 32px}
   .rm-price__num{font-size:clamp(46px,5.4vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1}
@@ -437,23 +392,16 @@ const faq = [
   .rm-list{list-style:none;padding:0;display:grid;gap:14px}
   .rm-list li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.5;color:var(--ink-2)}
   .rm-list li svg{flex:none;width:20px;height:20px;margin-top:2px}
-  .rm-list--card{background:var(--band);border-radius:20px;padding:32px 30px}
-
-  .rm-book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-  .rm-book h2{font-size:clamp(30px,3vw,40px);margin-bottom:14px}
-  .rm-book .lead{color:var(--muted);margin-bottom:26px}
 
   @media (max-width:1100px){
     .rm-stats{grid-template-columns:1fr 1fr;row-gap:28px}
     .rm-stats li:nth-child(3){border-left:0;padding-left:0}
-    .rm-cards--4{grid-template-columns:1fr 1fr}
     .rm-card--wide{grid-template-columns:1fr}
     .rm-flow{grid-template-columns:1fr 1fr}
     .rm-layer:nth-child(3)::before{display:none}
   }
   @media (max-width:960px){
-    .rm-price,.rm-book,.rm-research,.rm-trust{grid-template-columns:minmax(0,1fr)}
-    .rm-journey{grid-template-columns:1fr 1fr}
+    .rm-price,.rm-research,.rm-trust{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:760px){
     .rm-cta-long{display:none}
@@ -464,11 +412,14 @@ const faq = [
     .rm-stats li{padding:16px 0}
     .rm-stats li:first-child{padding-top:0}
     .rm-stats li+li{border-left:0;border-top:1px solid var(--line)}
-    .rm-cards--4,.rm-steps3,.rm-flow,.rm-journey,.rm-split{grid-template-columns:1fr}
+    .rm-cards--2,.rm-steps3,.rm-flow,.rm-split{grid-template-columns:1fr}
     .rm-layer+.rm-layer::before{display:block;left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
     .rm-vsl__play{width:52px;height:52px}
+    .rm-page .cta::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,27,17,.86) 0%,rgba(14,27,17,.86) 48%,rgba(14,27,17,0) 78%)}
+    .rm-page .founders{padding:64px 0}
+    .rm-page .founder{grid-template-columns:64px 1fr;gap:16px;padding:22px}
+    .rm-page .founder__photo{width:64px;height:64px}
     .rm-price__box{padding:28px 24px}
-    .rm-list--card{padding:26px 22px}
   }
   @media (max-width:360px){
     .rm-page .phero--split h1{font-size:24px!important}
