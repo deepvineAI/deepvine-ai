@@ -36,10 +36,10 @@ const steps = [
 ];
 
 const layers = [
-  { n: '1', t: 'Get attention', items: ['Topic research', 'Content plan and scripts', 'Short and long video editing', 'Publishing to your channels'] },
-  { n: '2', t: 'Start conversations', items: ['Automatic comment replies', 'Landing pages', 'Lead capture'] },
-  { n: '3', t: 'Into your CRM', items: ['Follow Up Boss connection', 'Lead source recorded', 'Ready for your agents to call'] },
-  { n: '4', t: 'Learn and adjust', items: ['What got watched', 'What got leads', 'Next month\'s plan'] },
+  { n: '1', g: 'Marketing', t: 'Get attention', items: ['Topic research', 'Content plan and scripts', 'Short and long video editing', 'Publishing to your channels'] },
+  { n: '2', g: 'Infrastructure', t: 'Start conversations', items: ['Automatic comment replies', 'Landing pages', 'Lead capture'] },
+  { n: '3', g: 'Infrastructure', t: 'Into your CRM', items: ['Follow Up Boss connection', 'Lead source recorded', 'Ready for your agents to call'] },
+  { n: '4', g: 'Intelligence', t: 'Learn and adjust', items: ['What got watched', 'What got leads', 'Next month\'s plan'] },
 ];
 
 const journey = [
@@ -145,13 +145,13 @@ const faq = [
   <section class="rm-sec rm-sec--dark" aria-label="The connected system">
     <div class="container">
       <div class="sec-head">
-        <p class="eyebrow rm-eyebrow--light">What makes it different</p>
-        <h2>Content is only the beginning.</h2>
-        <p class="lead">The content gets attention. The system turns that attention into people your agents can call. The review makes next month better.</p>
+        <p class="eyebrow rm-eyebrow--light">Your AI-native growth operations partner</p>
+        <h2 class="rm-three">Marketing generates attention.<br>Infrastructure converts it.<br>Intelligence improves it.<br>We manage all three.</h2>
       </div>
       <ol class="rm-flow">
         {layers.map((l) => (
           <li class="rm-layer">
+            <span class="rm-layer__g">{l.g}</span>
             <span class="rm-layer__n">{l.n}</span>
             <strong>{l.t}</strong>
             <ul>{l.items.map((i) => <li>{i}</li>)}</ul>
@@ -294,6 +294,8 @@ const faq = [
   .rm-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:none}
   .rm-layer{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px 22px 26px}
   .rm-layer+.rm-layer::before{content:'';position:absolute;left:-19px;top:50%;width:10px;height:10px;border-top:2px solid #7fd39a;border-right:2px solid #7fd39a;transform:translateY(-50%) rotate(45deg)}
+  .rm-three{line-height:1.16!important}
+  .rm-layer__g{position:absolute;top:26px;right:22px;font-size:12.5px;font-weight:600;color:#9be3b3}
   .rm-layer__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#7fd39a;color:var(--green-900);font-size:14px;font-weight:700;margin-bottom:14px}
   .rm-layer strong{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
   .rm-layer ul{list-style:none;padding:0;display:grid;gap:8px}
