@@ -138,6 +138,10 @@ const faq = [
       </div>
       <ul class="rm-cards rm-cards--4">
         {problems.map((p) => <li class="rm-card"><strong>{p.t}</strong><span>{p.d}</span></li>)}
+        <li class="rm-card rm-card--wide">
+          <strong>Every agent runs their own AI.</strong>
+          <span>One is on ChatGPT, one on Claude, another on Grok. None of them share what they learn or know what the others posted. You can't build marketing that improves every month on tools that don't talk to each other. This is where Deepvine comes in: one connected system for the whole team.</span>
+        </li>
       </ul>
     </div>
   </section>
@@ -366,6 +370,9 @@ const faq = [
   .rm-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px}
   .rm-card strong{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
   .rm-card span{display:block;font-size:15.5px;line-height:1.6;color:var(--muted)}
+  .rm-card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 40px;align-items:start;background:var(--green-900);border-color:var(--green-900)}
+  .rm-card--wide strong{color:#fff;font-size:22px;margin-bottom:0}
+  .rm-card--wide span{color:#dfe7e1;font-size:16px}
 
   .rm-steps3{grid-template-columns:repeat(3,1fr)}
   .rm-step__n,.rm-journey__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
@@ -438,6 +445,7 @@ const faq = [
     .rm-stats{grid-template-columns:1fr 1fr;row-gap:28px}
     .rm-stats li:nth-child(3){border-left:0;padding-left:0}
     .rm-cards--4{grid-template-columns:1fr 1fr}
+    .rm-card--wide{grid-template-columns:1fr}
     .rm-flow{grid-template-columns:1fr 1fr}
     .rm-layer:nth-child(3)::before{display:none}
   }
