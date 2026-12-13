@@ -188,6 +188,38 @@ const faq = [
     </div>
   </section>
 
+  <section class="rm-sec" aria-label="Why real video">
+    <div class="container rm-trust">
+      <div>
+        <p class="eyebrow">Why real video</p>
+        <h2>Your clients trust you. Not AI slop.</h2>
+        <p class="lead">A home is the largest purchase most people ever make. Before they trust you with it, they want to see your face and hear how you explain things. In a feed full of AI-generated content, real video of you and your team stands out.</p>
+        <p class="lead">You film and build the relationship. We apply AI where it helps and never where it would cost you a client's trust.</p>
+        <p class="rm-trust__close">Trust matters. Let's start building it.</p>
+        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="trust">{cta} <span class="arrow">→</span></a>
+      </div>
+      <div class="rm-split">
+        <div class="rm-split__col">
+          <p class="rm-split__head">On camera: you</p>
+          <ul>
+            <li>Your face, your voice, your delivery</li>
+            <li>Your team and your market knowledge</li>
+            <li>The relationship with your clients</li>
+          </ul>
+        </div>
+        <div class="rm-split__col rm-split__col--ai">
+          <p class="rm-split__head">Behind the scenes: AI</p>
+          <ul>
+            <li>Researching and ranking topics</li>
+            <li>Sending viewers the link they asked for</li>
+            <li>Studying what worked each month</li>
+          </ul>
+        </div>
+        <p class="rm-split__never">No AI-generated faces, voices or images of you. Ever.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="rm-sec rm-sec--dark" aria-label="The connected system">
     <div class="container">
       <div class="sec-head">
@@ -342,6 +374,19 @@ const faq = [
   .rm-chans p{font-size:15px;font-weight:600;color:var(--ink)}
   .rm-chans ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .rm-chans li{font-size:15px;font-weight:500;color:var(--ink-2);background:var(--white);border:1px solid var(--line-2);border-radius:var(--pill);padding:8px 16px}
+  .rm-trust{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .rm-trust h2{font-size:clamp(30px,3vw,40px);margin-bottom:16px}
+  .rm-trust .lead{color:var(--muted);margin-bottom:14px}
+  .rm-trust__close{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:22px 0 22px;color:var(--ink)}
+  .rm-split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .rm-split__col{border:1px solid var(--line);border-radius:16px;padding:24px 22px 26px;background:var(--bg)}
+  .rm-split__col--ai{background:var(--green-900);border-color:var(--green-900)}
+  .rm-split__head{font-size:16px;font-weight:600;margin-bottom:14px;color:var(--ink)}
+  .rm-split__col--ai .rm-split__head{color:#9be3b3}
+  .rm-split ul{list-style:none;padding:0;display:grid;gap:10px}
+  .rm-split li{font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+  .rm-split__col--ai li{color:#dfe7e1}
+  .rm-split__never{grid-column:1/-1;font-size:15.5px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--white)}
   .rm-research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
   .rm-research h2{font-size:clamp(30px,3vw,40px);margin-bottom:14px}
   .rm-research .lead{color:var(--muted);margin-bottom:26px}
@@ -394,7 +439,7 @@ const faq = [
     .rm-layer:nth-child(3)::before{display:none}
   }
   @media (max-width:960px){
-    .rm-price,.rm-book,.rm-research{grid-template-columns:minmax(0,1fr)}
+    .rm-price,.rm-book,.rm-research,.rm-trust{grid-template-columns:minmax(0,1fr)}
     .rm-journey{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
@@ -406,7 +451,7 @@ const faq = [
     .rm-stats li{padding:16px 0}
     .rm-stats li:first-child{padding-top:0}
     .rm-stats li+li{border-left:0;border-top:1px solid var(--line)}
-    .rm-cards--4,.rm-steps3,.rm-flow,.rm-journey{grid-template-columns:1fr}
+    .rm-cards--4,.rm-steps3,.rm-flow,.rm-journey,.rm-split{grid-template-columns:1fr}
     .rm-layer+.rm-layer::before{display:block;left:50%;top:-18px;transform:translateX(-50%) rotate(135deg)}
     .rm-vsl__play{width:52px;height:52px}
     .rm-price__box{padding:28px 24px}
