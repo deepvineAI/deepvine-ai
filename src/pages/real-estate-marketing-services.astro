@@ -127,7 +127,7 @@ const faq = [
     <div class="container">
       <div class="sec-head">
         <p class="eyebrow">The problem</p>
-        <h2>You sell real estate. You shouldn't have to run an AI marketing tech company too.</h2>
+        <h2 class="rm-bal">You sell real estate. You shouldn't have to run an AI marketing tech company too.</h2>
       </div>
       <ul class="rm-cards rm-cards--2">
         {problems.map((p) => <li class="rm-card"><strong>{p.t}</strong><span>{p.d}</span><em class="rm-card__k">{p.k}</em></li>)}
@@ -413,6 +413,7 @@ const faq = [
   .rm-engine__three{margin-top:32px;max-width:860px;font-size:clamp(18px,1.7vw,21px);line-height:1.45;letter-spacing:-.015em;color:#c9d3cb}
   .rm-engine__three strong{color:#fff;font-weight:600}
   .rm-nw{white-space:nowrap}
+  .rm-bal{text-wrap:balance}
   @media (prefers-reduced-motion:reduce){.rm-agent::before,.rm-agents::before{animation:none}}
 
   .rm-price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
