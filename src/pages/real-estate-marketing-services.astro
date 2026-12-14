@@ -90,6 +90,7 @@ const engineFacts = [
 ];
 
 // Top hero. The scene on the right is cut from the hero graphic (public/assets/img/rm-hero-*); the text and buttons are live.
+// Files in /assets are cached by browsers for a year, so a changed picture needs a new file name (bump the v2 in rm-hero-*-v2-*).
 const heroFacts = [
   { k: 'camera', t: '90 Minutes', d: 'Monthly Filming' },
   { k: 'layers', t: 'Fully Managed', d: 'End-to-End Execution' },
@@ -160,8 +161,8 @@ const faq = [
         </div>
         <figure class="rm-top__art">
           <picture>
-            <source media="(min-width:1240px)" srcset="/assets/img/rm-hero-art-1100.webp 1100w, /assets/img/rm-hero-art-1540.webp 1540w" sizes="min(975px, 57.8vw)" width="1540" height="1200" />
-            <img src="/assets/img/rm-hero-card-900.webp" srcset="/assets/img/rm-hero-card-640.webp 640w, /assets/img/rm-hero-card-760.webp 760w, /assets/img/rm-hero-card-900.webp 900w, /assets/img/rm-hero-card-1050.webp 1050w, /assets/img/rm-hero-card-1300.webp 1300w" sizes="(min-width:761px) 38vw, calc(100vw - 40px)" width="1300" height="1200" alt="A laptop playing a home tour video above four steps, Research, Content, Capture and CRM, that feed the Deepvine.AI Intelligence Layer, which gets smarter every month" fetchpriority="high" decoding="async" />
+            <source media="(min-width:1240px)" srcset="/assets/img/rm-hero-art-v2-1100.webp 1100w, /assets/img/rm-hero-art-v2-1540.webp 1540w" sizes="min(975px, 57.8vw)" width="1540" height="1200" />
+            <img src="/assets/img/rm-hero-card-v2-900.webp" srcset="/assets/img/rm-hero-card-v2-640.webp 640w, /assets/img/rm-hero-card-v2-760.webp 760w, /assets/img/rm-hero-card-v2-900.webp 900w, /assets/img/rm-hero-card-v2-1050.webp 1050w, /assets/img/rm-hero-card-v2-1300.webp 1300w" sizes="(min-width:761px) 38vw, calc(100vw - 40px)" width="1300" height="1200" alt="A laptop playing a home tour video above four steps, Research, Content, Capture and CRM, that feed the Deepvine.AI Intelligence Layer, which gets smarter every month" fetchpriority="high" decoding="async" />
           </picture>
           <a class="rm-top__play" href="#how" tabindex="-1" aria-hidden="true"></a>
         </figure>
