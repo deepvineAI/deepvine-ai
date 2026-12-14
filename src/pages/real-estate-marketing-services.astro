@@ -32,6 +32,8 @@ const flowChannels = [
   { k: 'youtube', n: 'YouTube' },
   { k: 'tiktok', n: 'TikTok' },
 ];
+// The other two of the six channels. They have no icon art, so the strip lists them by name.
+const flowMore = ['X', 'LinkedIn'];
 
 const problems = [
   { t: 'Your agents are not social media marketers.', d: 'Consistency wins, but they post for two weeks and stop when a busy month hits. Research, scripts, filming, editing, scheduling and automations are a full-time job.', k: 'That job shouldn\'t be on your agents, or on you.' },
@@ -136,6 +138,7 @@ const faq = [
       </ol>
       <ul class="rm-flow__chans" aria-label="Where the content is published">
         {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
+        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
       </ul>
       <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
     </div>
@@ -366,11 +369,13 @@ const faq = [
   .rm-flow__card strong{display:flex;align-items:flex-end;justify-content:center;height:clamp(40px,4.2vw,60px);margin-top:clamp(8px,1vw,14px);font-size:clamp(38px,4vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1;color:#0a6b41;white-space:nowrap}
   .rm-flow__card--camera strong{font-size:clamp(28px,2.9vw,44px);color:var(--ink);padding-bottom:.07em}
   .rm-flow__l{margin-top:10px;font-size:clamp(15px,1.35vw,19px);line-height:1.3;color:#3b4a57}
-  .rm-flow__chans{list-style:none;margin:clamp(26px,3vw,42px) auto 0;padding:clamp(10px,1.2vw,16px) 8px;max-width:1040px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:clamp(20px,2.2vw,30px);
+  .rm-flow__chans{list-style:none;margin:clamp(26px,3vw,42px) auto 0;padding:clamp(10px,1.2vw,16px) 8px;max-width:1120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.05fr);border-radius:clamp(20px,2.2vw,30px);
     background:#f8f8f7;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px var(--line),0 14px 30px -26px rgba(16,40,28,.35)}
   .rm-flow__chans li{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,18px);padding:2px 8px;font-size:clamp(16px,1.6vw,22px);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
   .rm-flow__chans li+li::before{content:'';position:absolute;left:0;top:50%;height:30px;margin-top:-15px;border-left:1.5px solid #b9cdc2}
   .rm-flow__chans img{flex:none;width:clamp(40px,4vw,56px);height:auto}
+  .rm-flow__chans .rm-flow__more{gap:.4em;white-space:nowrap}
+  .rm-flow__more b{font-weight:600;color:#0a6b41}
   .rm-proof__note{margin:clamp(20px,2.2vw,28px) auto 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:760px;text-align:center}
 
   .rm-sec{padding:96px 0;background:var(--white)}
@@ -468,6 +473,9 @@ const faq = [
     .rm-flow__card strong{height:clamp(42px,6.2vw,60px);font-size:clamp(40px,6vw,58px)}
     .rm-flow__card--camera strong{font-size:clamp(31px,4.7vw,46px)}
     .rm-flow__l{font-size:clamp(16px,2vw,19px)}
+    .rm-flow__chans{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+    .rm-flow__chans .rm-flow__more{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}
+    .rm-flow__chans .rm-flow__more::before{display:none}
     .rm-card--wide{grid-template-columns:1fr}
     .rm-card--wide .rm-card__k{grid-column:auto;margin-top:8px}
   }
@@ -501,6 +509,7 @@ const faq = [
     .rm-flow__chans{grid-template-columns:1fr 1fr;row-gap:10px;padding:14px 12px}
     .rm-flow__chans li{justify-content:flex-start;padding-left:10px}
     .rm-flow__chans li+li::before{display:none}
+    .rm-flow__chans .rm-flow__more{justify-content:center;padding-left:8px}
     .rm-cards--2,.rm-steps3,.rm-split{grid-template-columns:1fr}
     .rm-engine{margin-top:40px;padding:40px 14px 14px}
     .rm-engine__name{left:14px;font-size:14px;padding:8px 15px 8px 12px}
