@@ -18,12 +18,22 @@ const cta = 'Book My Free Growth Strategy Call';
 const ctaShort = 'Book a call';
 const HAS_VIDEO = false; // set true and add the player once the founder video exists
 
-const stats = [
-  { n: '90 min', l: 'of filming a month' },
-  { n: '70+', l: 'short videos a month' },
-  { n: '3', l: 'long-form videos a month' },
-  { n: '350+', l: 'posts a month across six channels' },
+// Proof graphic: one filming session flowing into a month of content. Art is in public/assets/img (rm-flow-*, rm-chan-*).
+// s = how much of the art box the picture fills, so the four pictures sit at the same visual weight.
+const flow = [
+  { k: 'camera', n: '90 minutes', l: 'Raw video footage', w: 447, h: 465, s: 1 },
+  { k: 'phones', n: '70+', l: 'Short videos', w: 541, h: 445, s: 0.9 },
+  { k: 'player', n: '3', l: 'Long-form videos', w: 583, h: 367, s: 0.72 },
+  { k: 'share', n: '350+', l: 'Social posts', w: 561, h: 419, s: 0.82 },
 ];
+const flowChannels = [
+  { k: 'instagram', n: 'Instagram' },
+  { k: 'facebook', n: 'Facebook' },
+  { k: 'youtube', n: 'YouTube' },
+  { k: 'tiktok', n: 'TikTok' },
+];
+// The other two of the six channels. They have no icon art, so the strip lists them by name.
+const flowMore = ['X', 'LinkedIn'];
 
 const problems = [
   { t: 'Your agents are not social media marketers.', d: 'Consistency wins, but they post for two weeks and stop when a busy month hits. Research, scripts, filming, editing, scheduling and automations are a full-time job.', k: 'That job shouldn\'t be on your agents, or on you.' },
@@ -116,8 +126,19 @@ const faq = [
   <section class="rm-proof" aria-label="Current client">
     <div class="container">
       <p class="eyebrow">Already running for a real estate team</p>
-      <ul class="rm-stats">
-        {stats.map((s) => <li><strong>{s.n}</strong><span>{s.l}</span></li>)}
+      <h2 class="rm-flow__title">One session. <span>An entire month of content.</span></h2>
+      <ol class="rm-flow">
+        {flow.map((f) => (
+          <li class={`rm-flow__card rm-flow__card--${f.k}`}>
+            <span class="rm-flow__art"><img src={`/assets/img/rm-flow-${f.k}.webp`} width={f.w} height={f.h} style={`--s:${f.s}`} alt="" loading="lazy" /></span>
+            <strong>{f.n}</strong>
+            <span class="rm-flow__l">{f.l}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="rm-flow__chans" aria-label="Where the content is published">
+        {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
+        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
       </ul>
       <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
     </div>
@@ -332,13 +353,30 @@ const faq = [
   .rm-vsl figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:right}
 
   .rm-proof{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0 52px}
-  .rm-stats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:22px}
-  .rm-stats li{padding:4px 28px}
-  .rm-stats li:first-child{padding-left:0}
-  .rm-stats li+li{border-left:1px solid var(--line)}
-  .rm-stats strong{display:block;font-size:clamp(34px,3.8vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
-  .rm-stats span{display:block;margin-top:8px;font-size:16px;color:var(--muted)}
-  .rm-proof__note{font-size:14.5px;line-height:1.55;color:var(--muted);max-width:760px}
+  .rm-proof .eyebrow{text-align:center;text-wrap:balance}
+  /* Proof graphic: one session -> short videos -> long-form -> posts. The emerald is the graphic's own and is used only here. */
+  .rm-flow__title{margin:6px auto 0;max-width:24em;text-align:center;text-transform:uppercase;font-size:clamp(23px,3.25vw,46px);font-weight:700;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+  .rm-flow__title span{color:#0a6b41}
+  .rm-flow__title::after{content:'';display:block;width:clamp(96px,12vw,170px);height:6px;border-radius:3px;background:#5fcf9f;margin:clamp(14px,1.7vw,22px) auto clamp(26px,3vw,40px)}
+  .rm-flow{--g:clamp(40px,4.4vw,60px);list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+  .rm-flow__card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(12px,1.4vw,20px) 12px clamp(22px,2.3vw,32px);border-radius:clamp(20px,2.1vw,30px);
+    background:linear-gradient(180deg,#f8f8f8,#f1f2f1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 0 1px rgba(16,16,16,.035),0 24px 40px -30px rgba(16,40,28,.38)}
+  .rm-flow__card+.rm-flow__card{background:linear-gradient(180deg,#eef8f2,#e2f3e9)}
+  .rm-flow__card+.rm-flow__card::before{content:'';position:absolute;top:45%;left:calc(var(--g)*-.5 - 14px);width:28px;height:28px;margin-top:-14px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M4 14h19M15.5 6.5 23 14l-7.5 7.5' fill='none' stroke='%230a6b41' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .rm-flow__art{position:relative;display:block;width:100%;aspect-ratio:10/7}
+  .rm-flow__art img{position:absolute;inset:0;margin:auto;width:auto;height:calc(var(--s)*100%);max-width:100%;object-fit:contain}
+  .rm-flow__card strong{display:flex;align-items:flex-end;justify-content:center;height:clamp(40px,4.2vw,60px);margin-top:clamp(8px,1vw,14px);font-size:clamp(38px,4vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1;color:#0a6b41;white-space:nowrap}
+  .rm-flow__card--camera strong{font-size:clamp(28px,2.9vw,44px);color:var(--ink);padding-bottom:.07em}
+  .rm-flow__l{margin-top:10px;font-size:clamp(15px,1.35vw,19px);line-height:1.3;color:#3b4a57}
+  .rm-flow__chans{list-style:none;margin:clamp(26px,3vw,42px) auto 0;padding:clamp(10px,1.2vw,16px) 8px;max-width:1120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.05fr);border-radius:clamp(20px,2.2vw,30px);
+    background:#f8f8f7;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px var(--line),0 14px 30px -26px rgba(16,40,28,.35)}
+  .rm-flow__chans li{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.2vw,18px);padding:2px 8px;font-size:clamp(16px,1.6vw,22px);font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+  .rm-flow__chans li+li::before{content:'';position:absolute;left:0;top:50%;height:30px;margin-top:-15px;border-left:1.5px solid #b9cdc2}
+  .rm-flow__chans img{flex:none;width:clamp(40px,4vw,56px);height:auto}
+  .rm-flow__chans .rm-flow__more{gap:.4em;white-space:nowrap}
+  .rm-flow__more b{font-weight:600;color:#0a6b41}
+  .rm-proof__note{margin:clamp(20px,2.2vw,28px) auto 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:760px;text-align:center}
 
   .rm-sec{padding:96px 0;background:var(--white)}
   .rm-sec--band{background:var(--band)}
@@ -429,8 +467,15 @@ const faq = [
   .rm-list li svg{flex:none;width:20px;height:20px;margin-top:2px}
 
   @media (max-width:1100px){
-    .rm-stats{grid-template-columns:1fr 1fr;row-gap:28px}
-    .rm-stats li:nth-child(3){border-left:0;padding-left:0}
+    .rm-flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+    .rm-flow__card:nth-child(odd)::before{display:none}
+    .rm-flow__art{aspect-ratio:auto;height:clamp(128px,22vw,200px)}
+    .rm-flow__card strong{height:clamp(42px,6.2vw,60px);font-size:clamp(40px,6vw,58px)}
+    .rm-flow__card--camera strong{font-size:clamp(31px,4.7vw,46px)}
+    .rm-flow__l{font-size:clamp(16px,2vw,19px)}
+    .rm-flow__chans{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+    .rm-flow__chans .rm-flow__more{grid-column:1/-1;padding-top:12px;border-top:1px solid var(--line)}
+    .rm-flow__chans .rm-flow__more::before{display:none}
     .rm-card--wide{grid-template-columns:1fr}
     .rm-card--wide .rm-card__k{grid-column:auto;margin-top:8px}
   }
@@ -452,10 +497,19 @@ const faq = [
     .rm-cta-short{display:inline}
     .rm-sec{padding:64px 0}
     .rm-proof{padding:40px 0}
-    .rm-stats{grid-template-columns:1fr}
-    .rm-stats li{padding:16px 0}
-    .rm-stats li:first-child{padding-top:0}
-    .rm-stats li+li{border-left:0;border-top:1px solid var(--line)}
+    .rm-flow__title::after{height:5px}
+    .rm-flow{grid-template-columns:minmax(0,1fr);row-gap:34px}
+    .rm-flow__card{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:14px 16px 14px 10px;border-radius:20px}
+    .rm-flow__art{grid-row:1/span 2;height:112px}
+    .rm-flow__card strong{justify-content:flex-start;align-self:end;height:auto;margin:0;font-size:40px}
+    .rm-flow__card--camera strong{font-size:min(31px,7.6vw);padding-bottom:0}
+    .rm-flow__l{align-self:start;margin-top:6px;font-size:16px}
+    .rm-flow__card:nth-child(odd)::before{display:block}
+    .rm-flow__card+.rm-flow__card::before{top:-31px;left:50%;margin:0 0 0 -14px;transform:rotate(90deg)}
+    .rm-flow__chans{grid-template-columns:1fr 1fr;row-gap:10px;padding:14px 12px}
+    .rm-flow__chans li{justify-content:flex-start;padding-left:10px}
+    .rm-flow__chans li+li::before{display:none}
+    .rm-flow__chans .rm-flow__more{justify-content:center;padding-left:8px}
     .rm-cards--2,.rm-steps3,.rm-split{grid-template-columns:1fr}
     .rm-engine{margin-top:40px;padding:40px 14px 14px}
     .rm-engine__name{left:14px;font-size:14px;padding:8px 15px 8px 12px}
@@ -471,6 +525,9 @@ const faq = [
     .rm-price__box{padding:28px 24px}
   }
   @media (max-width:360px){
+    .rm-flow__chans{padding:12px 8px}
+    .rm-flow__chans li{padding-left:4px;gap:8px;font-size:15px}
+    .rm-flow__chans img{width:34px}
     .rm-page .phero--split h1{font-size:24px!important}
     .rm-page .phero .pills{gap:8px}
     .rm-engine__name{font-size:12.5px;gap:6px;padding:7px 11px 7px 9px;left:10px}
