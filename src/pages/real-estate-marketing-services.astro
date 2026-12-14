@@ -78,12 +78,17 @@ const topics = [
 
 const channels = ['Facebook', 'Instagram', 'TikTok', 'YouTube', 'X', 'LinkedIn'];
 
-const agents = [
-  { k: 'Content', who: 'Deepvine Research Agent', d: 'Analyzes thousands of data points to rank the topics worth filming and build your content calendar each month.', i: 'M3 7.5A1.5 1.5 0 0 1 4.5 6h9A1.5 1.5 0 0 1 15 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 3 16.5zM15 10.5l5.5-3v9l-5.5-3' },
-  { k: 'Social Responder', who: 'Deepvine Social Media Agent', d: 'Replies when viewers comment or DM. Leads are captured into your CRM 24/7.', i: 'M4 5.5h16v10.5H10l-4.5 3.5V16H4z' },
-  { k: 'Landing Page', who: 'Lead Capture Agent', d: 'Monitoring 24/7. Captures every buyer and seller who raises a hand.', i: 'M3.5 5.5h17v13h-17zM3.5 9.5h17M7 14h6' },
-  { k: 'CRM', who: 'Deepvine CRM Agent', d: 'Pushes each lead into your CRM the moment it is captured.', i: 'M5 6.5C5 5.1 8.1 4 12 4s7 1.1 7 2.5S15.9 9 12 9 5 7.9 5 6.500zM5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5' },
-  { k: 'Intelligence', who: 'Deepvine Intelligence Agent', d: 'Reviews what worked and plans next month\'s content from your data. Nothing is a guess.', i: 'M4 19.500h16M6.5 15.5l3.5-4 3 2.5 4.5-6M14.5 8h3v3' },
+// Engine diagram ("The Deepvine difference"). Pictures are in public/assets/img (rm-eng-*), cut from the section's graphic.
+const engine = [
+  { k: 'search', a: 'Search', b: 'Intelligence', d: 'Find what your next clients are searching for.' },
+  { k: 'content', a: 'Targeted', b: 'Content', d: 'Create and distribute high-intent content across your channels.' },
+  { k: 'capture', a: 'Lead', b: 'Capture', d: 'Turn attention into qualified opportunities.' },
+  { k: 'crm', a: 'CRM', b: 'Integration', d: 'Keep opportunities connected and your pipeline moving.' },
+];
+const engineFacts = [
+  { k: 'camera', t: 'Only 90 Minutes', d: 'of Monthly Filming' },
+  { k: 'layers', t: 'Fully Managed', d: 'End-to-End Execution' },
+  { k: 'bars', t: 'Continuously Smarter', d: 'Performance-Driven Optimization' },
 ];
 
 const included = [
@@ -227,38 +232,70 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-sec rm-sec--dark" id="engine" aria-label="The Deepvine Marketing Growth Engine">
+  <section class="rm-sec rm-sec--dark" id="engine" aria-label="The Deepvine difference">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head rm-eng__head">
         <p class="eyebrow rm-eyebrow--light">The Deepvine difference</p>
-        <h2>Your marketing doesn't end when we publish a video.</h2>
-        <p class="lead rm-engine__lead">Five Deepvine AI agents run every step inside one closed system. Your own agents just film and take the calls.</p>
+        <h2>A turnkey, <span class="rm-nw">AI-native</span> infrastructure that keeps your real estate business <em>discoverable and competitive.</em></h2>
       </div>
-      <div class="rm-engine">
-        <p class="rm-engine__name">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.7 5.700L4 15.500M4 20v-4.500h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Deepvine Marketing Growth Engine
-        </p>
-        <ol class="rm-agents">
-          {agents.map((a) => (
-            <li class="rm-agent">
-              <span class="rm-agent__ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={a.i} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <strong>{a.k}</strong>
-              <span class="rm-agent__who">{a.who}</span>
-              <span class="rm-agent__d">{a.d}</span>
+      <div class="rm-eng">
+        <ol class="rm-eng__steps">
+          {engine.map((e, i) => (
+            <li class="rm-eng__step">
+              {i === 0 && <i class="rm-eng__back" aria-hidden="true"></i>}
+              <div class="rm-eng__top">
+                <span class="rm-eng__ic">
+                  {e.k === 'search' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                  {e.k === 'content' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 9.3v5.4l4.7-2.7z" fill="currentColor"/></svg>}
+                  {e.k === 'capture' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.6" r="3.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.6 19c0-3 2.4-5 5.4-5s5.4 2 5.4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.9" cy="7.9" r="2.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 12.9c2.200.2 3.600 1.800 3.600 4.100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                  {e.k === 'crm' && <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.4" rx="7" ry="2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 6.4v11.2c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700V6.4M5 12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                </span>
+                <strong>{e.a} <br />{e.b}</strong>
+              </div>
+              <p>{e.d}</p>
+              <div class="rm-eng__art" aria-hidden="true">
+                {e.k === 'search' && (
+                  <div class="rm-eng__search">
+                    <span class="rm-eng__q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Charlotte homes for sale</span>
+                    <span class="rm-eng__bars"><i style="--v:70%"></i><i style="--v:50%"></i><i style="--v:74%"></i></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" fill="currentColor"/><rect x="9.8" y="10" width="4.4" height="10.5" rx="1.2" fill="currentColor"/><rect x="16.1" y="4.5" width="4.4" height="16" rx="1.2" fill="currentColor"/></svg>
+                  </div>
+                )}
+                {e.k === 'content' && <img src="/assets/img/rm-eng-video.webp" width="560" height="299" alt="" loading="lazy" />}
+                {e.k === 'capture' && (
+                  <div class="rm-eng__form">
+                    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.200 19.500c0-3.500 3-5.900 6.800-5.900s6.800 2.400 6.800 5.900" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></span>
+                    <span><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m4.200 7.600 7.800 5.800 7.800-5.800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></span>
+                    <b><svg viewBox="0 0 24 24"><path d="m6 12.500 4.200 4.200L18.200 7.800" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+                  </div>
+                )}
+                {e.k === 'crm' && <img src="/assets/img/rm-eng-laptop.webp" width="560" height="319" alt="" loading="lazy" />}
+              </div>
             </li>
           ))}
         </ol>
-        <div class="rm-brain">
-          <span class="rm-brain__ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.500v5.300M12 15.200v5.300M3.5 12h5.300M15.2 12h5.300M6 6l3.7 3.700M14.3 14.3 18 18M18 6l-3.7 3.700M9.7 14.3 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-          <p class="rm-brain__t"><strong>Team Brain</strong><span>Every step reports here. By month twelve, your marketing runs on a year of your own results.</span></p>
-          <p class="rm-brain__loop">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.700L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.7 5.700L4 15.500M4 20v-4.500h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Feeds next month's research
-          </p>
+        <div class="rm-eng__layer">
+          <img src="/assets/img/rm-eng-brain.webp" width="169" height="140" alt="" loading="lazy" />
+          <p class="rm-eng__name"><strong>Deepvine Intelligence Layer</strong><span>Analyze <i>&bull;</i> Learn <i>&bull;</i> Optimize <i>&bull;</i> Improve</span></p>
+          <span class="rm-eng__live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Running 24/7</span>
+          <i class="rm-eng__fwd" aria-hidden="true"></i>
         </div>
+        <p class="rm-eng__loop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" fill="currentColor"/><rect x="9.8" y="10" width="4.4" height="10.5" rx="1.2" fill="currentColor"/><rect x="16.1" y="4.5" width="4.4" height="16" rx="1.2" fill="currentColor"/></svg><span>Feeds next month&rsquo;s search topics and content strategy.</span></p>
       </div>
-      <p class="rm-engine__three">Marketing generates attention. Infrastructure converts it. Intelligence improves it. <strong>We manage all three.</strong> Your <span class="rm-nw">AI-native</span> growth operations partner.</p>
+      <ul class="rm-eng__facts">
+        {engineFacts.map((f) => (
+          <li>
+            <div>
+              <span>
+                {f.k === 'camera' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m15.5 10.6 5.500-3v8.800l-5.500-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                {f.k === 'layers' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 8.400 4.400L12 12.400 3.600 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m3.600 12 8.400 4.400 8.400-4.400M3.600 16l8.400 4.400 8.400-4.400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>}
+                {f.k === 'bars' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="14" width="4.4" height="6.5" rx="1.2" fill="currentColor"/><rect x="9.8" y="10" width="4.4" height="10.5" rx="1.2" fill="currentColor"/><rect x="16.1" y="4.5" width="4.4" height="16" rx="1.2" fill="currentColor"/></svg>}
+              </span>
+              <p><strong>{f.t}</strong>{f.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -518,29 +555,73 @@ const faq = [
   .rm-rank__t{flex:1;font-size:15.5px;line-height:1.4;color:var(--ink)}
   .rm-rank__t i{display:block;height:6px;border-radius:3px;background:var(--green-500);margin-top:8px}
   .rm-rank figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  .rm-engine__lead{margin-top:16px;max-width:620px}
-  .rm-engine{position:relative;margin-top:46px;border:1.5px solid rgba(127,211,154,.62);border-radius:28px;padding:52px 26px 26px;background:linear-gradient(180deg,rgba(127,211,154,.09),rgba(127,211,154,.02))}
-  .rm-engine__name{position:absolute;top:0;left:26px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:9px;margin:0;padding:9px 20px 9px 15px;border-radius:var(--pill);background:#7fd39a;color:var(--green-900);font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-  .rm-engine__name svg{flex:none}
-  .rm-agents{position:relative;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-  .rm-agent{position:relative;display:flex;flex-direction:column;background:#13251a;border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:20px 18px 22px}
-  .rm-agent__ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(127,211,154,.15);color:#7fd39a;margin-bottom:16px}
-  .rm-agent strong{font-size:19px;letter-spacing:-.02em;line-height:1.2;color:#fff}
-  .rm-agent__who{margin-top:6px;font-size:13.5px;font-weight:600;line-height:1.3;color:#7fd39a}
-  .rm-agent__d{margin-top:12px;font-size:15px;line-height:1.5;color:#c9d3cb}
-  .rm-agent+.rm-agent::after{content:'';position:absolute;left:-13px;top:35px;width:8px;height:8px;border-top:2px solid #7fd39a;border-right:2px solid #7fd39a;transform:rotate(45deg)}
-  .rm-agent::before{content:'';position:absolute;left:50%;top:100%;width:2px;height:30px;margin:1px 0 0 -1px;background:repeating-linear-gradient(180deg,#7fd39a 0 5px,transparent 5px 10px);animation:rm-feed 1.1s linear infinite}
+  /* Engine diagram ("The Deepvine difference"): light cards on the dark section. Greens come from its own graphic. */
+  .rm-eng__head{max-width:1060px}
+  .rm-eng__head h2{text-wrap:balance}
+  .rm-eng__head h2 em{font-style:normal;color:#8be3a8}
+  .rm-eng{--rail:clamp(40px,3.6vw,50px);--rx:calc(var(--rail) - 14px);--cg:32px;--ph:108px;--lg:22px;--lh:68px;--lw:min(452px,44cqw);--gapx:calc((100cqw - var(--lw))/2);--ln:#74c487;
+    container-type:inline-size;position:relative;margin-top:8px;padding:0 var(--rail)}
+  .rm-eng__steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.1vw,42px)}
+  .rm-eng__step{position:relative;display:flex;flex-direction:column;padding:clamp(14px,1.4vw,18px) clamp(12px,1.3vw,17px) clamp(15px,1.5vw,19px);border-radius:clamp(20px,2vw,26px);
+    background:linear-gradient(180deg,#f9f9f9,#e6ebe7);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 26px 44px -28px rgba(0,0,0,.8)}
+  .rm-eng__top{display:flex;align-items:center;gap:clamp(9px,1vw,13px)}
+  .rm-eng__ic{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(44px,4.2vw,54px);aspect-ratio:1;border-radius:clamp(12px,1.2vw,15px);
+    background:linear-gradient(140deg,#4e845a,#113721);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 9px 14px -9px rgba(17,55,33,.9)}
+  .rm-eng__ic svg{width:54%;height:54%}
+  .rm-eng__top strong{font-size:clamp(16px,1.55vw,21px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .rm-eng__step>p{margin:clamp(10px,1.1vw,14px) 0;text-align:center;font-size:clamp(13.5px,1.14vw,15.5px);line-height:1.36;color:#1c2a22;text-wrap:balance}
+  .rm-eng__art{container-type:inline-size;margin-top:auto;height:clamp(104px,10.4vw,134px);display:flex;align-items:center;justify-content:center}
+  .rm-eng__art img{width:auto;height:auto;max-width:100%;max-height:100%;filter:drop-shadow(0 10px 12px rgba(16,40,28,.3))}
+  .rm-eng__search{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 10px;align-items:end;color:#1f4f2f}
+  .rm-eng__q{grid-column:1/-1;display:flex;align-items:center;gap:.55em;padding:.66em .9em;border-radius:999px;background:#e2e8e3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 6px 10px -8px rgba(16,40,28,.5);
+    font-size:min(13.5px,6.4cqw);font-weight:600;letter-spacing:-.015em;white-space:nowrap;color:var(--ink)}
+  .rm-eng__q svg{flex:none;width:1.35em;height:1.35em;color:#1f4f2f}
+  .rm-eng__bars{display:grid;gap:8px;padding-left:6px}
+  .rm-eng__bars i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#285538 var(--v),#b8cabe var(--v))}
+  .rm-eng__search>svg{width:30px;height:30px}
+  .rm-eng__form{width:100%;display:grid;gap:9px;padding:12px 14px 13px;border-radius:16px;background:#d9e1db;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+  .rm-eng__form span{display:flex;align-items:center;gap:10px;color:#1f4f2f}
+  .rm-eng__form span svg{flex:none;width:20px;height:20px}
+  .rm-eng__form span i{flex:1;height:11px;border-radius:6px;background:#b7beb8}
+  .rm-eng__form b{display:flex;align-items:center;justify-content:center;height:clamp(26px,2.6vw,32px);border-radius:999px;background:linear-gradient(180deg,#30663d,#255831);color:#fff}
+  .rm-eng__form b svg{width:20px;height:20px}
+  .rm-eng__step+.rm-eng__step::before{content:'';position:absolute;top:41%;right:100%;width:clamp(26px,3.1vw,42px);height:26px;margin-top:-13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m9 5 7 7-7 7' fill='none' stroke='%237fd39a' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat}
+  .rm-eng__step::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:var(--cg);margin-left:-1px;background:repeating-linear-gradient(180deg,#7fd39a 0 5px,transparent 5px 10px);animation:rm-feed 1.1s linear infinite}
   @keyframes rm-feed{to{background-position:0 10px}}
-  .rm-brain{position:relative;margin-top:30px;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,#1d4f33,#143524);border:1px solid rgba(127,211,154,.6);border-radius:18px;padding:22px 24px}
-  .rm-brain__ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#7fd39a;color:var(--green-900)}
-  .rm-brain__t{flex:1;min-width:0;margin:0}
-  .rm-brain__t strong{display:block;font-size:22px;letter-spacing:-.025em;line-height:1.2;color:#fff}
-  .rm-brain__t span{display:block;margin-top:5px;font-size:15.5px;line-height:1.5;color:#dfe7e1}
-  .rm-brain__loop{flex:none;display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 16px;border-radius:var(--pill);border:1px dashed rgba(127,211,154,.75);font-size:14.5px;font-weight:600;color:#c8f2d6}
-  .rm-engine__three{margin-top:32px;max-width:860px;font-size:clamp(18px,1.7vw,21px);line-height:1.45;letter-spacing:-.015em;color:#c9d3cb}
-  .rm-engine__three strong{color:#fff;font-weight:600}
+  .rm-eng__layer{position:relative;margin-top:var(--cg);height:var(--ph);display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,32px);padding:0 clamp(14px,2vw,30px);border-radius:26px;color:#fff;
+    background:radial-gradient(46% 130% at 50% 118%,rgba(150,228,170,.34),rgba(150,228,170,0) 62%),linear-gradient(180deg,#2e5a3d 0%,#1e4631 52%,#173a28 100%);
+    box-shadow:inset 0 1px 0 rgba(190,230,192,.5),inset 0 0 0 1px rgba(127,211,154,.3),0 9px 0 -1px #12301f,0 10px 0 -1px rgba(160,225,175,.55),0 30px 50px -20px rgba(70,170,100,.5)}
+  .rm-eng__layer>img{flex:none;width:auto;height:clamp(40px,4.2vw,54px)}
+  .rm-eng__name{margin:0;padding:0 clamp(14px,2.2vw,32px);border-left:1.5px solid rgba(172,219,177,.38);border-right:1.5px solid rgba(172,219,177,.38);text-align:center}
+  .rm-eng__name strong{display:block;font-size:clamp(21px,2.5vw,33px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  .rm-eng__name span{display:block;margin-top:8px;font-size:clamp(10px,.95vw,13px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#acdbb1}
+  .rm-eng__name span i{font-style:normal;margin:0 .6em;opacity:.8}
+  .rm-eng__live{flex:none;display:inline-flex;align-items:center;gap:9px;padding:10px 18px 10px 14px;border-radius:999px;border:1.5px solid rgba(172,219,177,.55);background:rgba(9,28,18,.5);font-size:clamp(13px,1.2vw,16px);font-weight:600;white-space:nowrap}
+  .rm-eng__live svg{width:1.3em;height:1.3em;color:#acdbb1}
+  .rm-eng__loop{position:relative;z-index:1;display:flex;align-items:center;gap:14px;width:var(--lw);height:var(--lh);margin:var(--lg) auto 0;padding:0 24px 0 20px;border-radius:999px;
+    background:linear-gradient(180deg,#f9f9f9,#e8ede9);color:var(--ink);font-size:clamp(14px,1.3vw,17px);font-weight:700;letter-spacing:-.02em;line-height:1.2;justify-content:center;box-shadow:0 20px 32px -22px rgba(0,0,0,.8)}
+  .rm-eng__loop svg{flex:none;width:30px;height:30px;color:#153f26}
+  .rm-eng__loop span{max-width:17.2em}
+  /* the loop: layer -> "feeds next month" -> back to Search Intelligence */
+  .rm-eng__fwd,.rm-eng__back{filter:drop-shadow(0 0 5px rgba(116,196,135,.5))}
+  .rm-eng__fwd{position:absolute;left:100%;top:50%;width:var(--rx);height:calc(50% + var(--lg) + var(--lh)/2 - 18px);border:2.5px solid var(--ln);border-left:0;border-bottom:0;border-top-right-radius:18px;pointer-events:none}
+  .rm-eng__fwd::after{content:'';position:absolute;top:100%;right:-2.5px;width:calc(var(--rx) + var(--gapx) - 7px);height:18px;border:2.5px solid var(--ln);border-left:0;border-top:0;border-bottom-right-radius:18px}
+  .rm-eng__fwd::before{content:'';position:absolute;top:calc(100% + 9.75px);left:calc(-1*var(--gapx) - 7px);border:7px solid transparent;border-right-color:var(--ln)}
+  .rm-eng__back{position:absolute;left:calc(-1*var(--rx));top:50%;width:calc(var(--rx) + var(--gapx));height:calc(50% + var(--cg) + var(--ph) + var(--lg) + var(--lh)/2 + 1px);border:2.5px solid var(--ln);border-top:0;border-right:0;border-bottom-left-radius:18px;pointer-events:none}
+  .rm-eng__back::before{content:'';position:absolute;left:-2.5px;bottom:100%;width:calc(var(--rx) - 7px);height:18px;border:2.5px solid var(--ln);border-right:0;border-bottom:0;border-top-left-radius:18px}
+  .rm-eng__back::after{content:'';position:absolute;left:calc(var(--rx) - 16.5px);top:-23.75px;border:7px solid transparent;border-left-color:var(--ln)}
+  .rm-eng__facts{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rm-eng__facts li{position:relative;padding:0 clamp(10px,1.5vw,22px)}
+  .rm-eng__facts li:first-child{padding-left:0}
+  .rm-eng__facts li:last-child{padding-right:0}
+  .rm-eng__facts li+li::before{content:'';position:absolute;left:0;top:22%;bottom:22%;border-left:1.5px solid rgba(172,219,177,.34)}
+  .rm-eng__facts div{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);height:100%;padding:11px 20px 11px 11px;border-radius:999px;background:linear-gradient(180deg,#f4f6f4,#e0e7e2);color:var(--ink);box-shadow:0 18px 30px -22px rgba(0,0,0,.8)}
+  .rm-eng__facts span{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(42px,4vw,52px);aspect-ratio:1;border-radius:50%;background:#fff;color:#103620;box-shadow:0 0 0 1px rgba(16,54,32,.08)}
+  .rm-eng__facts span svg{width:56%;height:56%}
+  .rm-eng__facts p{margin:0;min-width:0;font-size:clamp(13px,1.15vw,15.5px);line-height:1.3;color:#1c2a22}
+  .rm-eng__facts strong{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
   .rm-nw{white-space:nowrap}
-  @media (prefers-reduced-motion:reduce){.rm-agent::before,.rm-agents::before{animation:none}}
+  @media (prefers-reduced-motion:reduce){.rm-eng__step::after,.rm-eng__layer::before{animation:none}}
 
   .rm-price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
   .rm-price__box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:36px 34px 32px;box-shadow:0 24px 50px -40px rgba(16,16,16,.35)}
@@ -555,6 +636,25 @@ const faq = [
   .rm-list li svg{flex:none;width:20px;height:20px;margin-top:2px}
 
   @media (max-width:1100px){
+    .rm-eng{padding:0}
+    .rm-eng__back,.rm-eng__fwd,.rm-eng__step+.rm-eng__step::before{display:none}
+    .rm-eng__steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .rm-eng__step:nth-child(-n+2)::after{display:none}
+    .rm-eng__top strong{font-size:clamp(17px,2.5vw,21px)}
+    .rm-eng__step>p{font-size:clamp(14px,1.9vw,15.5px)}
+    .rm-eng__art{height:clamp(110px,17vw,140px)}
+    .rm-eng__layer{height:auto;flex-wrap:wrap;gap:14px 22px;padding:20px 18px}
+    .rm-eng__layer>img{height:46px}
+    .rm-eng__name{padding:0;border:0}
+    .rm-eng__name strong{font-size:clamp(22px,3.6vw,30px)}
+    .rm-eng__name span{font-size:clamp(10px,1.5vw,12.5px)}
+    .rm-eng__live{font-size:14.5px}
+    .rm-eng__loop{width:auto;max-width:520px;height:auto;padding:15px 24px 15px 20px;font-size:16px}
+    .rm-eng__loop span{max-width:none}
+    .rm-eng__loop::before{content:'';position:absolute;left:50%;bottom:100%;width:2px;height:var(--lg);margin-left:-1px;background:repeating-linear-gradient(180deg,#7fd39a 0 5px,transparent 5px 10px);animation:rm-feed 1.1s linear infinite}
+    .rm-eng__facts div{border-radius:22px;padding:12px 16px 12px 12px}
+    .rm-eng__facts p{font-size:clamp(13px,1.6vw,14.5px)}
+    .rm-eng__facts strong{font-size:clamp(15px,1.9vw,18px)}
     .rm-flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
     .rm-flow__card:nth-child(odd)::before{display:none}
     .rm-flow__art{aspect-ratio:auto;height:clamp(128px,22vw,200px)}
@@ -579,18 +679,41 @@ const faq = [
     .rm-ai__chain img{width:52px;height:48px;object-fit:contain}
     .rm-ai__chain strong{font-size:20px}
     .rm-ai__chain li+li::before{top:-34px;left:50%;margin:0 0 0 -15px;transform:rotate(90deg)}
-    .rm-engine{padding:44px 18px 18px;border-radius:22px}
-    .rm-engine__name{left:18px;font-size:15px}
-    .rm-agents{grid-template-columns:minmax(0,1fr);gap:14px;padding-left:26px}
-    .rm-agents::before{content:'';position:absolute;left:8px;top:34px;bottom:-30px;width:2px;background:repeating-linear-gradient(180deg,#7fd39a 0 5px,transparent 5px 10px);animation:rm-feed 1.1s linear infinite}
-    .rm-agent{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:16px 16px 18px}
-    .rm-agent__ic{grid-row:1/span 3;margin:0}
-    .rm-agent strong,.rm-agent__who,.rm-agent__d{grid-column:2}
-    .rm-agent__d{margin-top:8px}
-    .rm-agent::before{left:-23.5px;top:30px;width:11px;height:11px;margin:0;border-radius:50%;background:#7fd39a;box-shadow:0 0 0 4px #12231a;animation:none}
-    .rm-agent+.rm-agent::after{display:none}
   }
   @media (max-width:760px){
+    .rm-eng__steps{grid-template-columns:minmax(0,1fr);gap:34px}
+    .rm-eng__step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);column-gap:14px;align-items:center;padding:14px 16px 16px}
+    .rm-eng__top{grid-column:1/-1}
+    .rm-eng__top br{display:none}
+    .rm-eng__top strong{font-size:min(19px,5.3vw)}
+    .rm-eng__ic{width:42px}
+    .rm-eng__step>p{grid-column:1;margin:10px 0 0;text-align:left;font-size:14.5px;text-wrap:wrap}
+    .rm-eng__art{grid-column:2;grid-row:2;margin:10px 0 0;height:92px}
+    .rm-eng__bars{gap:6px;padding-left:4px}
+    .rm-eng__bars i{height:7px}
+    .rm-eng__search{gap:9px 8px}
+    .rm-eng__search>svg{width:24px;height:24px}
+    .rm-eng__form{gap:7px;padding:9px 11px 10px;border-radius:14px}
+    .rm-eng__form span svg{width:16px;height:16px}
+    .rm-eng__form span i{height:9px}
+    .rm-eng__form b{height:24px}
+    .rm-eng__layer{gap:10px 18px;padding:18px 14px 20px}
+    .rm-eng__layer>img{height:40px}
+    .rm-eng__name{flex:1 1 100%}
+    .rm-eng__name strong{font-size:min(24px,6.1vw)}
+    .rm-eng__name span{font-size:min(11.5px,2.55vw);letter-spacing:.16em;white-space:nowrap}
+    .rm-eng__name span i{margin:0 .4em}
+    .rm-eng__facts div{border-radius:999px;padding:11px 20px 11px 11px}
+    .rm-eng__step:nth-child(-n+2)::after{display:block}
+    .rm-eng__step::after{height:34px}
+    .rm-eng__step:last-child::after{height:var(--cg)}
+    .rm-eng__layer{border-radius:22px}
+    .rm-eng__loop{border-radius:22px}
+    .rm-eng__facts{grid-template-columns:minmax(0,1fr);gap:10px}
+    .rm-eng__facts li{padding:0}
+    .rm-eng__facts li+li::before{display:none}
+    .rm-eng__facts p{font-size:14.5px}
+    .rm-eng__facts strong{font-size:17.5px}
     .rm-cta-long{display:none}
     .rm-cta-short{display:inline}
     .rm-sec{padding:64px 0}
@@ -622,12 +745,6 @@ const faq = [
     .rm-ai__facts{grid-template-columns:minmax(0,1fr);padding:6px 16px}
     .rm-ai__fact{padding:16px 2px}
     .rm-ai__fact+.rm-ai__fact{border-left:0;border-top:1.5px solid #dbe8e0}
-    .rm-engine{margin-top:40px;padding:40px 14px 14px}
-    .rm-engine__name{left:14px;font-size:14px;padding:8px 15px 8px 12px}
-    .rm-brain{flex-wrap:wrap;gap:14px;padding:18px 16px}
-    .rm-brain__ic{width:44px;height:44px}
-    .rm-brain__t strong{font-size:19px}
-    .rm-brain__loop{flex:1 1 100%;justify-content:center}
     .rm-vsl__play{width:52px;height:52px}
     .rm-page .cta::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,27,17,.86) 0%,rgba(14,27,17,.86) 48%,rgba(14,27,17,0) 78%)}
     .rm-page .founders{padding:64px 0}
@@ -643,7 +760,5 @@ const faq = [
     .rm-flow__chans img{width:34px}
     .rm-page .phero--split h1{font-size:24px!important}
     .rm-page .phero .pills{gap:8px}
-    .rm-engine__name{font-size:12.5px;gap:6px;padding:7px 11px 7px 9px;left:10px}
-    .rm-engine__name svg{width:15px;height:15px}
   }
 </style>
