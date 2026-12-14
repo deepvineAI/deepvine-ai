@@ -1,11 +1,13 @@
 ---
-interface Props { heading?: string; sub?: string; label?: string; caption?: string; eyebrow?: string; image?: string; }
+interface Props { heading?: string; sub?: string; sub2?: string; label?: string; note?: string; caption?: string; eyebrow?: string; image?: string; }
 const {
   heading = "Memory compounds.<br>Subscriptions don't.",
   sub = "Build memory your company owns.",
   label = "Let's Talk",
   caption = "Same<br>people.<br>Greater<br>potential.",
   eyebrow,
+  sub2,   // optional second line under the heading
+  note,   // optional small line under the button
   image = "/assets/img/cta-leaves.webp",
 } = Astro.props;
 ---
@@ -15,8 +17,10 @@ const {
     <div class="cta__copy">
       {eyebrow && <p class="eyebrow cta__eyebrow">{eyebrow}</p>}
       <h2 set:html={heading}></h2>
-      <p>{sub}</p>
+      <p class={sub2 ? 'cta__sub1' : undefined}>{sub}</p>
+      {sub2 && <p>{sub2}</p>}
       <a class="btn btn--light" href="https://calendly.com/deepvine_ai/30min" target="_blank" rel="noopener">{label} <span class="arrow">→</span></a>
+      {note && <p class="cta__note">{note}</p>}
     </div>
     {caption && <p class="caption cta__caption" aria-hidden="true" set:html={caption}></p>}
   </div>
