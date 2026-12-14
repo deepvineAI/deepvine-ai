@@ -258,7 +258,7 @@ const faq = [
           ))}
         </ol>
         <div class="rm-eng__layer">
-          <img src="/assets/img/rm-eng-brain.webp" width="169" height="140" alt="" loading="lazy" />
+          <img src="/assets/img/rm-eng-mark.webp" width="180" height="180" alt="Deepvine" loading="lazy" />
           <p class="rm-eng__name"><strong>Deepvine Intelligence Layer</strong><span>Analyze <i>&bull;</i> Learn <i>&bull;</i> Optimize <i>&bull;</i> Improve</span></p>
           <span class="rm-eng__live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Running 24/7</span>
           <i class="rm-eng__fwd" aria-hidden="true"></i>
@@ -616,7 +616,8 @@ const faq = [
   .rm-eng__layer{position:relative;margin-top:var(--cg);height:var(--ph);display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,32px);padding:0 clamp(14px,2vw,30px);border-radius:26px;color:#fff;
     background:radial-gradient(46% 130% at 50% 118%,rgba(150,228,170,.34),rgba(150,228,170,0) 62%),linear-gradient(180deg,#2e5a3d 0%,#1e4631 52%,#173a28 100%);
     box-shadow:inset 0 1px 0 rgba(190,230,192,.5),inset 0 0 0 1px rgba(127,211,154,.3),0 9px 0 -1px #12301f,0 10px 0 -1px rgba(160,225,175,.55),0 30px 50px -20px rgba(70,170,100,.5)}
-  .rm-eng__layer>img{flex:none;width:auto;height:clamp(40px,4.2vw,54px)}
+  /* the Deepvine mark; the light ring keeps its dark circle readable on the dark green bar */
+  .rm-eng__layer>img{flex:none;width:auto;height:clamp(44px,4.5vw,60px);border-radius:50%;box-shadow:0 0 0 1.5px rgba(224,250,229,.9),0 0 16px rgba(150,240,175,.4)}
   .rm-eng__name{margin:0;padding:0 clamp(14px,2.2vw,32px);border-left:1.5px solid rgba(172,219,177,.38);border-right:1.5px solid rgba(172,219,177,.38);text-align:center}
   .rm-eng__name strong{display:block;font-size:clamp(21px,2.5vw,33px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
   .rm-eng__name span{display:block;margin-top:8px;font-size:clamp(10px,.95vw,13px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#acdbb1}
@@ -668,7 +669,7 @@ const faq = [
     .rm-eng__step>p{font-size:clamp(14px,1.9vw,15.5px)}
     .rm-eng__art{height:clamp(110px,17vw,140px)}
     .rm-eng__layer{height:auto;flex-wrap:wrap;gap:14px 22px;padding:20px 18px}
-    .rm-eng__layer>img{height:46px}
+    .rm-eng__layer>img{height:50px}
     .rm-eng__name{padding:0;border:0}
     .rm-eng__name strong{font-size:clamp(22px,3.6vw,30px)}
     .rm-eng__name span{font-size:clamp(10px,1.5vw,12.5px)}
@@ -722,7 +723,7 @@ const faq = [
     .rm-eng__form span i{height:9px}
     .rm-eng__form b{height:24px}
     .rm-eng__layer{gap:10px 18px;padding:18px 14px 20px}
-    .rm-eng__layer>img{height:40px}
+    .rm-eng__layer>img{height:44px}
     .rm-eng__name{flex:1 1 100%}
     .rm-eng__name strong{font-size:min(24px,6.1vw)}
     .rm-eng__name span{font-size:min(11.5px,2.55vw);letter-spacing:.16em;white-space:nowrap}
