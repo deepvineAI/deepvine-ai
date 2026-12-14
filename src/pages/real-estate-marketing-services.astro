@@ -158,6 +158,33 @@ const faq = [
     </div>
   </section>
 
+  <section class="rm-sec rm-ai" aria-label="AI search and discoverability">
+    <div class="container">
+      <div class="rm-ai__top">
+        <div>
+          <p class="eyebrow rm-ai__eyebrow">The future of real estate discovery</p>
+          <h2>Your Next Client Will <br />Find You <span>Through AI.</span></h2>
+        </div>
+        <ul class="rm-ai__engines" aria-label="AI search engines">
+          {aiEngines.map((e) => <li><img src={`/assets/img/rm-ai-${e.k}.webp`} width={e.w} height={e.h} alt="" loading="lazy" />{e.n}</li>)}
+        </ul>
+      </div>
+      <div class="rm-ai__facts">
+        {aiFacts.map((f) => (
+          <div class="rm-ai__fact">
+            <span class="rm-ai__ic"><img src={`/assets/img/rm-ai-${f.k}.webp`} width={f.w} height={f.h} alt="" loading="lazy" /></span>
+            <p><strong>{f.t}</strong><span>{f.d}</span></p>
+          </div>
+        ))}
+      </div>
+      <ol class="rm-ai__chain">
+        {aiChain.map((c) => <li><img src={`/assets/img/rm-ai-${c.k}.webp`} width={c.w} height={c.h} alt="" loading="lazy" /><strong>{c.a} <br />{c.b}</strong></li>)}
+      </ol>
+      <p class="rm-ai__banner">Don&rsquo;t just build a following. <span>Build authority.</span></p>
+      <p class="rm-ai__src">Sources: Google Search Central and OpenAI.</p>
+    </div>
+  </section>
+
   <PageHero
     split
     eyebrow="Real estate marketing services that get smarter every month"
@@ -282,34 +309,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-sec rm-ai" aria-label="AI search and discoverability">
-    <div class="container">
-      <div class="rm-ai__top">
-        <div>
-          <p class="eyebrow rm-ai__eyebrow">The future of real estate discovery</p>
-          <h2>Your Next Client Will <br />Find You <span>Through AI.</span></h2>
-        </div>
-        <ul class="rm-ai__engines" aria-label="AI search engines">
-          {aiEngines.map((e) => <li><img src={`/assets/img/rm-ai-${e.k}.webp`} width={e.w} height={e.h} alt="" loading="lazy" />{e.n}</li>)}
-        </ul>
-      </div>
-      <div class="rm-ai__facts">
-        {aiFacts.map((f) => (
-          <div class="rm-ai__fact">
-            <span class="rm-ai__ic"><img src={`/assets/img/rm-ai-${f.k}.webp`} width={f.w} height={f.h} alt="" loading="lazy" /></span>
-            <p><strong>{f.t}</strong><span>{f.d}</span></p>
-          </div>
-        ))}
-      </div>
-      <ol class="rm-ai__chain">
-        {aiChain.map((c) => <li><img src={`/assets/img/rm-ai-${c.k}.webp`} width={c.w} height={c.h} alt="" loading="lazy" /><strong>{c.a} <br />{c.b}</strong></li>)}
-      </ol>
-      <p class="rm-ai__banner">Don&rsquo;t just build a following. <span>Build authority.</span></p>
-      <p class="rm-ai__src">Sources: Google Search Central and OpenAI.</p>
-    </div>
-  </section>
-
-  <section class="rm-sec rm-sec--band" id="pricing">
+  <section class="rm-sec" id="pricing">
     <div class="container rm-price">
       <div class="rm-price__box">
         <p class="eyebrow">Pricing</p>
@@ -471,7 +471,8 @@ const faq = [
   .rm-chans p{font-size:15px;font-weight:600;color:var(--ink)}
   .rm-chans ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
   .rm-chans li{font-size:15px;font-weight:500;color:var(--ink-2);background:var(--white);border:1px solid var(--line-2);border-radius:var(--pill);padding:8px 16px}
-  /* AI discovery section. Colours come from its own graphic and are used only here. */
+  /* AI discovery section (second on the page). Colours come from its own graphic and are used only here. */
+  .rm-pb+.rm-ai{padding:clamp(48px,5.2vw,76px) 0 clamp(52px,5.6vw,80px)}
   .rm-ai__top{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4vw,64px);align-items:center}
   .rm-ai__eyebrow{display:flex;align-items:center;gap:12px;color:#055432;margin-bottom:clamp(16px,2vw,26px)}
   .rm-ai__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#0cbd7e}
@@ -542,7 +543,7 @@ const faq = [
   @media (prefers-reduced-motion:reduce){.rm-agent::before,.rm-agents::before{animation:none}}
 
   .rm-price{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
-  .rm-price__box{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:36px 34px 32px}
+  .rm-price__box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:36px 34px 32px;box-shadow:0 24px 50px -40px rgba(16,16,16,.35)}
   .rm-price__num{font-size:clamp(46px,5.4vw,68px);font-weight:600;letter-spacing:-.045em;line-height:1}
   .rm-price__num span{font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
   .rm-price__setup{margin:12px 0 8px;font-size:17px;color:var(--ink-2)}
