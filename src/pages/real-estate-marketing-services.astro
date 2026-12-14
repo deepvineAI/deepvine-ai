@@ -60,22 +60,6 @@ const gaps = [
 ];
 const SURVEY = 'https://www.prnewswire.com/news-releases/82-of-americans-use-ai-for-housing-market-information-realtorcom-survey-finds-302578828.html';
 
-const steps = [
-  { n: '1', title: 'We prepare', text: 'Our research system ranks the topics your market is searching for and watching. We write the scripts.' },
-  { n: '2', title: 'You record', text: 'Your team spends about 90 minutes a month filming what we prepared.' },
-  { n: '3', title: 'We run it', text: 'We edit, publish, run your three funnels, send leads to your CRM and review the results.' },
-];
-
-const topics = [
-  { t: 'What $600K buys in your city right now', w: 96 },
-  { t: 'Best neighborhoods for families moving here', w: 84 },
-  { t: 'Should you sell before spring?', w: 71 },
-  { t: 'New construction or resale: which costs more?', w: 58 },
-  { t: 'Property taxes explained for first-time buyers', w: 47 },
-];
-
-const channels = ['Facebook', 'Instagram', 'TikTok', 'YouTube', 'X', 'LinkedIn'];
-
 // Engine diagram ("The Deepvine difference"). Pictures are in public/assets/img (rm-eng-*), cut from the section's graphic.
 const engine = [
   { k: 'search', a: 'Search', b: 'Intelligence', d: 'Find what your next clients are searching for.' },
@@ -155,7 +139,7 @@ const faq = [
           </ul>
           <div class="rm-top__actions">
             <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="top-hero">{cta} <span class="arrow">→</span></a>
-            <a class="btn rm-top__ghost" href="#how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.200 8.300v7.400l5.900-3.700z" fill="currentColor"/></svg>See How It Works</a>
+            <a class="btn rm-top__ghost" href="#engine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.200 8.300v7.400l5.900-3.700z" fill="currentColor"/></svg>See How It Works</a>
           </div>
           <p class="rm-top__note">Built for established real estate teams and brokerages.</p>
         </div>
@@ -164,7 +148,7 @@ const faq = [
             <source media="(min-width:1240px)" srcset="/assets/img/rm-hero-art-v2-1100.webp 1100w, /assets/img/rm-hero-art-v2-1540.webp 1540w" sizes="min(975px, 57.8vw)" width="1540" height="1200" />
             <img src="/assets/img/rm-hero-card-v2-900.webp" srcset="/assets/img/rm-hero-card-v2-640.webp 640w, /assets/img/rm-hero-card-v2-760.webp 760w, /assets/img/rm-hero-card-v2-900.webp 900w, /assets/img/rm-hero-card-v2-1050.webp 1050w, /assets/img/rm-hero-card-v2-1300.webp 1300w" sizes="(min-width:761px) 38vw, calc(100vw - 40px)" width="1300" height="1200" alt="A laptop playing a home tour video above four steps, Research, Content, Capture and CRM, that feed the Deepvine.AI Intelligence Layer, which gets smarter every month" fetchpriority="high" decoding="async" />
           </picture>
-          <a class="rm-top__play" href="#how" tabindex="-1" aria-hidden="true"></a>
+          <a class="rm-top__play" href="#engine" tabindex="-1" aria-hidden="true"></a>
         </figure>
       </div>
     </div>
@@ -231,31 +215,10 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-proof" aria-label="Current client">
-    <div class="container">
-      <p class="eyebrow">Already running for a real estate team</p>
-      <h2 class="rm-flow__title">One session. <span>An entire month of content.</span></h2>
-      <ol class="rm-flow">
-        {flow.map((f) => (
-          <li class={`rm-flow__card rm-flow__card--${f.k}`}>
-            <span class="rm-flow__art"><img src={`/assets/img/rm-flow-${f.k}.webp`} width={f.w} height={f.h} style={`--s:${f.s}`} alt="" loading="lazy" /></span>
-            <strong>{f.n}</strong>
-            <span class="rm-flow__l">{f.l}</span>
-          </li>
-        ))}
-      </ol>
-      <ul class="rm-flow__chans" aria-label="Where the content is published">
-        {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
-        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
-      </ul>
-      <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
-    </div>
-  </section>
-
-  <section class="rm-sec rm-sec--dark" id="engine" aria-label="The Deepvine difference">
+  <section class="rm-sec rm-sec--dark" id="engine" aria-label="The solution: the Deepvine difference">
     <div class="container">
       <div class="sec-head rm-eng__head">
-        <p class="eyebrow rm-eyebrow--light">The Deepvine difference</p>
+        <p class="eyebrow rm-eyebrow--light rm-eng__eyebrow"><b>The solution</b> <span>The Deepvine difference</span></p>
         <h2>A turnkey, <span class="rm-nw">AI-native</span> infrastructure that keeps your real estate business <em>discoverable and competitive.</em></h2>
       </div>
       <div class="rm-eng">
@@ -319,57 +282,31 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-sec" id="how">
+  <section class="rm-proof" aria-label="Current client">
     <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Your team records. Deepvine handles the rest.</h2>
-      </div>
-      <ol class="steps rm-steps3">
-        {steps.map((s) => <li class="step"><span class="rm-step__n">{s.n}</span><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      <p class="eyebrow">Already running for a real estate team</p>
+      <h2 class="rm-flow__title">One session. <span>An entire month of content.</span></h2>
+      <ol class="rm-flow">
+        {flow.map((f) => (
+          <li class={`rm-flow__card rm-flow__card--${f.k}`}>
+            <span class="rm-flow__art"><img src={`/assets/img/rm-flow-${f.k}.webp`} width={f.w} height={f.h} style={`--s:${f.s}`} alt="" loading="lazy" /></span>
+            <strong>{f.n}</strong>
+            <span class="rm-flow__l">{f.l}</span>
+          </li>
+        ))}
       </ol>
-      <div class="rm-chans">
-        <p>We publish to</p>
-        <ul aria-label="Social channels we publish to">
-          {channels.map((c) => <li>{c}</li>)}
-        </ul>
-      </div>
-      <p class="rm-fine">90 minutes is filming time. Onboarding, approvals and an occasional strategy call take a little more.</p>
-    </div>
-  </section>
-
-  <section class="rm-sec rm-sec--band" aria-label="Content research">
-    <div class="container rm-research">
-      <div>
-        <p class="eyebrow">Proprietary content research</p>
-        <h2>No more guessing what to film.</h2>
-        <p class="lead">Deepvine's proprietary research system analyzes trending topics, search keywords and video views, both locally and nationally, then ranks the topics worth filming for your market.</p>
-        <ul class="rm-list">
-          <li><CheckIcon />Built for your market, not a generic list</li>
-          <li><CheckIcon />Ranked, so you film the strongest topics first</li>
-          <li><CheckIcon />Backed by research, not a hunch</li>
-          <li><CheckIcon />Sharper every month, as your own results feed back in</li>
-        </ul>
-      </div>
-      <figure class="rm-rank" aria-label="Illustration of a ranked topic list">
-        <p class="rm-rank__head">This month's topics, ranked</p>
-        <ol>
-          {topics.map((t, i) => (
-            <li>
-              <span class="rm-rank__n">{i + 1}</span>
-              <span class="rm-rank__t">{t.t}<i style={`width:${t.w}%`}></i></span>
-            </li>
-          ))}
-        </ol>
-        <figcaption>Example topics. Yours are built from your own market.</figcaption>
-      </figure>
+      <ul class="rm-flow__chans" aria-label="Where the content is published">
+        {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
+        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
+      </ul>
+      <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
     </div>
   </section>
 
   <section class="rm-sec" id="pricing">
     <div class="container rm-price">
       <div class="rm-price__box">
-        <p class="eyebrow">Pricing</p>
+        <p class="eyebrow">Investment</p>
         <p class="rm-price__num">$2,000<span> a month</span></p>
         <p class="rm-price__setup">Plus a one-time $6,500 setup.</p>
         <p class="rm-price__why">Setup covers building your system: three funnels and their landing pages, your social channel setup, the automatic comment responder, CRM lead capture, your Team Brain and the research engine.</p>
@@ -436,7 +373,6 @@ const faq = [
 
 
   .rm-proof{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0 52px}
-  .rm-ai+.rm-proof{border-top:1px solid var(--line)}
   .rm-proof .eyebrow{text-align:center;text-wrap:balance}
   /* Proof graphic: one session -> short videos -> long-form -> posts. The emerald is the graphic's own and is used only here. */
   .rm-flow__title{margin:6px auto 0;max-width:24em;text-align:center;text-transform:uppercase;font-size:clamp(23px,3.25vw,46px);font-weight:700;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
@@ -463,7 +399,6 @@ const faq = [
   .rm-proof__note{margin:clamp(20px,2.2vw,28px) auto 0;font-size:14.5px;line-height:1.55;color:var(--muted);max-width:760px;text-align:center}
 
   .rm-sec{padding:96px 0;background:var(--white)}
-  .rm-sec--band{background:var(--band)}
   .rm-sec--dark{background:var(--green-900);color:#fff}
   .rm-sec--dark h2{color:#fff}
   .rm-sec--dark .lead{color:#c9d3cb}
@@ -593,14 +528,7 @@ const faq = [
   .rm-pb__banner b{font-weight:inherit}
   .rm-pb__banner span{display:block;margin-top:.2em;color:#7af7c5}
 
-  .rm-steps3{grid-template-columns:repeat(3,1fr)}
-  .rm-step__n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
-    background:var(--green-800);color:#fff;font-size:14px;font-weight:600;margin-bottom:14px}
 
-  .rm-chans{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
-  .rm-chans p{font-size:15px;font-weight:600;color:var(--ink)}
-  .rm-chans ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .rm-chans li{font-size:15px;font-weight:500;color:var(--ink-2);background:var(--white);border:1px solid var(--line-2);border-radius:var(--pill);padding:8px 16px}
   /* AI discovery section (second on the page). Colours come from its own graphic and are used only here. */
   .rm-pb+.rm-ai{padding:clamp(48px,5.2vw,76px) 0 clamp(52px,5.6vw,80px)}
   .rm-ai__top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,2.9vw,40px)}
@@ -643,19 +571,17 @@ const faq = [
     box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 40px -28px rgba(0,60,38,.7)}
   .rm-ai__banner span{color:#86f8d0}
   .rm-ai__src{margin:clamp(14px,1.6vw,22px) 0 0;text-align:center;font-size:clamp(13.5px,1.2vw,16px);font-style:italic;color:#0b473a}
-  .rm-research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-  .rm-research h2{font-size:clamp(30px,3vw,40px);margin-bottom:14px}
-  .rm-research .lead{color:var(--muted);margin-bottom:26px}
-  .rm-rank{margin:0;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 28px 22px;box-shadow:0 24px 50px -36px rgba(16,16,16,.35)}
-  .rm-rank__head{font-size:15px;font-weight:600;margin-bottom:16px}
-  .rm-rank ol{list-style:none;padding:0;display:grid;gap:14px}
-  .rm-rank li{display:flex;gap:14px;align-items:flex-start}
-  .rm-rank__n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green-800);color:#fff;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
-  .rm-rank__t{flex:1;font-size:15.5px;line-height:1.4;color:var(--ink)}
-  .rm-rank__t i{display:block;height:6px;border-radius:3px;background:var(--green-500);margin-top:8px}
-  .rm-rank figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   /* Engine diagram ("The Deepvine difference"): light cards on the dark section. Greens come from its own graphic. */
   .rm-eng__head{max-width:1060px}
+  /* "The solution" carries the same bar as "The problem" so the two read as a pair */
+  .rm-eng__eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+  .rm-eng__eyebrow b{display:flex;align-items:center;gap:12px;font-weight:600;color:#fff}
+  .rm-eng__eyebrow b::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#22c55e}
+  .rm-eng__eyebrow span{padding-left:14px;border-left:1.5px solid rgba(127,211,154,.5)}
+  @media (max-width:480px){
+    .rm-eng__eyebrow{flex-direction:column;align-items:flex-start}
+    .rm-eng__eyebrow span{padding-left:16px;border-left:0}
+  }
   .rm-eng__head h2{text-wrap:balance}
   .rm-eng__head h2 em{font-style:normal;color:#8be3a8}
   .rm-eng{--rail:clamp(40px,3.6vw,50px);--rx:calc(var(--rail) - 14px);--cg:32px;--ph:108px;--lg:22px;--lh:68px;--lw:min(452px,44cqw);--gapx:calc((100cqw - var(--lw))/2);--ln:#74c487;
@@ -764,7 +690,7 @@ const faq = [
     .rm-flow__chans .rm-flow__more::before{display:none}
   }
   @media (max-width:960px){
-    .rm-price,.rm-research{grid-template-columns:minmax(0,1fr)}
+    .rm-price{grid-template-columns:minmax(0,1fr)}
     .rm-pb{--pw:clamp(190px,34vw,260px)}
     .rm-pb__grid{grid-template-columns:minmax(0,1fr)}
     .rm-pb h2{margin-right:0}
@@ -829,7 +755,6 @@ const faq = [
     .rm-flow__chans li{justify-content:flex-start;padding-left:10px}
     .rm-flow__chans li+li::before{display:none}
     .rm-flow__chans .rm-flow__more{justify-content:center;padding-left:8px}
-    .rm-steps3{grid-template-columns:1fr}
     .rm-pb__gaps{grid-template-columns:minmax(0,1fr)}
     .rm-pb__gaps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:13px 16px}
     .rm-pb__ic{grid-row:1/span 2;margin:0;width:52px}
