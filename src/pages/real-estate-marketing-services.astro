@@ -2,7 +2,6 @@
 // Google Ads landing page: real estate marketing services (the managed content and lead capture service).
 // Not linked from the nav or footer. Copy lives in the constants below so headlines and CTAs can be tested without touching markup.
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Founders from '../components/Founders.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -16,7 +15,6 @@ const description = 'Deepvine manages real estate content, automated engagement,
 
 const cta = 'Book My Free Growth Strategy Call';
 const ctaShort = 'Book a call';
-const HAS_VIDEO = false; // set true and add the player once the founder video exists
 
 // Proof graphic: one filming session flowing into a month of content. Art is in public/assets/img (rm-flow-*, rm-chan-*).
 // s = how much of the art box the picture fills, so the four pictures sit at the same visual weight.
@@ -232,28 +230,6 @@ const faq = [
     </div>
   </section>
 
-  <PageHero
-    split
-    heading="h2"
-    eyebrow="Real estate marketing services that get smarter every month"
-    title="90 minutes of filming.<br>30 days of marketing.<br>Leads into your CRM."
-    lead="<span class='rm-for'>For real estate teams of 5 or more agents.</span>Deepvine plans, edits and publishes a month of video from one filming session, then captures the leads and sends them to your CRM. Every month we study what worked and build it into the next, so your marketing keeps getting better. You film. We run the rest."
-    chips={['About 90 minutes of filming a month', 'Connected to your existing CRM', 'Gets smarter every month']}
-    actions={[{ label: cta, href: CALENDLY }, { label: 'See how it works', href: '#how', variant: 'light' }]}
-    note="30 minutes with a founder. No obligation."
-  >
-    <figure slot="aside" class="rm-vsl" aria-label={HAS_VIDEO ? 'Founder video' : 'Placeholder for the founder video'}>
-      <div class="rm-vsl__frame">
-        <span class="rm-vsl__tag">Founder video · 2 min</span>
-        <p class="rm-vsl__title">More than marketing.<br>Your connected growth engine.</p>
-        <span class="rm-vsl__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-        </span>
-      </div>
-      {!HAS_VIDEO && <figcaption>Video placeholder. The founder video goes here.</figcaption>}
-    </figure>
-  </PageHero>
-
   <section class="rm-proof" aria-label="Current client">
     <div class="container">
       <p class="eyebrow">Already running for a real estate team</p>
@@ -453,26 +429,13 @@ const faq = [
 <style is:global>
   /* Real estate marketing services page. All classes are prefixed rm- so nothing here touches other pages. */
   .rm-cta-short{display:none}
-  /* The page's h1 is in the top hero, so this block's heading is an h2 styled like the split page hero's h1 */
-  .rm-page .phero--split h2{font-size:clamp(31px,3.15vw,45px);line-height:1.1;letter-spacing:-.032em;margin-bottom:24px}
-  @media (max-width:980px){.rm-page .phero--split h2{font-size:clamp(31px,6vw,44px)}}
-  @media (max-width:380px){.rm-page .phero--split h2{font-size:32px}}
   .rm-page .footer--minimal span{color:var(--muted)}
   .rm-page .founder__role a{text-decoration:underline;text-underline-offset:3px}
   .rm-page .cta p{max-width:600px}
 
-  .rm-vsl{margin:0}
-  .rm-vsl__frame{position:relative;aspect-ratio:16/9;border-radius:18px;background:
-      radial-gradient(120% 90% at 85% 10%,rgba(34,197,94,.22),transparent 60%),var(--green-900);
-    color:#fff;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
-    box-shadow:0 30px 60px -34px rgba(14,27,17,.7)}
-  .rm-vsl__tag{position:absolute;top:clamp(16px,2.4vw,26px);left:clamp(20px,3vw,34px);font-size:13px;font-weight:600;color:#9be3b3}
-  .rm-vsl__title{font-size:clamp(20px,2.3vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;max-width:15em}
-  .rm-vsl__play{position:absolute;top:50%;right:clamp(20px,3vw,34px);transform:translateY(-50%);width:64px;height:64px;border-radius:50%;
-    background:#fff;color:var(--green-800);display:flex;align-items:center;justify-content:center;padding-left:3px}
-  .rm-vsl figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:right}
 
   .rm-proof{background:var(--white);border-bottom:1px solid var(--line);padding:56px 0 52px}
+  .rm-ai+.rm-proof{border-top:1px solid var(--line)}
   .rm-proof .eyebrow{text-align:center;text-wrap:balance}
   /* Proof graphic: one session -> short videos -> long-form -> posts. The emerald is the graphic's own and is used only here. */
   .rm-flow__title{margin:6px auto 0;max-width:24em;text-align:center;text-transform:uppercase;font-size:clamp(23px,3.25vw,46px);font-weight:700;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
@@ -758,7 +721,6 @@ const faq = [
   .rm-price__num span{font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--muted)}
   .rm-price__setup{margin:12px 0 8px;font-size:17px;color:var(--ink-2)}
   .rm-price__why{margin:0 0 26px;font-size:15px;line-height:1.55;color:var(--muted)}
-  .rm-for{display:block;font-weight:600;color:var(--ink);margin-bottom:10px}
   .rm-price h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:24px}
   .rm-list{list-style:none;padding:0;display:grid;gap:14px}
   .rm-list li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.5;color:var(--ink-2)}
@@ -874,7 +836,6 @@ const faq = [
     .rm-ai__facts{grid-template-columns:minmax(0,1fr);padding:6px 16px}
     .rm-ai__fact{padding:16px 2px}
     .rm-ai__fact+.rm-ai__fact{border-left:0;border-top:1.5px solid #dbe8e0}
-    .rm-vsl__play{width:52px;height:52px}
     .rm-page .cta::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(14,27,17,.86) 0%,rgba(14,27,17,.86) 48%,rgba(14,27,17,0) 78%)}
     .rm-page .founders{padding:64px 0}
     .rm-page .founder{grid-template-columns:64px 1fr;gap:16px;padding:22px}
@@ -887,7 +848,5 @@ const faq = [
     .rm-flow__chans{padding:12px 8px}
     .rm-flow__chans li{padding-left:4px;gap:8px;font-size:15px}
     .rm-flow__chans img{width:34px}
-    .rm-page .phero--split h2{font-size:24px}
-    .rm-page .phero .pills{gap:8px}
   }
 </style>
