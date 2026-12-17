@@ -52,13 +52,13 @@ const aiChain = [
   { k: 'search', w: 164, h: 162, a: 'Greater', b: 'Discoverability' },
 ];
 
-// Problem section (first on the page). Art is in public/assets/img (rm-pb-*), cut from the section's graphic.
-const gaps = [
-  { k: 'target', w: 127, h: 128, t: 'No Search Intelligence', a: 'Wrong topics.', b: 'Wasted time.' },
-  { k: 'calendar', w: 122, h: 128, t: 'Inconsistent Execution', a: 'Lost authority.', b: 'Lost momentum.' },
-  { k: 'stack', w: 123, h: 128, t: 'Disconnected Infrastructure', a: 'Missed leads.', b: 'Missed opportunities.' },
+// Problem section (first on the page). The photo is public/assets/img/rm-pb-leader-*; the four icons are drawn inline.
+const problems = [
+  { k: 'calendar', a: 'Inconsistent', b: 'Strategy', d: 'What should we create and focus on this month?' },
+  { k: 'layers', a: 'Fragmented', b: 'Execution', d: 'Multiple vendors, disconnected tools and no centralized intelligence.' },
+  { k: 'target', a: 'Missed', b: 'Opportunities', d: 'Engagement, video CTAs and leads aren\u2019t captured or followed up consistently.' },
+  { k: 'bars', a: 'Lack of', b: 'Transparency', d: 'It\u2019s hard to see what\u2019s working, what\u2019s not and the real ROI.' },
 ];
-const SURVEY = 'https://www.prnewswire.com/news-releases/82-of-americans-use-ai-for-housing-market-information-realtorcom-survey-finds-302578828.html';
 
 // Engine diagram ("The Deepvine difference"). Pictures are in public/assets/img (rm-eng-*), cut from the section's graphic.
 const engine = [
@@ -156,37 +156,30 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-pb" aria-label="The problem">
-    <div class="container">
-      <div class="rm-pb__grid">
-        <div class="rm-pb__copy">
-          <p class="eyebrow rm-pb__eyebrow">The problem</p>
-          <h2><span>Your Next Client Is Searching.</span> <span>Will They Find You or <em>Your Competition?</em></span></h2>
-          <p class="rm-pb__lead">Creating videos is easy. Building a system that knows what to create, how to get discovered and how to convert attention into opportunities <strong>is not.</strong></p>
-        </div>
-        <figure class="rm-pb__phone">
-          <img src="/assets/img/rm-pb-phone-760.webp" srcset="/assets/img/rm-pb-phone-480.webp 480w, /assets/img/rm-pb-phone-760.webp 760w" sizes="(max-width: 960px) 260px, 340px" width="760" height="1239" alt="A phone showing an AI search for a Charlotte real estate agent across ChatGPT, Gemini, Claude, Grok, Perplexity and Google" loading="lazy" decoding="async" />
-        </figure>
-        <ul class="rm-pb__gaps">
-          {gaps.map((g) => (
-            <li>
-              <span class="rm-pb__ic"><img src={`/assets/img/rm-pb-${g.k}.webp`} width={g.w} height={g.h} alt="" loading="lazy" /></span>
-              <strong>{g.t}</strong>
-              <span>{g.a} <br />{g.b}</span>
-            </li>
-          ))}
-        </ul>
-        <div class="rm-pb__stat">
-          <strong>82%</strong>
-          <p>
-            <b>Of surveyed housing consumers report using AI for real estate insights.</b>
-            <a href={SURVEY} target="_blank" rel="noopener"><span>Realtor.com <i aria-hidden="true">·</i></span> <span>2025 consumer survey
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h5.500V10M19.5 4.5l-8.500 8.500M10.500 6H7a2.500 2.500 0 0 0-2.500 2.500V17A2.500 2.500 0 0 0 7 19.500h8.500A2.500 2.500 0 0 0 18 17v-3.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-          </p>
-        </div>
+  <section class="rm-pb" aria-labelledby="rm-pb-h">
+    <div class="container rm-pb__inner">
+      <div class="rm-pb__copy">
+        <p class="eyebrow rm-pb__eyebrow">The problem</p>
+        <h2 id="rm-pb-h"><span>You&rsquo;re Investing in Marketing.</span> <span>But It&rsquo;s Not <em>Working Together.</em></span></h2>
+        <p class="rm-pb__lead">Most real estate teams are creating great content and spending on marketing, but it&rsquo;s often fragmented, hard to manage and impossible to see the real impact.</p>
       </div>
-      <p class="rm-pb__banner">You sell real estate. You didn&rsquo;t sign up to run an <b class="rm-nw">AI-native</b> technology company. <span>That&rsquo;s why we built Deepvine.</span></p>
+      <figure class="rm-pb__photo">
+        <img src="/assets/img/rm-pb-leader-1000.webp" srcset="/assets/img/rm-pb-leader-700.webp 700w, /assets/img/rm-pb-leader-1000.webp 1000w, /assets/img/rm-pb-leader-1400.webp 1400w" sizes="(min-width:1100px) min(34vw, 600px), (min-width:761px) 36vw, calc(100vw - 40px)" width="1400" height="1892" alt="A real estate team leader at her desk with her head in her hand, beside a stack of binders labeled Content, Social Media, Lead Gen, CRM and Reporting" loading="lazy" decoding="async" />
+      </figure>
+      <ul class="rm-pb__cards">
+        {problems.map((c) => (
+          <li>
+            <span class="rm-pb__ic">
+              {c.k === 'calendar' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.2" width="16.8" height="15" rx="3" /><path d="M3.6 9.8h16.8M8 3.2v3.6M16 3.2v3.6" /><path class="rm-pb__dots" d="M8.4 13.4h.01M12 13.4h.01M15.6 13.4h.01M8.4 16.8h.01M12 16.8h.01M15.6 16.8h.01" /></svg>}
+              {c.k === 'layers' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.4 8.2 4.3L12 12 3.8 7.7z" /><path d="m4.4 12.1 7.6 4 7.6-4M4.4 16.3l7.6 4 7.6-4" /></svg>}
+              {c.k === 'target' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.1a8.2 8.2 0 1 1-3.7-3.7" /><path d="M14.3 10.2a4.3 4.3 0 1 1-1.5-1.5" /><path d="m11 13 7.4-7.4" /><path d="M16.4 4.6h3v3" /><path class="rm-pb__dots" d="M11 13h.01" /></svg>}
+              {c.k === 'bars' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 17.6v-3.2a.9.9 0 0 1 .9-.9h1.6a.9.9 0 0 1 .9.9v3.2M10.3 17.6v-6.8a.9.9 0 0 1 .9-.9h1.6a.9.9 0 0 1 .9.9v6.8M16 17.6V6.3a.9.9 0 0 1 .9-.9h1.6a.9.9 0 0 1 .9.9v11.3M3.4 20.4h17.2" /></svg>}
+            </span>
+            <strong>{c.a} <br />{c.b}</strong>
+            <p>{c.d}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -508,44 +501,67 @@ const faq = [
     .rm-top__art picture{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
   }
 
-  .rm-pb{--pw:clamp(220px,25.6vw,340px);--bgap:clamp(16px,1.9vw,26px);--ov:clamp(28px,3.1vw,42px);position:relative;overflow:hidden;background:var(--white);border-bottom:1px solid var(--line);padding:clamp(26px,3vw,44px) 0 clamp(34px,3.8vw,54px)}
-  .rm-pb__grid{display:grid;grid-template-columns:minmax(0,1fr) var(--pw);column-gap:clamp(16px,1.8vw,24px)}
-  .rm-pb__copy,.rm-pb__gaps,.rm-pb__stat{grid-column:1}
-  .rm-pb__copy{position:relative;z-index:2}
-  .rm-pb__eyebrow{display:flex;align-items:center;gap:12px;color:#0a5c2e;margin-bottom:clamp(12px,1.5vw,20px)}
-  .rm-pb__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#06c86d}
-  .rm-pb h2{margin-right:calc(var(--pw)*-.1);font-size:clamp(28px,3.3vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.09}
+  /* Problem section (first under the hero). 1100px and up: the photo runs full height off the right edge and fades into the page on its left,
+     with the four cards in one row. Below that the photo is a card in the flow and the cards become rows. */
+  .rm-pb{--pw:clamp(380px,34vw,600px);--bleed:max(0px,(100vw - 1920px)/2);--cl:calc(max(0px,(100vw - var(--container))/2) + var(--gutter));
+    container-type:inline-size;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fff 62%,#fbfaf8 100%);border-bottom:1px solid var(--line);padding:clamp(30px,3.6vw,58px) 0 clamp(36px,4.6vw,78px)}
+  @supports (width:1cqw){
+    .rm-pb{--pw:clamp(380px,34cqw,600px);--bleed:max(0px,(100cqw - 1920px)/2);--cl:calc(max(0px,(100cqw - var(--container))/2) + var(--gutter))}
+  }
+  .rm-pb__copy,.rm-pb__cards{position:relative;z-index:1}
+  .rm-pb__eyebrow{display:flex;align-items:center;gap:12px;color:#0a5c2e;margin-bottom:clamp(14px,1.9vw,30px)}
+  .rm-pb__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#12a12c}
+  .rm-pb h2{margin:0 0 clamp(22px,2.3vw,38px);font-size:clamp(29px,8.3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
   .rm-pb h2 span{display:block;text-wrap:balance}
-  .rm-pb h2 em{font-style:normal;color:#038b4c}
-  .rm-pb h2::after{content:'';display:block;width:clamp(78px,8vw,108px);height:clamp(6px,.62vw,8px);border-radius:4px;background:linear-gradient(90deg,#5feba9,#05844b);margin:clamp(14px,1.7vw,22px) 0 clamp(14px,1.7vw,22px)}
-  .rm-pb__lead{max-width:44em;font-size:clamp(16px,1.52vw,20.5px);line-height:1.45;color:var(--ink-2)}
-  .rm-pb__lead strong{font-weight:700;color:var(--ink)}
-  .rm-pb__phone{grid-column:2;grid-row:1/span 3;position:relative;margin:0;min-height:0}
-  .rm-pb__phone::before{content:'';position:absolute;inset:6% -22% -4% -26%;border-radius:50%;background:radial-gradient(closest-side,rgba(95,235,169,.34),rgba(95,235,169,0));pointer-events:none}
-  .rm-pb__phone img{position:absolute;left:0;bottom:calc(-1*(var(--bgap) + var(--ov)));width:100%;height:calc(100% + var(--bgap) + var(--ov) + 14px);object-fit:contain;object-position:50% 100%;filter:drop-shadow(-14px 26px 30px rgba(8,40,24,.26))}
-  .rm-pb__gaps{list-style:none;padding:0;margin:clamp(16px,1.9vw,26px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.1vw,16px)}
-  .rm-pb__gaps li,.rm-pb__stat{border-radius:clamp(18px,2vw,26px);background:linear-gradient(180deg,#fff,#f7fcf9);box-shadow:0 0 0 1px rgba(16,60,40,.07),0 18px 32px -24px rgba(16,60,40,.42)}
-  .rm-pb__gaps li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,1.5vw,20px) 10px clamp(15px,1.6vw,21px)}
-  .rm-pb__ic{display:flex;align-items:center;justify-content:center;width:clamp(50px,4.9vw,66px);aspect-ratio:1;margin-bottom:clamp(9px,1vw,13px);border-radius:clamp(13px,1.35vw,18px);
-    background:linear-gradient(180deg,#effef5,#bdf3d7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 10px 18px -10px rgba(22,163,74,.48)}
-  .rm-pb__ic img{width:56%;height:auto}
-  .rm-pb__gaps strong{font-size:clamp(14px,1.22vw,17px);font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ink);text-wrap:balance}
-  .rm-pb__gaps li>span:last-child{margin-top:6px;font-size:clamp(13px,1.08vw,15px);line-height:1.38;color:#33424f}
-  .rm-pb__stat{margin-top:clamp(10px,1.1vw,16px);display:flex;align-items:center;gap:clamp(16px,2.2vw,32px);padding:clamp(12px,1.35vw,18px) clamp(18px,2.4vw,34px)}
-  .rm-pb__stat>strong{flex:none;font-size:clamp(50px,6vw,84px);font-weight:700;letter-spacing:-.055em;line-height:.95;color:#015928}
-  .rm-pb__stat p{margin:0;min-width:0;padding-left:clamp(16px,2.2vw,32px);border-left:1.5px solid #a5e1c6}
-  .rm-pb__stat b{display:block;font-size:clamp(16px,1.62vw,22px);font-weight:700;letter-spacing:-.025em;line-height:1.22;color:var(--ink);text-wrap:balance}
-  .rm-pb__stat a{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 .5em;margin-top:8px;font-size:clamp(11px,.92vw,12.5px);font-weight:600;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;color:#56636d}
-  .rm-pb__stat a:hover{color:var(--ink)}
-  .rm-pb__stat a i{font-style:normal;margin-left:.35em}
-  .rm-pb__stat a span{display:inline-flex;align-items:center;white-space:nowrap}
-  .rm-pb__stat a svg{width:1.35em;height:1.35em;margin-left:.6em;color:#059a4d}
-  .rm-pb__banner{position:relative;z-index:3;margin:var(--bgap) 0 0;padding:clamp(16px,1.9vw,26px) clamp(20px,2.9vw,42px);border-radius:clamp(18px,2.1vw,30px);overflow:hidden;
-    font-size:clamp(18px,2vw,27.5px);font-weight:700;letter-spacing:-.03em;line-height:1.2;color:#fff;
-    background:radial-gradient(55% 170% at 104% 130%,rgba(102,194,151,.6) 0%,rgba(1,91,53,0) 62%),linear-gradient(180deg,#186a47 0%,#0c5236 42%,#01371e 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 40px -28px rgba(0,50,28,.78)}
-  .rm-pb__banner b{font-weight:inherit}
-  .rm-pb__banner span{display:block;margin-top:.2em;color:#7af7c5}
+  .rm-pb h2 em{position:relative;font-style:normal;white-space:nowrap;color:#0b6a31;background:linear-gradient(90deg,#0a4f24,#0f8c3d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .rm-pb h2 em::after{content:'';position:absolute;left:15%;right:12%;top:100%;height:.24em;margin-top:.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%2315a531'/%3E%3Cstop offset='.5' stop-color='%230b4f24'/%3E%3Cstop offset='1' stop-color='%231a9a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 11.500C60 4.500 146 1.200 238 5.500 150 9.800 64 14.200 5 17 1.500 17.200.800 12 4 11.500Z' fill='url(%23g)'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  .rm-pb__lead{margin:0;max-width:39em;font-size:clamp(16.5px,1.5vw,23px);line-height:1.4;color:#1d2420}
+  .rm-pb__photo{margin:0}
+  .rm-pb__photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .rm-pb__cards{list-style:none;padding:0;margin:clamp(22px,2.6vw,40px) 0 0;display:grid;gap:clamp(10px,.9vw,14px)}
+  .rm-pb__cards li{border-radius:clamp(18px,2vw,32px);background:#fff;box-shadow:0 0 0 1px rgba(16,60,40,.06),0 24px 40px -26px rgba(16,60,40,.5)}
+  .rm-pb__ic{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:24%;background:linear-gradient(160deg,#eefaef 0%,#d2f0d5 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 8px 16px -10px rgba(21,140,50,.5)}
+  .rm-pb__ic svg{width:60%;height:60%;fill:none;stroke:#12902e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rm-pb__ic .rm-pb__dots{stroke-width:2.7}
+  .rm-pb__cards strong{font-weight:700;letter-spacing:-.03em;line-height:1.14;color:var(--ink)}
+  .rm-pb__cards p{margin:0;color:#202824}
+  @media (min-width:1100px){
+    .rm-pb__copy,.rm-pb__cards{max-width:calc(100vw - var(--bleed) - var(--pw)*.91 - var(--cl))}
+    @supports (width:1cqw){
+      .rm-pb__copy,.rm-pb__cards{max-width:calc(100cqw - var(--bleed) - var(--pw)*.91 - var(--cl))}
+    }
+    .rm-pb h2{font-size:clamp(40px,3.75vw,64px)}
+    .rm-pb__photo{position:absolute;top:0;bottom:0;right:var(--bleed);width:var(--pw);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%)}
+    .rm-pb__photo img{object-position:50% 30%}
+    .rm-pb__cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .rm-pb__cards li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(12px,1.1vw,18px) clamp(10px,.9vw,16px) clamp(16px,1.5vw,26px)}
+    .rm-pb__ic{width:clamp(58px,4.9vw,84px);margin-bottom:clamp(10px,1.1vw,18px)}
+    .rm-pb__cards strong{font-size:clamp(18px,1.58vw,27px)}
+    .rm-pb__cards p{margin-top:clamp(8px,.8vw,13px);font-size:clamp(14px,1.16vw,19.5px);line-height:1.32;text-wrap:balance}
+  }
+  @media (min-width:1921px){
+    .rm-pb__photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%,#000 88%,transparent)}
+  }
+  @media (max-width:1099px){
+    .rm-pb__photo{border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -34px rgba(44,36,24,.6)}
+    .rm-pb__cards li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 16px}
+    .rm-pb__ic{grid-row:1/span 2;width:54px}
+    .rm-pb__cards strong{align-self:end;font-size:18px}
+    .rm-pb__cards strong br{display:none}
+    .rm-pb__cards p{align-self:start;margin-top:4px;font-size:15px;line-height:1.36}
+  }
+  @media (min-width:761px) and (max-width:1099px){
+    .rm-pb__inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);column-gap:clamp(24px,4vw,44px);align-items:center}
+    .rm-pb h2{font-size:clamp(31px,4.2vw,44px)}
+    .rm-pb__photo{aspect-ratio:4/5}
+    .rm-pb__photo img{object-position:50% 28%}
+    .rm-pb__cards{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .rm-pb__photo{aspect-ratio:1;margin-top:22px}
+    .rm-pb__photo img{object-position:50% 49%}
+    .rm-pb__cards{margin-top:16px}
+  }
 
 
   /* AI discovery section (second on the page). Colours come from its own graphic and are used only here. */
@@ -711,12 +727,6 @@ const faq = [
   }
   @media (max-width:960px){
     .rm-price{grid-template-columns:minmax(0,1fr)}
-    .rm-pb{--pw:clamp(190px,34vw,260px)}
-    .rm-pb__grid{grid-template-columns:minmax(0,1fr)}
-    .rm-pb h2{margin-right:0}
-    .rm-pb__phone{grid-column:1;grid-row:auto;justify-self:center;width:var(--pw);height:calc(var(--pw)*1.63 - var(--ov) + 8px);margin-top:clamp(18px,3vw,28px)}
-    .rm-pb__phone img{bottom:calc(-1*var(--ov));height:calc(var(--pw)*1.63)}
-    .rm-pb__gaps{position:relative;z-index:2;margin-top:0}
     .rm-ai__chain br{display:none}
     .rm-ai__chain{grid-template-columns:minmax(0,1fr);row-gap:38px}
     .rm-ai__chain li{justify-content:flex-start;padding-left:clamp(22px,7vw,56px)}
@@ -775,16 +785,6 @@ const faq = [
     .rm-flow__chans li{justify-content:flex-start;padding-left:10px}
     .rm-flow__chans li+li::before{display:none}
     .rm-flow__chans .rm-flow__more{justify-content:center;padding-left:8px}
-    .rm-pb__gaps{grid-template-columns:minmax(0,1fr)}
-    .rm-pb__gaps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;text-align:left;padding:13px 16px}
-    .rm-pb__ic{grid-row:1/span 2;margin:0;width:52px}
-    .rm-pb__gaps strong{align-self:end;font-size:17px}
-    .rm-pb__gaps li>span:last-child{align-self:start;margin-top:3px;font-size:14.5px}
-    .rm-pb__gaps br{display:none}
-    .rm-pb__stat{gap:14px;padding:14px 16px}
-    .rm-pb__stat p{padding-left:14px}
-    .rm-pb__stat b{font-size:15.5px}
-    .rm-pb__stat a{font-size:10.5px;letter-spacing:.1em}
     .rm-ai h2{font-size:min(32px,8.6vw)}
     .rm-ai__facts{grid-template-columns:minmax(0,1fr);padding:6px 16px}
     .rm-ai__fact{padding:16px 2px}
@@ -796,8 +796,6 @@ const faq = [
     .rm-price__box{padding:28px 24px}
   }
   @media (max-width:360px){
-    .rm-pb__stat{flex-direction:column;align-items:flex-start;gap:10px}
-    .rm-pb__stat p{padding:10px 0 0;border-left:0;border-top:1.5px solid #a5e1c6}
     .rm-flow__chans{padding:12px 8px}
     .rm-flow__chans li{padding-left:4px;gap:8px;font-size:15px}
     .rm-flow__chans img{width:34px}
