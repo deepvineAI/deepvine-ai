@@ -76,9 +76,9 @@ const engineFacts = [
 // Top hero. The scene on the right is cut from the hero graphic (public/assets/img/rm-hero-*); the text and buttons are live.
 // Files in /assets are cached by browsers for a year, so a changed picture needs a new file name (bump the v2 in rm-hero-*-v2-*).
 const heroFacts = [
-  { k: 'camera', t: '90 Minutes', d: 'Monthly Filming' },
-  { k: 'layers', t: 'Fully Managed', d: 'End-to-End Execution' },
-  { k: 'cycle', t: '24/7 Intelligence', d: 'Continuous Optimization' },
+  { k: 'camera', t: '90 Minutes', d: 'Monthly filming' },
+  { k: 'layers', t: 'Fully Managed', d: 'End-to-end execution' },
+  { k: 'cycle', t: 'Connected Intelligence', d: 'Continuously learning' },
 ];
 
 const included = [
@@ -125,10 +125,10 @@ const faq = [
     <div class="rm-top__stage">
       <div class="container rm-top__inner">
         <div class="rm-top__copy">
-          <p class="rm-top__eyebrow">AI-native real estate growth operations</p>
+          <p class="rm-top__eyebrow"><span><span>AI-native growth systems</span> <span>for real estate teams &amp; brokerages</span></span></p>
           <h1 id="rm-top-h"><span>Be Found.</span> <span>Build Authority.</span> <span class="rm-top__win">Win More <b>Business.</b></span></h1>
-          <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-native</span> growth engine.</p>
-          <p class="rm-top__lead">We research what your next clients are searching for, create targeted content and connect engagement to your CRM. <span>One intelligent system that learns and improves every month.</span></p>
+          <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-powered</span> growth engine.</p>
+          <p class="rm-top__lead">Deepvine researches what your next clients are searching for, creates and distributes your content, manages your digital marketing and captures opportunities directly into your CRM. <span>Specialized AI agents. One connected intelligence layer. A system that learns from your business every month.</span></p>
           <ul class="rm-top__facts">
             {heroFacts.map((f) => (
               <li>
@@ -426,6 +426,7 @@ const faq = [
   .rm-top__copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
   .rm-top__eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 clamp(16px,1.9vw,26px);font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:.22em;line-height:1.3;text-transform:uppercase;color:#17301f}
   .rm-top__eyebrow::before{content:'';flex:none;width:40px;height:1.5px;background:currentColor;opacity:.85}
+  .rm-top__eyebrow span span{display:block}
   .rm-top h1{margin:0 0 .56em;font-size:clamp(28px,9vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.03;color:var(--ink)}
   .rm-top h1 span{display:block}
   .rm-top h1 .rm-top__win{color:var(--g)}
@@ -433,6 +434,7 @@ const faq = [
   .rm-top__win b::after{content:'';position:absolute;left:1%;right:4%;top:100%;height:.24em;margin-top:.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M2 15C62 5.500 150 1.500 238 6 150 7.500 62 12.500 2 15Z' fill='%230e3118'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   .rm-top__sub{margin:0 0 .5em;font-size:clamp(18px,1.6vw,23px);font-weight:700;letter-spacing:-.022em;line-height:1.22;color:var(--ink)}
   .rm-top__lead{margin:0;max-width:35em;font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.55;color:#252b27}
+  .rm-top__lead span{display:block;margin-top:.5em}
   .rm-top__facts{list-style:none;margin:clamp(20px,2vw,28px) 0 0;padding:0;display:flex;align-items:center;color:#0f2916}
   .rm-top__facts li{display:flex;align-items:center;gap:10px}
   .rm-top__facts li+li{margin-left:clamp(12px,1.2vw,18px);padding-left:clamp(12px,1.2vw,18px);border-left:1.5px solid #cfd0ca}
@@ -480,14 +482,20 @@ const faq = [
     .rm-top__art{margin-top:24px;border-radius:20px}
   }
   @media (min-width:1240px){
-    .rm-top__stage{--w:100vw;--h:clamp(580px,45vw,760px);--bleed:0px;--cl:calc(max(0px,(100vw - var(--container))/2) + var(--gutter))}
+    .rm-top__stage{--w:100vw;--h:clamp(600px,46.5vw,760px);--bleed:0px;--cl:calc(max(0px,(100vw - var(--container))/2) + var(--gutter))}
     @supports (width:1cqw){
-      .rm-top__stage{--w:100cqw;--h:clamp(580px,45cqw,760px);--bleed:max(0px,(100cqw - 1920px)/2);--cl:calc(max(0px,(100cqw - var(--container))/2) + var(--gutter))}
+      .rm-top__stage{--w:100cqw;--h:clamp(600px,46.5cqw,760px);--bleed:max(0px,(100cqw - 1920px)/2);--cl:calc(max(0px,(100cqw - var(--container))/2) + var(--gutter))}
     }
-    .rm-top__inner{display:flex;align-items:center;min-height:var(--h);padding-top:34px;padding-bottom:38px}
+    .rm-top__inner{display:flex;align-items:center;min-height:var(--h);padding-top:24px;padding-bottom:26px}
     .rm-top__copy{max-width:min(620px,calc(var(--w) - var(--cl) - var(--bleed) - var(--h)*1.03 - 32px))}
-    .rm-top h1{font-size:clamp(48px,4.05vw,66px)}
-    .rm-top__lead span{display:block}
+    /* The copy must fit inside --h: the scene is as tall as the hero, so a taller hero makes the scene wider and it runs under the text. */
+    .rm-top__eyebrow{margin-bottom:16px}
+    .rm-top h1{margin-bottom:.42em;font-size:clamp(48px,4.05vw,66px)}
+    .rm-top__facts{margin-top:18px}
+    .rm-top__actions{margin-top:20px}
+    .rm-top__note{margin-top:10px}
+    .rm-top__facts li{gap:8px}
+    .rm-top__facts li+li{margin-left:clamp(9px,.85vw,14px);padding-left:clamp(9px,.85vw,14px)}
     .rm-top__art{position:absolute;top:0;bottom:0;right:var(--bleed);aspect-ratio:1540/1200}
     .rm-top__play{left:62%;width:9.4%}
   }
