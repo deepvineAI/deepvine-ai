@@ -69,6 +69,16 @@ const agents = [
   { k: 'performance', a: 'Performance &', b: 'Optimization', w: 840, h: 492, d: 'Analyzes results, identifies opportunities and informs the next month\u2019s strategy.' },
 ];
 
+// How it works (fourth on the page): the six things Deepvine runs each month. Illustrations are public/assets/img/rm-hiw-*.
+const works = [
+  { k: 'research', a: 'Research &', b: 'Scripting', w: 440, h: 390, d: 'AI Driven Researched Topics, not guesses.' },
+  { k: 'video', a: 'Video', b: 'Production', w: 440, h: 336, d: 'You shoot, we edit, both long and short form. Make all the cuts and professionally edit directly to your brand.' },
+  { k: 'social', a: 'Social', b: 'Distribution', w: 440, h: 297, d: 'Platform-specific copy, scheduling, and <b>AI agents</b> that auto-respond to comments and DMs, engage prospects, and capture leads to your CRM and landing pages.' },
+  { k: 'blogs', a: 'Search-Optimized', b: 'Blogs', w: 440, h: 356, d: '1\u20133 weekly blogs to improve AEO, SEO and GEO discoverability.' },
+  { k: 'email', a: 'Email', b: 'Marketing', w: 440, h: 388, d: 'Weekly or monthly newsletters to your database.' },
+  { k: 'reporting', a: 'Lead Capture &', b: 'Reporting', w: 440, h: 330, d: 'Automated engagement, conversion funnels, CRM integration and lead capture, with executive reporting.' },
+];
+
 // Top hero. The scene on the right is cut from the hero graphic (public/assets/img/rm-hero-*); the text and buttons are live.
 // Files in /assets are cached by browsers for a year, so a changed picture needs a new file name (bump the v2 in rm-hero-*-v2-*).
 const heroFacts = [
@@ -219,6 +229,30 @@ const faq = [
         <i class="rm-sol__arrow" aria-hidden="true"></i>
         <p class="rm-sol__next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.600 9.100a8.200 8.200 0 1 1-3.700-3.700" /><path d="M14.300 10.200a4.300 4.300 0 1 1-1.500-1.500" /><path d="m11 13 7.400-7.400" /><path d="M16.400 4.600h3v3" /></svg><span>Next Month&rsquo;s Strategy</span></p>
       </div>
+    </div>
+  </section>
+
+  <section class="rm-hiw" id="how-it-works" aria-labelledby="rm-hiw-h">
+    <div class="container">
+      <p class="eyebrow rm-hiw__eyebrow">How it works</p>
+      <h2 id="rm-hiw-h"><span>Once a Month, You Film for <span class="rm-nw">90 Minutes.</span></span> <span><em>We Manage the Rest.</em></span></h2>
+      <ul class="rm-hiw__cards">
+        {works.map((c) => (
+          <li class={`rm-hiw__card rm-hiw__card--${c.k}`}>
+            <span class="rm-hiw__ic">
+              {c.k === 'research' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.4h6.900l4.700 4.700v10.300a2.200 2.200 0 0 1-2.200 2.200H7.200A2.200 2.200 0 0 1 5 18.400V5.600a2.200 2.200 0 0 1 2.200-2.200Z" /><path d="M13.900 3.600v4.700h4.700M8.600 12h6.800M8.600 15.200h6.800M8.600 8.800h2.200" /></svg>}
+              {c.k === 'video' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.200 5.400v13.200a.9.9 0 0 0 1.400.8l10-6.600a.9.9 0 0 0 0-1.600l-10-6.600a.9.9 0 0 0-1.400.8Z" /></svg>}
+              {c.k === 'social' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.600" cy="5.600" r="2.500" /><circle cx="6.400" cy="12" r="2.500" /><circle cx="17.600" cy="18.400" r="2.500" /><path d="m8.600 10.800 6.800-3.900M8.600 13.200l6.800 3.900" /></svg>}
+              {c.k === 'blogs' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.400 8.200 4.300L12 12 3.800 7.700z" /><path d="m4.400 12.100 7.600 4 7.600-4M4.400 16.300l7.600 4 7.600-4" /></svg>}
+              {c.k === 'email' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.200" y="5.600" width="17.600" height="12.800" rx="2.400" /><path d="m4 7.400 8 5.800 8-5.800" /></svg>}
+              {c.k === 'reporting' && <svg viewBox="0 0 24 24" aria-hidden="true"><path class="rm-hiw__fill" d="M5 13.200h3.200a.6.600 0 0 1 .6.600v5a.6.600 0 0 1-.6.600H5a.6.600 0 0 1-.6-.6v-5a.6.600 0 0 1 .6-.6ZM10.400 9.200h3.200a.6.600 0 0 1 .6.600v9a.6.600 0 0 1-.6.600h-3.200a.6.600 0 0 1-.6-.6v-9a.6.600 0 0 1 .6-.6ZM15.800 4.600H19a.6.600 0 0 1 .6.600v13.600a.6.600 0 0 1-.6.600h-3.200a.6.600 0 0 1-.6-.6V5.200a.6.600 0 0 1 .6-.6Z" /></svg>}
+            </span>
+            <strong>{c.a} <br />{c.b}</strong>
+            <p set:html={c.d} />
+            <figure><img src={`/assets/img/rm-hiw-${c.k}-440.webp`} srcset={`/assets/img/rm-hiw-${c.k}-240.webp 240w, /assets/img/rm-hiw-${c.k}-440.webp 440w`} sizes="(min-width:1180px) 160px, (min-width:700px) 22vw, 92px" width={c.w} height={c.h} alt="" loading="lazy" decoding="async" /></figure>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -545,7 +579,7 @@ const faq = [
 
   /* AI discovery section (second on the page). Colours come from its own graphic and are used only here. */
   /* the problem, solution and AI search sections start their label the same distance from the top */
-  .rm-sol+.rm-ai{padding:clamp(30px,3.6vw,58px) 0 clamp(52px,5.6vw,80px)}
+  .rm-hiw+.rm-ai{padding:clamp(30px,3.6vw,58px) 0 clamp(52px,5.6vw,80px)}
   .rm-ai__top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,2.9vw,40px)}
   .rm-ai__eyebrow{display:flex;align-items:center;gap:12px;color:#055432;margin-bottom:clamp(16px,2vw,26px)}
   .rm-ai__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#0cbd7e}
@@ -688,6 +722,56 @@ const faq = [
     .rm-sol__card:nth-child(n+3)::after{left:auto;right:50%;transform:scaleX(-1)}
     .rm-sol__layer{margin-left:4.5%;margin-right:4.5%}
     .rm-sol__layer::before{display:none}
+  }
+  /* How it works (fourth on the page, directly under the Solution): six white cards on the same forest green.
+     Sizes follow the content column (--u) so the section lines up with every other section.
+     1180px and up: six in a row. 700 to 1179px: three by two. Below 700px: one column of compact rows. */
+  .rm-hiw{--u:1vw;--mint:#7ff0b0;position:relative;color:#fff;padding:clamp(30px,3.6vw,58px) 0 clamp(36px,4.6vw,78px);background:linear-gradient(180deg,#072c1e 0%,#06271b 100%);border-top:1px solid rgba(127,240,176,.2)}
+  .rm-hiw>.container{container-type:inline-size}
+  @supports (width:1cqw){.rm-hiw{--u:1.2cqw}}
+  .rm-hiw__eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:clamp(12px,calc(1.3*var(--u)),20px);color:#fff}
+  .rm-hiw__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:var(--mint)}
+  .rm-hiw h2{margin:0;text-align:center;font-size:clamp(27px,calc(3.35*var(--u)),60px);font-weight:700;letter-spacing:-.035em;line-height:1.12;color:#fff}
+  .rm-hiw h2>span{display:block;text-wrap:balance}
+  .rm-hiw h2 em{font-style:normal;color:var(--mint);background:linear-gradient(90deg,#5fdc99,#b6f6d1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .rm-hiw__cards{list-style:none;margin:clamp(22px,calc(2.6*var(--u)),42px) 0 0;padding:0;display:grid;gap:12px}
+  .rm-hiw__card{border-radius:clamp(18px,calc(1.7*var(--u)),28px);color:var(--ink);background:linear-gradient(180deg,#fff 0%,#f3f6f4 100%);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 24px 40px -24px rgba(0,0,0,.6)}
+  .rm-hiw__ic{flex:none;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:26%;color:#fff;background:linear-gradient(160deg,#1c8f4d 0%,#0a4a2a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 16px -9px rgba(6,60,34,.8)}
+  .rm-hiw__ic svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rm-hiw__ic .rm-hiw__fill{fill:currentColor;stroke:none}
+  .rm-hiw__card strong{display:block;font-weight:700;letter-spacing:-.035em;line-height:1.12;color:var(--ink)}
+  .rm-hiw__card p{margin:0;color:#161d19}
+  .rm-hiw__card p b{font-weight:700}
+  .rm-hiw__card figure{margin:0}
+  .rm-hiw__card img{display:block;width:100%;height:auto}
+  @media (max-width:699px){
+    /* icon and title across the top; the description with its picture beside it underneath */
+    .rm-hiw__card{display:grid;grid-template-columns:auto minmax(0,1fr) clamp(84px,27vw,112px);column-gap:12px;align-items:center;padding:14px 14px 16px}
+    .rm-hiw__ic{width:42px}
+    .rm-hiw__card strong{grid-column:2/4;font-size:18.5px}
+    .rm-hiw__card strong br{display:none}
+    .rm-hiw__card p{grid-column:1/3;align-self:start;margin-top:11px;font-size:15px;line-height:1.36}
+    .rm-hiw__card figure{grid-column:3;grid-row:2;align-self:center;margin-top:11px}
+  }
+  @media (min-width:700px){
+    .rm-hiw__cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rm-hiw__card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,calc(1.3*var(--u)),22px) clamp(11px,calc(.95*var(--u)),16px) clamp(14px,calc(1.3*var(--u)),20px)}
+    .rm-hiw__ic{width:clamp(50px,calc(4.4*var(--u)),72px);margin-bottom:clamp(10px,calc(1*var(--u)),16px)}
+    .rm-hiw__card strong{position:relative;padding-bottom:clamp(12px,calc(1.15*var(--u)),18px);font-size:clamp(17px,calc(1.28*var(--u)),22px)}
+    .rm-hiw__card strong::after{content:'';position:absolute;left:50%;bottom:0;width:clamp(34px,calc(3.2*var(--u)),50px);height:3px;margin-left:calc(clamp(34px,calc(3.2*var(--u)),50px)/-2);border-radius:2px;background:#16c060}
+    .rm-hiw__card p{margin:clamp(10px,calc(1*var(--u)),16px) 0 clamp(12px,calc(1.2*var(--u)),18px);font-size:clamp(13.5px,calc(1*var(--u)),16px);line-height:1.32;text-wrap:balance}
+    .rm-hiw__card figure{margin-top:auto;width:86%}
+    .rm-hiw__card--social figure{width:80%}
+  }
+  @media (min-width:700px) and (max-width:1179px){
+    .rm-hiw__cards{gap:14px}
+    .rm-hiw__card strong{font-size:clamp(18px,2.3vw,21px)}
+    .rm-hiw__card p{font-size:clamp(14px,1.7vw,16px)}
+    .rm-hiw__card figure{width:70%;max-width:220px}
+    .rm-hiw__card--social figure{width:64%}
+  }
+  @media (min-width:1180px){
+    .rm-hiw__cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,calc(.85*var(--u)),14px)}
   }
   /* "The solution" carries the same bar as "The problem" so the two read as a pair */
   @media (max-width:480px){
