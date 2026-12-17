@@ -185,7 +185,7 @@ const faq = [
       <h2 id="rm-sol-h">Your fully managed, <em><span class="rm-nw">AI-powered</span> growth <b>engine.</b></em></h2>
       <p class="rm-sol__sub">End to End Execution &amp; <strong>Connected Super Intelligence.</strong></p>
       <ol class="rm-sol__cards">
-        {agents.map((g, i) => (
+        {agents.map((g) => (
           <li class="rm-sol__card">
             <div class="rm-sol__top">
               <span class="rm-sol__ic">
@@ -194,7 +194,7 @@ const faq = [
                 {g.k === 'lead' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="2.7" /><path d="M7.1 18.6c0-2.8 2.1-4.7 4.9-4.7s4.9 1.900 4.9 4.700" /><circle cx="5.3" cy="10.2" r="1.9" /><path d="M2.300 17.300c0-1.800 1.100-3.100 2.800-3.400" /><circle cx="18.7" cy="10.2" r="1.9" /><path d="M21.700 17.300c0-1.800-1.100-3.100-2.800-3.400" /></svg>}
                 {g.k === 'performance' && <svg viewBox="0 0 24 24" aria-hidden="true"><path class="rm-sol__bar" d="M4.600 19.600v-3M9.500 19.600v-5.400M14.400 19.600v-4M19.300 19.600v-7.400" /><path d="m3.600 11.400 5-4.400 3.900 2.800 6.300-5.600" /><path d="M15.700 4h3.300v3.300" /></svg>}
               </span>
-              <p><small>0{i + 1}. AI Agent</small><strong>{g.a} <br />{g.b}</strong></p>
+              <p><strong>{g.a} <br />{g.b}</strong></p>
             </div>
             <p class="rm-sol__d">{g.d}</p>
             <figure class={`rm-sol__art rm-sol__art--${g.k}`}>
@@ -601,7 +601,6 @@ const faq = [
   .rm-sol__ic svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .rm-sol__ic .rm-sol__fill{fill:currentColor;stroke-width:1.2}
   .rm-sol__ic .rm-sol__bar{stroke-width:2.8}
-  .rm-sol__top small{display:block;margin-bottom:3px;font-size:clamp(10.5px,.84vw,13.5px);font-weight:700;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#0d5a2e}
   .rm-sol__top strong{display:block;font-size:clamp(17px,1.32vw,23.5px);font-weight:700;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
   .rm-sol__d{margin:clamp(11px,1.1vw,17px) 0 clamp(12px,1.2vw,18px);font-size:clamp(14px,1.05vw,17.5px);line-height:1.3;color:#161d19}
   .rm-sol__art{margin:auto 0 0;display:flex;justify-content:center}
@@ -644,7 +643,6 @@ const faq = [
     .rm-sol__eyebrow{flex-direction:column;align-items:flex-start}
     .rm-sol__eyebrow span{padding-left:16px;border-left:0}
     .rm-sol__top strong{font-size:20px}
-    .rm-sol__top small{font-size:12px}
     .rm-sol__d{font-size:15.5px;line-height:1.36}
     .rm-sol__art div{width:80%;max-width:340px}
     .rm-sol__art--content div{width:68%}
