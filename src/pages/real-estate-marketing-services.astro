@@ -340,27 +340,6 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-proof" aria-label="Current client">
-    <div class="container">
-      <p class="eyebrow">Already running for a real estate team</p>
-      <h2 class="rm-flow__title">One session. <span>An entire month of content.</span></h2>
-      <ol class="rm-flow">
-        {flow.map((f) => (
-          <li class={`rm-flow__card rm-flow__card--${f.k}`}>
-            <span class="rm-flow__art"><img src={`/assets/img/rm-flow-${f.k}.webp`} width={f.w} height={f.h} style={`--s:${f.s}`} alt="" loading="lazy" /></span>
-            <strong>{f.n}</strong>
-            <span class="rm-flow__l">{f.l}</span>
-          </li>
-        ))}
-      </ol>
-      <ul class="rm-flow__chans" aria-label="Where the content is published">
-        {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
-        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
-      </ul>
-      <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
-    </div>
-  </section>
-
   <section class="rm-sec" id="pricing">
     <div class="container rm-price">
       <div class="rm-price__box">
