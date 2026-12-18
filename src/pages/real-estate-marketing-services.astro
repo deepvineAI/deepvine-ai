@@ -242,7 +242,7 @@ const faq = [
   <section class="rm-biz" id="how-this-generates-business" aria-labelledby="rm-biz-h">
     <div class="container">
       <p class="eyebrow rm-biz__eyebrow">How this generates business</p>
-      <h2 id="rm-biz-h">From Search Intelligence to<br /><span>Real Business Opportunities.</span></h2>
+      <h2 id="rm-biz-h">From Search Intelligence to<br /><span>Real Opportunities.</span></h2>
       <div class="rm-biz__system">
         <div class="rm-biz__layer">
           <span class="rm-biz__symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7" /></svg></span>
@@ -337,27 +337,6 @@ const faq = [
       </ol>
       <p class="rm-ai__banner">Don&rsquo;t just build a following. <span>Build authority.</span></p>
       <p class="rm-ai__src">Sources: Google Search Central and OpenAI.</p>
-    </div>
-  </section>
-
-  <section class="rm-proof" aria-label="Current client">
-    <div class="container">
-      <p class="eyebrow">Already running for a real estate team</p>
-      <h2 class="rm-flow__title">One session. <span>An entire month of content.</span></h2>
-      <ol class="rm-flow">
-        {flow.map((f) => (
-          <li class={`rm-flow__card rm-flow__card--${f.k}`}>
-            <span class="rm-flow__art"><img src={`/assets/img/rm-flow-${f.k}.webp`} width={f.w} height={f.h} style={`--s:${f.s}`} alt="" loading="lazy" /></span>
-            <strong>{f.n}</strong>
-            <span class="rm-flow__l">{f.l}</span>
-          </li>
-        ))}
-      </ol>
-      <ul class="rm-flow__chans" aria-label="Where the content is published">
-        {flowChannels.map((c) => <li><img src={`/assets/img/rm-chan-${c.k}.webp`} width="144" height="144" alt="" loading="lazy" />{c.n}</li>)}
-        <li class="rm-flow__more"><b aria-hidden="true">+</b><span class="sr-only">plus </span>{flowMore.join(' and ')}</li>
-      </ul>
-      <p class="rm-proof__note">One session becomes 350 to 450 posts a month. That volume keeps your team in front of your market every day, which is how authority gets built. Production numbers from a current client, a real estate team with 50+ agents. These are output figures, not sales results.</p>
     </div>
   </section>
 
