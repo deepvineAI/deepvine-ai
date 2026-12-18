@@ -65,10 +65,10 @@ const problems = [
 // Solution section (third on the page): four agent cards feeding the Deepvine Intelligence Layer.
 // The four illustrations are public/assets/img/rm-sol-*; the icons, banner and pills are drawn in code.
 const agents = [
-  { k: 'research', a: 'Market Research', b: '& Strategy', w: 840, h: 432, d: 'Identifies what buyers, sellers and prospective agents are searching for using current market intelligence and historical performance.' },
-  { k: 'content', a: 'Content Creation', b: '& Distribution', w: 840, h: 532, d: 'Creates, edits, schedules and publishes branded videos, blogs and newsletters across your digital channels.' },
-  { k: 'lead', a: 'Lead Generation', b: '& Conversion', w: 840, h: 482, d: 'Engages interested prospects, qualifies their needs, directs them to landing pages and captures their information in your CRM.' },
-  { k: 'performance', a: 'Performance &', b: 'Optimization', w: 840, h: 492, d: 'Analyzes results, identifies opportunities and informs the next month\u2019s strategy.' },
+  { k: 'research', a: 'Market Research', b: '& Strategy', w: 840, h: 432, d: 'AI-researched topics and scripts for your market. Not guesses.' },
+  { k: 'content', a: 'Content Creation', b: '& Distribution', w: 840, h: 532, d: 'You shoot. We edit long and short form, publish to six platforms, and write 3 blogs a week and a monthly newsletter.' },
+  { k: 'lead', a: 'Lead Generation', b: '& Conversion', w: 840, h: 482, d: 'AI agents answer comments and DMs, send prospects to your landing pages and capture leads in your CRM.' },
+  { k: 'performance', a: 'Performance &', b: 'Optimization', w: 840, h: 492, d: 'Two monthly reports show what worked and set next month\u2019s strategy.' },
 ];
 
 // How it works (fourth on the page): the six things Deepvine runs each month. Illustrations are public/assets/img/rm-hiw-*.
@@ -126,9 +126,9 @@ const faq = [
       <div class="container rm-top__inner">
         <div class="rm-top__copy">
           <p class="rm-top__eyebrow"><span><span>AI-native growth systems</span> <span>for real estate teams &amp; brokerages</span></span></p>
-          <h1 id="rm-top-h"><span>Be Found.</span> <span>Build Authority.</span> <span class="rm-top__win">Win More <b>Business.</b></span></h1>
+          <h1 id="rm-top-h"><span>You film 90 minutes.</span> <span>AI runs the system.</span> <span class="rm-top__win">Leads land in <b>your CRM.</b></span></h1>
           <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-powered</span> growth engine.</p>
-          <p class="rm-top__lead">Replace your marketing vendors <span class="rm-nw">with one team.</span> <span class="rm-top__trade"><span class="rm-nw">You film 90 minutes a month.</span> <span class="rm-nw">We do the rest.</span></span></p>
+          <p class="rm-top__lead">Replace your marketing vendors <span class="rm-nw">with one team.</span></p>
           <div class="rm-top__actions">
             <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="top-hero">{cta} <span class="arrow">→</span></a>
             <a class="btn rm-top__ghost" href="#engine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.200 8.300v7.400l5.900-3.700z" fill="currentColor"/></svg>See How It Works</a>
@@ -169,6 +169,33 @@ const faq = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="rm-sec rm-ai" aria-label="AI search and discoverability">
+    <div class="container">
+      <div class="rm-ai__top">
+        <div>
+          <p class="eyebrow rm-ai__eyebrow">The future of real estate discovery</p>
+          <h2>AI Is the New Referral. <br /><span>Be the Agent It Recommends.</span></h2>
+        </div>
+        <ul class="rm-ai__engines" aria-label="AI search engines">
+          {aiEngines.map((e) => <li><img src={`/assets/img/rm-ai-${e.k}.webp`} width={e.w} height={e.h} alt="" loading="lazy" />{e.n}</li>)}
+        </ul>
+      </div>
+      <div class="rm-ai__facts">
+        {aiFacts.map((f) => (
+          <div class="rm-ai__fact">
+            <span class="rm-ai__ic"><img src={`/assets/img/rm-ai-${f.k}.webp`} width={f.w} height={f.h} alt="" loading="lazy" /></span>
+            <p><strong>{f.t}</strong><span>{f.d}</span></p>
+          </div>
+        ))}
+      </div>
+      <ol class="rm-ai__chain">
+        {aiChain.map((c) => <li><img src={`/assets/img/rm-ai-${c.k}.webp`} width={c.w} height={c.h} alt="" loading="lazy" /><strong>{c.a} <br />{c.b}</strong></li>)}
+      </ol>
+      <p class="rm-ai__banner">Don&rsquo;t just build a following. <span>Build authority.</span></p>
+      <p class="rm-ai__src">Sources: Google Search Central and OpenAI.</p>
     </div>
   </section>
 
@@ -215,34 +242,10 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-hiw" id="how-it-works" aria-labelledby="rm-hiw-h">
-    <div class="container">
-      <p class="eyebrow rm-hiw__eyebrow">How it works</p>
-      <h2 id="rm-hiw-h"><span>Once a Month, You Film for <span class="rm-nw">90 Minutes.</span></span> <span><em>We Deliver the Rest.</em></span></h2>
-      <ul class="rm-hiw__cards">
-        {works.map((c) => (
-          <li class={`rm-hiw__card rm-hiw__card--${c.k}`}>
-            <span class="rm-hiw__ic">
-              {c.k === 'research' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.4h6.900l4.700 4.700v10.300a2.200 2.200 0 0 1-2.200 2.200H7.200A2.200 2.200 0 0 1 5 18.400V5.600a2.200 2.200 0 0 1 2.200-2.200Z" /><path d="M13.900 3.600v4.700h4.700M8.600 12h6.800M8.600 15.200h6.800M8.600 8.800h2.200" /></svg>}
-              {c.k === 'video' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.200 5.400v13.200a.9.9 0 0 0 1.400.8l10-6.600a.9.9 0 0 0 0-1.600l-10-6.600a.9.9 0 0 0-1.400.8Z" /></svg>}
-              {c.k === 'social' && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.600" cy="5.600" r="2.500" /><circle cx="6.400" cy="12" r="2.500" /><circle cx="17.600" cy="18.400" r="2.500" /><path d="m8.600 10.800 6.800-3.900M8.600 13.200l6.800 3.900" /></svg>}
-              {c.k === 'blogs' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.400 8.200 4.300L12 12 3.800 7.700z" /><path d="m4.400 12.100 7.600 4 7.600-4M4.400 16.300l7.600 4 7.600-4" /></svg>}
-              {c.k === 'email' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.200" y="5.600" width="17.600" height="12.800" rx="2.400" /><path d="m4 7.400 8 5.800 8-5.800" /></svg>}
-              {c.k === 'reporting' && <svg viewBox="0 0 24 24" aria-hidden="true"><path class="rm-hiw__fill" d="M5 13.200h3.200a.6.600 0 0 1 .6.600v5a.6.600 0 0 1-.6.600H5a.6.600 0 0 1-.6-.6v-5a.6.600 0 0 1 .6-.6ZM10.400 9.200h3.200a.6.600 0 0 1 .6.600v9a.6.600 0 0 1-.6.600h-3.200a.6.600 0 0 1-.6-.6v-9a.6.600 0 0 1 .6-.6ZM15.800 4.600H19a.6.600 0 0 1 .6.600v13.600a.6.600 0 0 1-.6.600h-3.200a.6.600 0 0 1-.6-.6V5.200a.6.600 0 0 1 .6-.6Z" /></svg>}
-            </span>
-            <strong>{c.a} <br />{c.b}</strong>
-            <p set:html={c.d} />
-            <figure><img src={`/assets/img/rm-hiw-${c.k}-440.webp`} srcset={`/assets/img/rm-hiw-${c.k}-240.webp 240w, /assets/img/rm-hiw-${c.k}-440.webp 440w`} sizes="(min-width:1180px) 160px, (min-width:700px) 22vw, 92px" width={c.w} height={c.h} alt="" loading="lazy" decoding="async" /></figure>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <aside class="rm-cta rm-cta--dark" aria-label="Book a growth strategy call">
     <div class="container rm-cta__in">
       <p>See how this would work for your team.</p>
-      <a class="btn btn--light" href={CALENDLY} target="_blank" rel="noopener" data-cta="after-how-it-works">{cta} <span class="arrow">→</span></a>
+      <a class="btn btn--light" href={CALENDLY} target="_blank" rel="noopener" data-cta="after-solution">{cta} <span class="arrow">→</span></a>
     </div>
   </aside>
 
@@ -327,33 +330,6 @@ const faq = [
     </div>
   </aside>
 
-  <section class="rm-sec rm-ai" aria-label="AI search and discoverability">
-    <div class="container">
-      <div class="rm-ai__top">
-        <div>
-          <p class="eyebrow rm-ai__eyebrow">The future of real estate discovery</p>
-          <h2>AI Is the New Referral. <br /><span>Be the Agent It Recommends.</span></h2>
-        </div>
-        <ul class="rm-ai__engines" aria-label="AI search engines">
-          {aiEngines.map((e) => <li><img src={`/assets/img/rm-ai-${e.k}.webp`} width={e.w} height={e.h} alt="" loading="lazy" />{e.n}</li>)}
-        </ul>
-      </div>
-      <div class="rm-ai__facts">
-        {aiFacts.map((f) => (
-          <div class="rm-ai__fact">
-            <span class="rm-ai__ic"><img src={`/assets/img/rm-ai-${f.k}.webp`} width={f.w} height={f.h} alt="" loading="lazy" /></span>
-            <p><strong>{f.t}</strong><span>{f.d}</span></p>
-          </div>
-        ))}
-      </div>
-      <ol class="rm-ai__chain">
-        {aiChain.map((c) => <li><img src={`/assets/img/rm-ai-${c.k}.webp`} width={c.w} height={c.h} alt="" loading="lazy" /><strong>{c.a} <br />{c.b}</strong></li>)}
-      </ol>
-      <p class="rm-ai__banner">Don&rsquo;t just build a following. <span>Build authority.</span></p>
-      <p class="rm-ai__src">Sources: Google Search Central and OpenAI.</p>
-    </div>
-  </section>
-
   <section class="rm-volume" aria-labelledby="rm-volume-h">
     <div class="container">
       <h2 id="rm-volume-h">One Real Estate Team. <span>One Monthly Filming Session.</span></h2>
@@ -371,9 +347,10 @@ const faq = [
         <p class="rm-price__num">$2,000<span> a month</span></p>
         <p class="rm-price__setup">Plus a one-time $2,000 setup. <span class="rm-nw">90-day commitment,</span> <span class="rm-nw">then month to month.</span></p>
         <p class="rm-price__time">Your monthly filming commitment? <b>Just 90 minutes.</b></p>
+        <p class="rm-price__math"><b>The math:</b> one closing at a $12,500 commission covers your first 90 days.</p>
         <div class="rm-price__cta rm-price__cta--box">
           <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="pricing">{cta} <span class="arrow">→</span></a>
-          <p class="rm-fine">Setup covers building and connecting your system. Third-party costs are confirmed before you sign. Optional ad spend is separate.</p>
+          <p class="rm-fine">Setup covers building and connecting your system. Third-party costs are confirmed before you sign. Optional ad spend is separate. Commission example: 2.5% of a $500,000 sale, before any split.</p>
         </div>
       </div>
       <div class="rm-price__incl">
@@ -390,7 +367,7 @@ const faq = [
       </div>
       <div class="rm-price__cta rm-price__cta--after">
         <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="pricing">{cta} <span class="arrow">→</span></a>
-        <p class="rm-fine">Setup covers building and connecting your system. Third-party costs are confirmed before you sign. Optional ad spend is separate.</p>
+        <p class="rm-fine">Setup covers building and connecting your system. Third-party costs are confirmed before you sign. Optional ad spend is separate. Commission example: 2.5% of a $500,000 sale, before any split.</p>
       </div>
     </div>
   </section>
@@ -513,8 +490,9 @@ const faq = [
   .rm-top__eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 clamp(16px,1.9vw,26px);font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:.22em;line-height:1.3;text-transform:uppercase;color:#17301f}
   .rm-top__eyebrow::before{content:'';flex:none;width:40px;height:1.5px;background:currentColor;opacity:.85}
   .rm-top__eyebrow span span{display:block}
-  .rm-top h1{margin:0 0 .56em;font-size:clamp(28px,9vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.03;color:var(--ink)}
-  .rm-top h1 span{display:block}
+  /* the longest headline line is 10.86 times the font size wide; 11.2 keeps a little air so all three lines stay whole */
+  .rm-top h1{margin:0 0 .56em;font-size:min(clamp(28px,9vw,46px),(100vw - 2*var(--gutter))/11.2);font-weight:700;letter-spacing:-.04em;line-height:1.03;color:var(--ink)}
+  .rm-top h1 span{display:block;white-space:nowrap}
   .rm-top h1 .rm-top__win{color:var(--g)}
   .rm-top__win b{position:relative;font-weight:inherit;white-space:nowrap}
   .rm-top__win b::after{content:'';position:absolute;left:1%;right:4%;top:100%;height:.24em;margin-top:.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M2 15C62 5.500 150 1.500 238 6 150 7.500 62 12.500 2 15Z' fill='%230e3118'/%3E%3C/svg%3E") center/100% 100% no-repeat}
@@ -536,7 +514,7 @@ const faq = [
   }
   @media (min-width:761px) and (max-width:1239px){
     .rm-top__inner{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(26px,4vw,48px);align-items:center;padding-top:clamp(36px,4.6vw,56px);padding-bottom:clamp(40px,5vw,60px)}
-    .rm-top h1{font-size:clamp(33px,4.5vw,54px)}
+    .rm-top h1{font-size:min(clamp(33px,4.5vw,54px),((100vw - 2*var(--gutter) - clamp(26px,4vw,48px))*.58)/11.2)}
     .rm-top__eyebrow{gap:12px;font-size:min(12px,1.42vw);letter-spacing:.18em}
     .rm-top__eyebrow::before{width:28px}
   }
@@ -565,7 +543,7 @@ const faq = [
     .rm-top__copy{max-width:min(620px,var(--cw))}
     /* The copy must fit inside --h: the scene is as tall as the hero, so a taller hero makes the scene wider and it runs under the text. */
     .rm-top__eyebrow{margin-bottom:16px}
-    .rm-top h1{margin-bottom:.42em;font-size:min(clamp(48px,4.05vw,66px),var(--cw)/9.15)}
+    .rm-top h1{margin-bottom:.42em;font-size:min(clamp(48px,4.05vw,66px),var(--cw)/11.2)}
     .rm-top__actions{margin-top:20px}
     /* the scene is pinned to the top at height --h; where the first screen is taller than that, its lower edge fades into the page */
     .rm-top__art{position:absolute;top:0;right:var(--bleed);height:var(--h);aspect-ratio:1540/1200;
@@ -639,7 +617,7 @@ const faq = [
 
   /* AI discovery section (second on the page). Colours come from its own graphic and are used only here. */
   /* the problem, solution and AI search sections start their label the same distance from the top */
-  .rm-cta+.rm-ai{padding:clamp(30px,3.6vw,58px) 0 clamp(52px,5.6vw,80px)}
+  .rm-pb+.rm-ai{padding:clamp(30px,3.6vw,58px) 0 clamp(52px,5.6vw,80px)}
   .rm-ai__top{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,2.9vw,40px)}
   .rm-ai__eyebrow{display:flex;align-items:center;gap:12px;color:#055432;margin-bottom:clamp(16px,2vw,26px)}
   .rm-ai__eyebrow::before{content:'';flex:none;width:4px;height:1.6em;border-radius:2px;background:#0cbd7e}
@@ -1131,11 +1109,11 @@ const faq = [
   .rm-cta{padding:0 0 clamp(34px,4vw,58px)}
   .rm-cta__in{display:flex;align-items:center;justify-content:center;gap:14px 26px;flex-wrap:wrap;text-align:center}
   .rm-cta p{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:500;line-height:1.35;letter-spacing:-.01em}
-  .rm-cta--dark{background:#06271b;color:#fff}
+  .rm-cta--dark{background:#072c1e;color:#fff}
   .rm-cta--dark p{color:#dcebe0}
   .rm-cta--cream{background:#f8f7f2;padding-top:clamp(4px,1vw,14px)}
   .rm-cta--cream p{color:#14271c}
-  .rm-hiw:has(+.rm-cta){padding-bottom:clamp(28px,3.2vw,46px)}
+  .rm-sol:has(+.rm-cta){padding-bottom:clamp(28px,3.2vw,46px)}
   @media (max-width:760px){
     .rm-cta__in{flex-direction:column}
   }
@@ -1166,6 +1144,8 @@ const faq = [
   .rm-price__layer p{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:#d0e2d3}
   .rm-price__time{margin:16px 0 24px;padding-top:16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink-2)}
   .rm-price__time b{font-weight:600;color:var(--ink)}
+  .rm-price__math{margin:-10px 0 24px;padding:12px 14px;border-radius:12px;background:#e5eee3;font-size:15.5px;line-height:1.45;color:#14271c}
+  .rm-price__math b{font-weight:600}
   .rm-price__cta .rm-fine{margin-top:16px}
   .rm-price__cta--after{display:none}
   .rm-list{list-style:none;padding:0;display:grid;gap:14px}
@@ -1188,6 +1168,7 @@ const faq = [
     .rm-price__cta--box{display:none}
     .rm-price__cta--after{display:block}
     .rm-price__time{margin-bottom:0}
+    .rm-price__math{margin:14px 0 0}
     .rm-ai__chain br{display:none}
     .rm-ai__chain{grid-template-columns:minmax(0,1fr);row-gap:38px}
     .rm-ai__chain li{justify-content:flex-start;padding-left:clamp(22px,7vw,56px)}
