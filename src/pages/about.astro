@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookingDialog from '../components/BookingDialog.astro';
 import PageHero from '../components/PageHero.astro';
 import Founders from '../components/Founders.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -114,4 +115,7 @@ const facts = [
     label="Book a call"
     caption=""
   />
+
+  <!-- On-page booking through GoHighLevel: every Book a call button on this page opens it. CALENDLY stays as the backup. -->
+  <BookingDialog fallback={CALENDLY} />
 </Base>
