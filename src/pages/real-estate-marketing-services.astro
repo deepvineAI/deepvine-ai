@@ -371,7 +371,6 @@ const faq = [
       </div>
       <div class="rm-price__incl">
         <h2>Your Entire Real Estate Growth Engine. Fully Managed.</h2>
-        <p class="rm-price__lead">One connected AI system that manages your marketing, captures opportunities and learns from your results every month.</p>
         <p class="rm-price__label">What&rsquo;s included</p>
         <ul class="rm-incl">
           {includedRows.map((r) => <li><CheckIcon /><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}
@@ -1253,7 +1252,8 @@ const faq = [
   .rm-price__setup{margin:12px 0 8px;font-size:17px;color:var(--ink-2)}
   .rm-price__why{margin:0 0 26px;font-size:15px;line-height:1.55;color:var(--muted)}
   .rm-price h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:12px;text-wrap:balance}
-  .rm-price__lead{margin:0 0 22px;font-size:17px;line-height:1.55;color:var(--muted);max-width:560px}
+  /* the heading now sits straight above the list label, so it carries the space the removed line used to give */
+  .rm-price__incl h2{margin-bottom:clamp(18px,1.8vw,24px)}
   .rm-price__label{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green-tint)}
   .rm-incl{list-style:none;padding:0;display:grid;border-top:1px solid var(--line)}
   .rm-incl li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
