@@ -5,17 +5,10 @@
 // Its styles (.rm-price, .rm-incl) live in each of those pages: the Pricing page carries a copy of the offer page's rules.
 import CheckIcon from './CheckIcon.astro';
 import { CALENDLY } from '../data/schema';
-import { rmOffer } from '../data/rmOffer';
+import { rmOffer, includedRows } from '../data/rmOffer';
 interface Props { cta: string; where?: string }   // cta: button label; where: name logged when the button is pressed
 const { cta, where = 'pricing' } = Astro.props;
 
-// What is included, one row per agent in the Solution section (same four names, same order).
-const includedRows = [
-  { t: 'Market Research & Strategy', d: 'AI-researched topics, scripts and hooks tailored to your market.' },
-  { t: 'Content Creation & Distribution', d: 'Long and short form video editing from your footage, publishing across six social media platforms and 3 blogs a week.' },
-  { t: 'Lead Generation & Conversion', d: 'Two lead funnels of your choice, buyer or seller, each with its own landing page. Automatic replies to comments and DMs, with every lead captured in your CRM.' },
-  { t: 'Performance & Optimization', d: 'Two monthly executive reports showing what worked, what generated inquiries and what to create next.' },
-];
 ---
 <section class="rm-sec" id="pricing">
   <div class="container rm-price">

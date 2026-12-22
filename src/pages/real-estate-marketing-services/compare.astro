@@ -1,0 +1,59 @@
+---
+// Compare to an agency: one team against hiring a marketing agency, a video editor and a social media manager separately.
+// The left column states only what follows from hiring three vendors; it makes no claim about any one vendor's work.
+// The right column is the offer as written on the offer page.
+import RmSubPage from '../../components/RmSubPage.astro';
+import Faq from '../../components/Faq.astro';
+import CheckIcon from '../../components/CheckIcon.astro';
+import { pickFaq } from '../../data/rmFaq';
+import { rmOffer, includedRows } from '../../data/rmOffer';
+
+const left = 'Three separate vendors';
+const right = 'Deepvine';
+const rows = [
+  { k: 'Who you hire', a: 'A marketing agency, a video editor and a social media manager', b: 'One team' },
+  { k: 'Contracts and invoices', a: 'Three', b: `One: ${rmOffer.monthly} a month, plus a one-time ${rmOffer.setup} setup` },
+  { k: 'Commitment', a: 'Set by each vendor', b: '90 days, then month to month' },
+  { k: 'What to film', a: 'Yours to work out', b: 'AI-researched topics and scripts for your market' },
+  { k: 'Who connects the work', a: 'You', b: 'We do. Research, content, replies and lead capture run as one system' },
+  { k: 'Where leads go', a: 'Yours to arrange', b: 'Captured in your CRM' },
+  { k: 'Reporting', a: 'Separate, from each vendor', b: 'Two monthly reports covering all of it' },
+  { k: 'Your time', a: 'Briefing and coordinating three vendors', b: 'About 90 minutes of filming a month' },
+];
+---
+<RmSubPage
+  slug="compare"
+  title="Deepvine vs a Real Estate Marketing Agency | Deepvine.AI"
+  description="One team in place of a marketing agency, a video editor and a social media manager. See what changes when one team runs your real estate marketing."
+  eyebrow="Compare to an agency"
+  h1="One team replaces three vendors."
+  h1b="Agency, video editor, social media manager."
+  lead="Hire the three separately and the work arrives in three pieces, with you in the middle. Deepvine runs it as one system."
+>
+  <section class="rs-sec" aria-labelledby="rs-cmp-h">
+    <div class="container">
+      <h2 id="rs-cmp-h">Side by side.</h2>
+      <table class="rs-compare">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">What you get</span></th><th scope="col">{left}</th><th scope="col">{right}</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => <tr><th scope="row">{r.k}</th><td data-label={left}>{r.a}</td><td data-label={right}>{r.b}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="rs-note">The left column describes hiring these three roles separately. What any one vendor includes and charges varies.</p>
+    </div>
+  </section>
+
+  <section class="rs-sec rs-sec--tint" aria-labelledby="rs-incl-h">
+    <div class="container">
+      <h2 id="rs-incl-h">What the one team does.</h2>
+      <ul class="rs-incl">
+        {includedRows.map((r) => <li><CheckIcon /><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}
+      </ul>
+      <p class="rs-price"><b>{rmOffer.monthly} a month</b>, plus a one-time {rmOffer.setup} setup. 90-day commitment, then month to month. <a href="/real-estate-marketing-services/pricing/">See pricing</a></p>
+    </div>
+  </section>
+
+  <Faq items={pickFaq('build', 'guarantee')} eyebrow="Your questions. Answered." heading="Common questions" />
+</RmSubPage>
