@@ -149,7 +149,7 @@ const faq = [
       </div>
       <div class="rm-top__rest">
         <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-powered</span> growth engine.</p>
-        <p class="rm-top__lead">Replace your marketing agency and social media manager <span class="rm-nw">with one team.</span></p>
+        <p class="rm-top__lead">Replace your marketing agency, video editor and social media manager <span class="rm-nw">with one team.</span></p>
         <div class="rm-top__actions">
           <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="top-hero">{cta} <span class="arrow">→</span></a>
         </div>
@@ -595,7 +595,8 @@ const faq = [
     .rm-top__eyebrow{gap:12px;font-size:min(11px,2.7vw);letter-spacing:.13em}
     .rm-top__eyebrow::before{display:none}
     .rm-top__sub{font-size:clamp(17px,4.9vw,20px)}
-    .rm-top__lead{font-size:17.5px}
+    /* sized to the screen so the three-vendor line stays on two lines and the button keeps its place on the first screen */
+    .rm-top__lead{font-size:clamp(14.5px,4.15vw,17.5px)}
     .rm-top__actions{order:1;flex-direction:column;align-self:stretch;gap:10px;margin-top:22px}
     /* phones: one button only, so the picture sits closer to the text */
     .rm-top__ghost{display:none}
