@@ -165,10 +165,7 @@ const faq = [
         <p class="rm-pb__lead">The only thing connecting them is you. <span>And you still can&rsquo;t point to a closing they produced.</span></p>
       </div>
       <figure class="rm-pb__photo">
-        <picture>
-          <source media="(max-width:760px)" srcset="/assets/img/rm-pb-exec-sq-720.webp 720w, /assets/img/rm-pb-exec-sq-1064.webp 1064w" sizes="calc(100vw - 40px)" width="1064" height="1064" />
-          <img src="/assets/img/rm-pb-exec-851.webp" srcset="/assets/img/rm-pb-exec-600.webp 600w, /assets/img/rm-pb-exec-851.webp 851w" sizes="(min-width:1100px) min(34vw, 600px), 36vw" width="851" height="1064" alt="A real estate team leader at her desk, glasses in one hand and the other hand pressed to her forehead, frowning at her laptop" loading="lazy" decoding="async" />
-        </picture>
+        <img src="/assets/img/rm-pb-binders-sq-1064.webp" srcset="/assets/img/rm-pb-binders-sq-720.webp 720w, /assets/img/rm-pb-binders-sq-1064.webp 1064w" sizes="(min-width:1100px) min(34vw, 600px), (min-width:761px) 30vw, calc(100vw - 40px)" width="1064" height="1064" alt="A real estate team leader at her desk, glasses in one hand and the other hand pressed to her forehead, beside a stack of binders labeled Content, Social Media, Lead Gen, CRM and Reporting" loading="lazy" decoding="async" />
       </figure>
       <p class="rm-pb__ask">Here&rsquo;s what that costs you:</p>
       <ul class="rm-pb__cards">
@@ -691,12 +688,14 @@ const faq = [
     .rm-vsl{border-radius:22px}
   }
 
-  /* Problem section (first under the hero). 1100px and up: the photo runs full height off the right edge and fades into the page on its left,
-     with the four cards in one row. Below that the photo is a card in the flow and the cards become rows. */
+  /* Problem section (first under the hero). The photo is a square card at every size, because its story runs side to side: binders on the
+     left, her face on the right. 1100px and up: the card sits on the right, centred on the section's height, and the text column (--tw) stops
+     --gap short of it; the headline is sized so its longer line always fits that column. Below that the card sits in the flow. */
   .rm-pb{--pw:clamp(380px,34vw,600px);--bleed:max(0px,(100vw - 1920px)/2);--cl:calc(max(0px,(100vw - var(--container))/2) + var(--gutter));
+    --pr:clamp(28px,3vw,56px);--gap:clamp(26px,2.6vw,44px);--tw:calc(100vw - var(--bleed) - var(--pr) - var(--pw) - var(--gap) - var(--cl));
     container-type:inline-size;position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fff 62%,#fbfaf8 100%);border-bottom:1px solid var(--line);padding:clamp(30px,3.6vw,58px) 0 clamp(36px,4.6vw,78px)}
   @supports (width:1cqw){
-    .rm-pb{--pw:clamp(380px,34cqw,600px);--bleed:max(0px,(100cqw - 1920px)/2);--cl:calc(max(0px,(100cqw - var(--container))/2) + var(--gutter))}
+    .rm-pb{--pw:clamp(380px,34cqw,600px);--bleed:max(0px,(100cqw - 1920px)/2);--cl:calc(max(0px,(100cqw - var(--container))/2) + var(--gutter));--pr:clamp(28px,3cqw,56px);--gap:clamp(26px,2.6cqw,44px);--tw:calc(100cqw - var(--bleed) - var(--pr) - var(--pw) - var(--gap) - var(--cl))}
   }
   .rm-pb__copy,.rm-pb__ask,.rm-pb__cards{position:relative;z-index:1}
   .rm-pb__eyebrow{display:flex;align-items:center;gap:12px;color:#0a5c2e;margin-bottom:clamp(14px,1.9vw,30px)}
@@ -707,8 +706,7 @@ const faq = [
   .rm-pb h2 em::after{content:'';position:absolute;left:15%;right:12%;top:100%;height:.24em;margin-top:.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%2315a531'/%3E%3Cstop offset='.5' stop-color='%230b4f24'/%3E%3Cstop offset='1' stop-color='%231a9a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 11.500C60 4.500 146 1.200 238 5.500 150 9.800 64 14.200 5 17 1.500 17.200.800 12 4 11.500Z' fill='url(%23g)'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   .rm-pb__lead{margin:0;max-width:39em;font-size:clamp(16.5px,1.5vw,23px);line-height:1.4;color:#1d2420}
   .rm-pb__lead span{display:block;font-weight:600;color:var(--ink)}
-  .rm-pb__photo{margin:0}
-  .rm-pb__photo picture{display:block;width:100%;height:100%}
+  .rm-pb__photo{margin:0;aspect-ratio:1;border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -34px rgba(44,36,24,.6)}
   .rm-pb__photo img{display:block;width:100%;height:100%;object-fit:cover}
   .rm-pb__ask{margin:clamp(22px,2.6vw,40px) 0 clamp(12px,1.1vw,16px);font-size:clamp(18px,1.55vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
   .rm-pb__cards{list-style:none;padding:0;margin:0;display:grid;gap:clamp(10px,.9vw,14px)}
@@ -719,32 +717,22 @@ const faq = [
   .rm-pb__ic{width:clamp(46px,3.9vw,60px)}
   .rm-pb__cards p{margin:0;font-size:clamp(16px,1.3vw,20px);font-weight:600;letter-spacing:-.015em;line-height:1.3;color:var(--ink);text-wrap:balance}
   @media (min-width:1100px){
-    .rm-pb__copy,.rm-pb__ask,.rm-pb__cards{max-width:calc(100vw - var(--bleed) - var(--pw)*.91 - var(--cl))}
-    @supports (width:1cqw){
-      .rm-pb__copy,.rm-pb__ask,.rm-pb__cards{max-width:calc(100cqw - var(--bleed) - var(--pw)*.91 - var(--cl))}
-    }
-    .rm-pb h2{font-size:clamp(40px,3.75vw,64px)}
-    .rm-pb__photo{position:absolute;top:0;bottom:0;right:var(--bleed);width:var(--pw);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%)}
-    .rm-pb__photo img{object-position:50% 30%}
+    .rm-pb__copy,.rm-pb__ask,.rm-pb__cards{max-width:var(--tw)}
+    /* the longer headline line is 15 times the font size wide; 15.2 keeps a little air so it never wraps or reaches the photo */
+    .rm-pb h2{font-size:min(clamp(40px,3.75vw,64px),var(--tw)/15.2)}
+    /* card text scales with the column too, so each card stays on two lines */
+    .rm-pb__cards p{font-size:min(clamp(16px,1.3vw,20px),var(--tw)/41)}
+    .rm-pb__photo{position:absolute;top:50%;right:calc(var(--bleed) + var(--pr));width:var(--pw);transform:translateY(-50%)}
     .rm-pb__cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-  @media (min-width:1921px){
-    .rm-pb__photo{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 7%,#000 17%,#000 88%,transparent)}
-  }
-  @media (max-width:1099px){
-    .rm-pb__photo{border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -34px rgba(44,36,24,.6)}
   }
   @media (min-width:761px) and (max-width:1099px){
     .rm-pb__inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);column-gap:clamp(24px,4vw,44px);align-items:center}
     .rm-pb h2{font-size:clamp(31px,4.2vw,44px)}
-    .rm-pb__photo{aspect-ratio:4/5}
-    .rm-pb__photo img{object-position:50% 28%}
     .rm-pb__ask{grid-column:1/-1}
     .rm-pb__cards{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:760px){
-    .rm-pb__photo{aspect-ratio:1;margin-top:22px}
-    .rm-pb__photo img{object-position:50% 49%}
+    .rm-pb__photo{margin-top:22px}
   }
 
 
