@@ -659,15 +659,13 @@ const faq = [
     .rm-vsl{border-radius:14px}
     .rm-vsl__end .btn{padding:13px 16px;font-size:min(15px,3.8vw);gap:8px}
   }
-  /* One column (phones, upright tablets): the hero fills the first screen, so the next section starts below it.
-     The section is as tall as the screen with the browser's bars away (lvh); the content is spread over the part that is
-     always in view (svh), and never into the last 90px, where iPhone Safari's floating bar sits over the page. */
+  /* One column (phones, upright tablets): the hero takes the first screen and stops just short of its foot, so the top of the
+     next section shows and invites the scroll. --peek is how much of the next section shows; --bar is the height of iPhone
+     Safari's floating bar, which sits over the foot of the page, so the peek has to start above it. */
   @media (max-width:899px){
-    .rm-top--vsl{min-height:calc(100vh - 74px)}
-    .rm-top--vsl .rm-top__grid{align-content:space-around;min-height:calc(100vh - 164px)}
+    .rm-top--vsl .rm-top__grid{--peek:60px;--bar:75px;align-content:space-around;min-height:calc(100vh - 74px - var(--peek) - var(--bar))}
     @supports (height:1svh){
-      .rm-top--vsl{min-height:calc(100lvh - 74px)}
-      .rm-top--vsl .rm-top__grid{min-height:calc(min(100svh,100lvh - 90px) - 74px)}
+      .rm-top--vsl .rm-top__grid{min-height:calc(min(100svh - var(--peek),100lvh - var(--peek) - var(--bar)) - 74px)}
     }
   }
   @media (min-width:900px){
