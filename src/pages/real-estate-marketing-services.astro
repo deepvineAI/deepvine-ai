@@ -121,26 +121,38 @@ const faq = [
     <span class="rm-cta-long">{cta}</span><span class="rm-cta-short">{ctaShort}</span> <span class="arrow">→</span>
   </a>
 
-  <section class="rm-top" aria-labelledby="rm-top-h">
-    <div class="rm-top__stage">
-      <div class="container rm-top__inner">
-        <div class="rm-top__copy">
-          <p class="rm-top__eyebrow"><span><span>AI-native growth systems</span> <span>for real estate teams &amp; brokerages</span></span></p>
-          <h1 id="rm-top-h"><span>You film 90 minutes.</span> <span>AI runs the system.</span> <span class="rm-top__win">Leads land in <b>your CRM.</b></span></h1>
-          <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-powered</span> growth engine.</p>
-          <p class="rm-top__lead">Replace your marketing vendors <span class="rm-nw">with one team.</span></p>
-          <div class="rm-top__actions">
-            <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="top-hero">{cta} <span class="arrow">→</span></a>
-            <a class="btn rm-top__ghost" href="#engine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.200 8.300v7.400l5.900-3.700z" fill="currentColor"/></svg>See How It Works</a>
-          </div>
+  <section class="rm-top rm-top--vsl" aria-labelledby="rm-top-h">
+    <div class="rm-top__grid">
+      <div class="rm-top__head">
+        <p class="rm-top__eyebrow"><span><span>AI-native growth systems</span> <span>for real estate teams &amp; brokerages</span></span></p>
+        <h1 id="rm-top-h"><span>You film 90 minutes.</span> <span>AI runs the system.</span> <span class="rm-top__win">Leads land in <b>your CRM.</b></span></h1>
+      </div>
+      <!-- The video. Idle: a short silent loop plays behind a play button. One press swaps in the full video with sound;
+           when it ends, a booking button covers the last frame. The full file is only requested after that press. -->
+      <div class="rm-vsl" data-vsl data-state="idle">
+        <video class="rm-vsl__loop" muted loop autoplay playsinline preload="metadata" poster="/assets/img/rm-vsl-cover-1280.webp" width="1280" height="720" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/deepvine-vsl-loop.webm" type="video/webm" />
+          <source src="/assets/video/deepvine-vsl-loop.mp4" type="video/mp4" />
+        </video>
+        <video class="rm-vsl__main" controls playsinline preload="none" poster="/assets/img/rm-vsl-cover-1280.webp" src="/assets/video/deepvine-vsl-720.mp4" width="1280" height="720" hidden></video>
+        <button class="rm-vsl__play" type="button" aria-label="Play the video with sound: how Deepvine works, 3 minutes">
+          <span class="rm-vsl__pill">
+            <span class="rm-vsl__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 5.600v12.800L19 12z" fill="currentColor"/></svg></span>
+            <span class="rm-vsl__label"><b>Watch how it works</b><span>3 minutes, with sound</span></span>
+          </span>
+        </button>
+        <div class="rm-vsl__end" hidden>
+          <p>See how this would work for your team.</p>
+          <a class="btn btn--light" href={CALENDLY} target="_blank" rel="noopener" data-cta="vsl-end">{cta} <span class="arrow">→</span></a>
+          <button class="rm-vsl__again" type="button">Watch again</button>
         </div>
-        <figure class="rm-top__art">
-          <picture>
-            <source media="(min-width:1240px)" srcset="/assets/img/rm-hero-art-v3-1100.webp 1100w, /assets/img/rm-hero-art-v3-1540.webp 1540w" sizes="min(975px, 57.8vw)" width="1540" height="1200" />
-            <img src="/assets/img/rm-hero-card-v3-900.webp" srcset="/assets/img/rm-hero-card-v3-640.webp 640w, /assets/img/rm-hero-card-v3-760.webp 760w, /assets/img/rm-hero-card-v3-900.webp 900w, /assets/img/rm-hero-card-v3-1050.webp 1050w, /assets/img/rm-hero-card-v3-1300.webp 1300w" sizes="(min-width:761px) 38vw, calc(100vw - 40px)" width="1300" height="1200" alt="A laptop playing a home tour video above four steps, Research, Content, Capture and CRM, that feed the Deepvine.AI Intelligence Layer, which gets smarter every month" fetchpriority="high" decoding="async" />
-          </picture>
-          <a class="rm-top__play" href="#engine" tabindex="-1" aria-hidden="true"></a>
-        </figure>
+      </div>
+      <div class="rm-top__rest">
+        <p class="rm-top__sub">Your fully managed, <span class="rm-nw">AI-powered</span> growth engine.</p>
+        <p class="rm-top__lead">Replace your marketing vendors <span class="rm-nw">with one team.</span></p>
+        <div class="rm-top__actions">
+          <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="top-hero">{cta} <span class="arrow">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -417,6 +429,63 @@ const faq = [
       if (typeof w.gtag === 'function') w.gtag('event', 'booking_link_click', { cta_location: where });
     });
   });
+
+  // Hero video. Idle: a silent loop behind a play button. One press swaps in the full video with sound from the start.
+  // When it ends, the booking button covers the last frame. Plays, progress and completion are logged (no personal data).
+  const vsl = document.querySelector<HTMLElement>('[data-vsl]');
+  if (vsl) {
+    const loop = vsl.querySelector<HTMLVideoElement>('.rm-vsl__loop')!;
+    const main = vsl.querySelector<HTMLVideoElement>('.rm-vsl__main')!;
+    const play = vsl.querySelector<HTMLButtonElement>('.rm-vsl__play')!;
+    const end = vsl.querySelector<HTMLElement>('.rm-vsl__end')!;
+    const log = (name: string, extra: Record<string, unknown> = {}) => {
+      const w = window as any;
+      if (typeof w.gtag === 'function') w.gtag('event', name, { video_title: 'hero_vsl', ...extra });
+    };
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saver = !!(navigator as any).connection?.saveData;
+    if (still || saver) { loop.removeAttribute('autoplay'); loop.pause(); try { loop.currentTime = 0; } catch (e) { /* stays on the cover */ } }
+    // the loop only runs while it is on screen
+    if (!still && !saver && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        if (vsl.dataset.state !== 'idle') return;
+        if (e.isIntersecting) loop.play().catch(() => {}); else loop.pause();
+      }, { threshold: 0.25 }).observe(vsl);
+    }
+    let marks = [25, 50, 75];
+    const start = (from: string) => {
+      loop.pause();
+      loop.hidden = true; play.hidden = true; end.hidden = true; main.hidden = false; main.controls = true;
+      vsl.dataset.state = 'playing';
+      marks = [25, 50, 75];
+      try { main.currentTime = 0; } catch (e) { /* not loaded yet: it starts at 0 anyway */ }
+      const p = main.play();
+      if (p && p.catch) p.catch(() => { /* blocked: the native controls are showing, one more press plays it */ });
+      log('vsl_play', { play_source: from });
+    };
+    play.addEventListener('click', () => start('video'));
+    vsl.querySelector<HTMLButtonElement>('.rm-vsl__again')!.addEventListener('click', () => start('watch_again'));
+    main.addEventListener('timeupdate', () => {
+      if (!main.duration) return;
+      const pct = (main.currentTime / main.duration) * 100;
+      while (marks.length && pct >= marks[0]) log('vsl_progress', { percent: marks.shift() });
+    });
+    main.addEventListener('ended', () => {
+      vsl.dataset.state = 'ended';
+      // leave full screen so the booking button is seen, and put the player's own controls away behind it
+      const m = main as any;
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else if (m.webkitDisplayingFullscreen && m.webkitExitFullscreen) m.webkitExitFullscreen();
+      main.controls = false;
+      end.hidden = false;
+      log('vsl_complete');
+    });
+    main.addEventListener('error', () => {
+      // the file did not load: go back to the cover so the page still looks right
+      if (vsl.dataset.state !== 'playing') return;
+      main.hidden = true; loop.hidden = false; play.hidden = false; vsl.dataset.state = 'idle';
+    });
+  }
 </script>
 
 <style is:global>
@@ -561,6 +630,53 @@ const faq = [
   }
   @media (min-width:1921px){
     .rm-top__art picture{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  }
+
+  /* ---- Hero with the video (replaces the picture). Text on the left, video on the right; one column below 900px with the
+     video straight under the headline. 1240px and up: the video runs towards the right edge of the screen, as the picture did. */
+  .rm-top--vsl .rm-top__grid{--vgap:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:var(--container);margin:0 auto;padding:clamp(22px,5.4vw,40px) var(--gutter) clamp(30px,7vw,48px)}
+  .rm-top--vsl h1{margin-bottom:18px;font-size:min(clamp(28px,9vw,54px),(100vw - 2*var(--gutter))/11.2)}
+  .rm-top__rest{display:flex;flex-direction:column;align-items:flex-start;margin-top:18px}
+  .rm-vsl{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0c1a11;box-shadow:0 34px 60px -34px rgba(16,34,22,.62),0 0 0 1px rgba(14,49,24,.14)}
+  .rm-vsl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#0c1a11}
+  .rm-vsl [hidden]{display:none!important}
+  .rm-vsl__play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;width:100%;margin:0;padding:clamp(10px,1.5vw,20px);border:0;border-radius:0;background:linear-gradient(180deg,rgba(6,20,12,0) 52%,rgba(6,20,12,.62) 100%);color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .rm-vsl__pill{display:flex;align-items:center;gap:clamp(10px,1.1vw,14px);padding:8px clamp(16px,1.6vw,22px) 8px 8px;border-radius:999px;background:rgba(8,26,16,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.16);transition:background .18s ease,transform .18s ease}
+  .rm-vsl__icon{position:relative;flex:none;display:grid;place-items:center;width:clamp(44px,4.2vw,58px);aspect-ratio:1;border-radius:50%;background:#fff;color:#0e3118}
+  .rm-vsl__icon svg{width:46%;height:46%;margin-left:6%}
+  .rm-vsl__icon::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,255,255,.55);animation:rm-vsl-pulse 2.200s ease-out infinite}
+  .rm-vsl__play:hover .rm-vsl__pill{background:rgba(8,26,16,.9);transform:translateY(-2px)}
+  .rm-vsl__play:focus-visible{outline:3px solid #7fe0a2;outline-offset:-3px}
+  .rm-vsl__label{display:flex;flex-direction:column;gap:3px;line-height:1.2}
+  .rm-vsl__label b{font-size:clamp(15px,1.3vw,18px);font-weight:600;letter-spacing:-.01em}
+  .rm-vsl__label span{font-size:clamp(12.5px,1vw,14px);color:#d5e6da}
+  .rm-vsl__end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,16px);padding:16px;text-align:center;background:rgba(6,24,15,.9);color:#fff}
+  .rm-vsl__end p{margin:0;font-size:clamp(16px,1.6vw,21px);font-weight:500;line-height:1.3;text-wrap:balance}
+  .rm-vsl__again{padding:4px 6px;border:0;background:none;color:#cfe3d5;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  @keyframes rm-vsl-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+  @media (prefers-reduced-motion:reduce){.rm-vsl__icon::after{animation:none}}
+  @media (max-width:520px){
+    .rm-vsl{border-radius:14px}
+    .rm-vsl__end .btn{padding:13px 16px;font-size:min(15px,3.8vw);gap:8px}
+  }
+  @media (min-width:900px){
+    .rm-top--vsl .rm-top__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:var(--vgap);padding-top:clamp(36px,4.4vw,56px);padding-bottom:clamp(40px,4.8vw,60px)}
+    .rm-top__head{grid-column:1;grid-row:1;align-self:end}
+    .rm-top__rest{grid-column:1;grid-row:2;align-self:start;margin-top:0}
+    .rm-vsl{grid-column:2;grid-row:1/3;align-self:center}
+    .rm-top--vsl h1{margin-bottom:.42em;font-size:min(clamp(33px,4.2vw,54px),((100vw - 2*var(--gutter) - var(--vgap))*.45)/11.2)}
+    .rm-top--vsl .rm-top__actions{margin-top:20px}
+  }
+  @media (min-width:1240px){
+    /* --copy is the text column; the video takes the rest of the screen up to 980px wide, stopping --pr short of the right edge */
+    .rm-top--vsl .rm-top__grid{--w:100vw;--cl:calc(max(0px,(var(--w) - var(--container))/2) + var(--gutter));--copy:clamp(440px,36vw,540px);--pr:clamp(28px,3vw,56px);
+      grid-template-columns:var(--copy) minmax(0,980px);max-width:none;margin:0;min-height:min(100vh - 74px,1000px);align-content:center;padding:28px var(--pr) 30px var(--cl)}
+    @supports (width:1cqw){
+      .rm-top--vsl .rm-top__grid{--w:100cqw;--copy:clamp(440px,36cqw,540px);--pr:clamp(28px,3cqw,56px);min-height:min(100svh - 74px,1000px)}
+    }
+    .rm-top--vsl h1{font-size:calc(var(--copy)/11.2)}
+    .rm-top--vsl .rm-top__eyebrow{margin-bottom:16px}
+    .rm-vsl{border-radius:22px}
   }
 
   /* Problem section (first under the hero). 1100px and up: the photo runs full height off the right edge and fades into the page on its left,
