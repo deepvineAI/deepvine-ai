@@ -659,6 +659,17 @@ const faq = [
     .rm-vsl{border-radius:14px}
     .rm-vsl__end .btn{padding:13px 16px;font-size:min(15px,3.8vw);gap:8px}
   }
+  /* One column (phones, upright tablets): the hero fills the first screen, so the next section starts below it.
+     The section is as tall as the screen with the browser's bars away (lvh); the content is spread over the part that is
+     always in view (svh), and never into the last 90px, where iPhone Safari's floating bar sits over the page. */
+  @media (max-width:899px){
+    .rm-top--vsl{min-height:calc(100vh - 74px)}
+    .rm-top--vsl .rm-top__grid{align-content:space-around;min-height:calc(100vh - 164px)}
+    @supports (height:1svh){
+      .rm-top--vsl{min-height:calc(100lvh - 74px)}
+      .rm-top--vsl .rm-top__grid{min-height:calc(min(100svh,100lvh - 90px) - 74px)}
+    }
+  }
   @media (min-width:900px){
     .rm-top--vsl .rm-top__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:var(--vgap);padding-top:clamp(36px,4.4vw,56px);padding-bottom:clamp(40px,4.8vw,60px)}
     .rm-top__head{grid-column:1;grid-row:1;align-self:end}
