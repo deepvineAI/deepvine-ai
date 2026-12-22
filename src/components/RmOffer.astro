@@ -1,0 +1,51 @@
+---
+// The offer: price box on the left, what is included on the right. Markup and wording only.
+// Used by the offer page (real-estate-marketing-services.astro) and its Pricing page
+// (real-estate-marketing-services/pricing.astro), so a change of price or wording here shows on both.
+// Its styles (.rm-price, .rm-incl) live in each of those pages: the Pricing page carries a copy of the offer page's rules.
+import CheckIcon from './CheckIcon.astro';
+import { CALENDLY } from '../data/schema';
+import { rmOffer } from '../data/rmOffer';
+interface Props { cta: string; where?: string }   // cta: button label; where: name logged when the button is pressed
+const { cta, where = 'pricing' } = Astro.props;
+
+// What is included, one row per agent in the Solution section (same four names, same order).
+const includedRows = [
+  { t: 'Market Research & Strategy', d: 'AI-researched topics, scripts and hooks tailored to your market.' },
+  { t: 'Content Creation & Distribution', d: 'Long and short form video editing from your footage, publishing across six social media platforms and 3 blogs a week.' },
+  { t: 'Lead Generation & Conversion', d: 'Two lead funnels of your choice, buyer or seller, each with its own landing page. Automatic replies to comments and DMs, with every lead captured in your CRM.' },
+  { t: 'Performance & Optimization', d: 'Two monthly executive reports showing what worked, what generated inquiries and what to create next.' },
+];
+---
+<section class="rm-sec" id="pricing">
+  <div class="container rm-price">
+    <div class="rm-price__box">
+      <p class="eyebrow">Investment</p>
+      <p class="rm-price__num">{rmOffer.monthly}<span> a month</span></p>
+      <p class="rm-price__setup">Plus a one-time {rmOffer.setup} setup. <span class="rm-nw">90-day commitment,</span> <span class="rm-nw">then month to month.</span></p>
+      <p class="rm-price__time">Your monthly filming commitment? <b>Just 90 minutes.</b></p>
+      <div class="rm-price__math" role="group" aria-label="The math">
+        <p class="rm-price__mathlabel">The math</p>
+        <p class="rm-price__mathline"><b>1</b><span>closing covers a full <span class="rm-nw">12 months of service.</span></span></p>
+        <p class="rm-price__mathnote">Based on a $12,500 commission (2.5% of a $500,000 sale), before any split. Setup included.</p>
+      </div>
+      <div class="rm-price__cta rm-price__cta--box">
+        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta={where}>{cta} <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="rm-price__incl">
+      <h2>Your Entire Real Estate Growth Engine. Fully Managed.</h2>
+      <p class="rm-price__label">What&rsquo;s included</p>
+      <ul class="rm-incl">
+        {includedRows.map((r) => <li><CheckIcon /><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}
+      </ul>
+      <div class="rm-price__layer">
+        <strong>Powered by the Deepvine Intelligence Layer</strong>
+        <p>Every piece of content, engagement and captured lead informs your team&rsquo;s growing knowledge base and future marketing decisions.</p>
+      </div>
+    </div>
+    <div class="rm-price__cta rm-price__cta--after">
+      <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta={where}>{cta} <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>

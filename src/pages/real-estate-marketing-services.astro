@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Founders from '../components/Founders.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import CheckIcon from '../components/CheckIcon.astro';
+import RmOffer from '../components/RmOffer.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import { CALENDLY, SITE } from '../data/schema';
 
@@ -83,14 +83,6 @@ const works = [
 
 // Top hero. The scene on the right is cut from the hero graphic (public/assets/img/rm-hero-*); the text and buttons are live.
 // Files in /assets are cached by browsers for a year, so a changed picture needs a new file name (bump the v2 in rm-hero-*-v2-*).
-// Investment: what is included, one row per agent in the Solution section (same four names, same order).
-const includedRows = [
-  { t: 'Market Research & Strategy', d: 'AI-researched topics, scripts and hooks tailored to your market.' },
-  { t: 'Content Creation & Distribution', d: 'Long and short form video editing from your footage, publishing across six social media platforms and 3 blogs a week.' },
-  { t: 'Lead Generation & Conversion', d: 'Two lead funnels of your choice, buyer or seller, each with its own landing page. Automatic replies to comments and DMs, with every lead captured in your CRM.' },
-  { t: 'Performance & Optimization', d: 'Two monthly executive reports showing what worked, what generated inquiries and what to create next.' },
-];
-
 // Proof strip above Investment: production numbers from a current client (output, not sales results).
 const volume = [
   { n: '90 min', l: 'Monthly filming' },
@@ -352,38 +344,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="rm-sec" id="pricing">
-    <div class="container rm-price">
-      <div class="rm-price__box">
-        <p class="eyebrow">Investment</p>
-        <p class="rm-price__num">$997<span> a month</span></p>
-        <p class="rm-price__setup">Plus a one-time $500 setup. <span class="rm-nw">90-day commitment,</span> <span class="rm-nw">then month to month.</span></p>
-        <p class="rm-price__time">Your monthly filming commitment? <b>Just 90 minutes.</b></p>
-        <div class="rm-price__math" role="group" aria-label="The math">
-          <p class="rm-price__mathlabel">The math</p>
-          <p class="rm-price__mathline"><b>1</b><span>closing covers a full <span class="rm-nw">12 months of service.</span></span></p>
-          <p class="rm-price__mathnote">Based on a $12,500 commission (2.5% of a $500,000 sale), before any split. Setup included.</p>
-        </div>
-        <div class="rm-price__cta rm-price__cta--box">
-          <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="pricing">{cta} <span class="arrow">→</span></a>
-        </div>
-      </div>
-      <div class="rm-price__incl">
-        <h2>Your Entire Real Estate Growth Engine. Fully Managed.</h2>
-        <p class="rm-price__label">What&rsquo;s included</p>
-        <ul class="rm-incl">
-          {includedRows.map((r) => <li><CheckIcon /><div><strong>{r.t}</strong><p>{r.d}</p></div></li>)}
-        </ul>
-        <div class="rm-price__layer">
-          <strong>Powered by the Deepvine Intelligence Layer</strong>
-          <p>Every piece of content, engagement and captured lead informs your team&rsquo;s growing knowledge base and future marketing decisions.</p>
-        </div>
-      </div>
-      <div class="rm-price__cta rm-price__cta--after">
-        <a class="btn btn--dark" href={CALENDLY} target="_blank" rel="noopener" data-cta="pricing">{cta} <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
+  <RmOffer cta={cta} />
 
   <Founders
     eyebrow="Who you'll work with"
