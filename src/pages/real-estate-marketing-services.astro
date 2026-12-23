@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import RmOffer from '../components/RmOffer.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import { CALENDLY, SITE } from '../data/schema';
+import { rmFaq as faq } from '../data/rmFaq';
 
 const title = 'Real Estate Marketing Services & Growth Operations | Deepvine.AI';
 // Link preview card (what shows when the link is pasted in a text, DM or email). The file name carries a version so apps fetch the new picture.
@@ -98,15 +99,6 @@ const founderBios = {
 };
 
 // Answers are HTML: paragraphs, lists and bold. Styled under ".rm-page .faq__a" below.
-const faq = [
-  { q: "How much time will this require from my team?", a: "<p>Approximately 90 minutes of filming each month.</p><p>We handle research, scripting, editing, publishing, lead capture and reporting. Initial onboarding, approvals and occasional strategy discussions require some additional time.</p>" },
-  { q: "How much content will we receive?", a: "<p>One existing real estate client generates 70+ unique short-form videos and three long-form videos from approximately 90 minutes of filming each month.</p><p>Your package also includes 3 blogs a week. Production volume depends on your footage and strategy.</p>" },
-  { q: "What happens when someone expresses interest?", a: "<p>Deepvine automatically engages interested prospects through supported channels, collects their information and routes it into your CRM.</p><p>Your agents receive the available contact details, source, intent and timeline so they can follow up.</p>" },
-  { q: "Will Deepvine work with our existing CRM?", a: "<p>We integrate with Follow Up Boss and evaluate other CRM platforms for compatibility before you commit.</p><p>We confirm any required software and additional costs upfront.</p>" },
-  { q: "How will I know if it\u2019s working?", a: "<p>Every month, you receive two reports showing content performance, engagement, captured leads and which topics are generating inquiries where attribution is available.</p><p>You also see what we recommend for the following month and why.</p>" },
-  { q: "Do you guarantee leads, AI rankings or closed transactions?", a: "<p>No. Results depend on your market, competition, platform behavior and your team\u2019s sales follow-up.</p><p>We commit to managing your system, providing transparent reporting and continuously improving your strategy based on actual performance.</p>" },
-  { q: "Why not build this ourselves?", a: "<p>Running real estate marketing this way takes search research, content strategy, video editing, AI setup, automation, CRM integration and reporting, plus someone to manage all of it every week.</p><p>Deepvine brings those together in one managed service, so your team stays focused on selling real estate.</p>" },
-];
 ---
 <Base title={title} description={description} path="/real-estate-marketing-services/" ogImage={og} ogTitle={ogTitle} noindex minimal homeLink bodyClass="rm-page">
   <a slot="header-cta" class="btn btn--dark btn--sm" href={CALENDLY} target="_blank" rel="noopener" data-cta="header">

@@ -1,0 +1,54 @@
+---
+// Lead capture and CRM: how a comment on a video becomes a contact in the client's CRM.
+// Wording comes from the offer page (What's included, the lead flow and the FAQ answers). The example keyword is the one
+// the offer page uses. Nothing here shows sample data, so no illustrative-example note is needed.
+import RmSubPage from '../../components/RmSubPage.astro';
+import Faq from '../../components/Faq.astro';
+import { pickFaq } from '../../data/rmFaq';
+
+const steps = [
+  { t: 'A viewer raises a hand', d: 'Each video invites a response, for example: Comment \u201CSELL\u201D.' },
+  { t: 'An AI agent replies', d: 'Automatic replies to comments and DMs on supported channels.' },
+  { t: 'They land on your page', d: 'Two lead funnels of your choice, buyer or seller, each with its own landing page.' },
+  { t: 'The lead is in your CRM', d: 'Your agents receive the available contact details, source, intent and timeline so they can follow up.' },
+  { t: 'You see what drove it', d: 'Monthly reports show captured leads and which topics are generating inquiries, where attribution is available.' },
+];
+---
+<RmSubPage
+  slug="lead-capture"
+  title="Lead Capture & CRM for Real Estate Marketing | Deepvine.AI"
+  description="Buyer and seller lead funnels with automatic replies to comments and DMs. Leads are captured in your CRM so your agents can follow up."
+  eyebrow="Lead capture & CRM"
+  h1="Buyer and seller lead funnels."
+  h1b="Every lead lands in your CRM."
+  lead="This is how a comment on one of your videos becomes a contact your agents can call."
+>
+  <section class="rs-sec" aria-labelledby="rs-flow-h">
+    <div class="container">
+      <h2 id="rs-flow-h">From a comment to your CRM.</h2>
+      <ol class="rs-steps">
+        {steps.map((s) => <li><div><strong>{s.t}</strong><p>{s.d}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rs-sec rs-sec--tint" aria-labelledby="rs-crm-h">
+    <div class="container">
+      <h2 id="rs-crm-h">Your funnels. Your CRM.</h2>
+      <div class="rs-split">
+        <div class="rs-card">
+          <h3>Two lead funnels</h3>
+          <p>You choose them: buyer or seller. Each has its own landing page.</p>
+          <p>Replies to comments and DMs send prospects there automatically, on supported channels.</p>
+        </div>
+        <div class="rs-card rs-card--deep">
+          <h3>Your CRM, not ours</h3>
+          <p>We integrate with Follow Up Boss and evaluate other CRM platforms for compatibility before you commit.</p>
+          <p>We confirm any required software and additional costs upfront.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={pickFaq('interest', 'crm', 'guarantee')} eyebrow="Your questions. Answered." heading="Common questions" />
+</RmSubPage>

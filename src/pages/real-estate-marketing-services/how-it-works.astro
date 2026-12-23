@@ -1,0 +1,60 @@
+---
+// How it works: the monthly cycle, step by step. Wording comes from the offer page (Solution cards and FAQ answers).
+import RmSubPage from '../../components/RmSubPage.astro';
+import Faq from '../../components/Faq.astro';
+import CheckIcon from '../../components/CheckIcon.astro';
+import { pickFaq } from '../../data/rmFaq';
+
+const steps = [
+  { t: 'We research your market', d: 'AI-researched topics and scripts for your market. Not guesses.', img: 'rm-hiw-research', w: 440, h: 390, alt: 'A filming guide with a checklist' },
+  { t: 'You film for 90 minutes', d: 'One session a month, working from the topics and scripts we prepare.', photo: 'rm-biz-filming', alt: 'An agent being filmed in front of a home' },
+  { t: 'We edit and publish', d: 'We edit long and short form video, publish to six social media platforms and write 3 blogs a week.', img: 'rm-hiw-video', w: 440, h: 336, alt: 'A laptop showing a home video being edited' },
+  { t: 'AI agents capture the leads', d: 'AI agents answer comments and DMs on supported channels, send prospects to your landing pages and capture leads in your CRM.', img: 'rm-hiw-social', w: 440, h: 297, alt: 'Icons of six social media platforms' },
+  { t: 'You see what worked', d: 'Two monthly reports show what worked and set next month\u2019s strategy.', img: 'rm-hiw-reporting', w: 440, h: 330, alt: 'A laptop showing a performance report' },
+];
+const yours = ['About 90 minutes of filming each month', 'Onboarding, approvals and the occasional strategy conversation'];
+const ours = ['Research and scripting', 'Editing, long and short form', 'Publishing to six social media platforms', '3 blogs a week', 'Replies to comments and DMs on supported channels', 'Lead capture into your CRM', 'Two monthly reports'];
+---
+<RmSubPage
+  slug="how-it-works"
+  title="How It Works: Real Estate Marketing, Fully Managed | Deepvine.AI"
+  description="You film 90 minutes a month. Deepvine researches, edits, publishes to six social media platforms, replies to comments and DMs, and captures leads in your CRM."
+  eyebrow="How it works"
+  h1="You film 90 minutes a month."
+  h1b="We deliver the rest."
+  lead="Real estate marketing and social media, fully managed. Here is what happens every month."
+>
+  <section class="rs-sec" aria-labelledby="rs-steps-h">
+    <div class="container">
+      <h2 id="rs-steps-h">One month, five steps.</h2>
+      <ol class="rs-steps">
+        {steps.map((s) => (
+          <li>
+            <div><strong>{s.t}</strong><p>{s.d}</p></div>
+            {s.img
+              ? <img src={`/assets/img/${s.img}-440.webp`} srcset={`/assets/img/${s.img}-240.webp 240w, /assets/img/${s.img}-440.webp 440w`} sizes="(min-width:761px) 180px, 200px" width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" />
+              : <img class="rs-steps__photo" src={`/assets/img/${s.photo}.webp`} width="718" height="450" alt={s.alt} loading="lazy" decoding="async" />}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rs-sec rs-sec--tint" aria-labelledby="rs-parts-h">
+    <div class="container">
+      <h2 id="rs-parts-h">Who does what.</h2>
+      <div class="rs-split">
+        <div class="rs-card">
+          <h3>Your part</h3>
+          <ul>{yours.map((x) => <li><CheckIcon />{x}</li>)}</ul>
+        </div>
+        <div class="rs-card rs-card--deep">
+          <h3>Our part</h3>
+          <ul>{ours.map((x) => <li><CheckIcon />{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={pickFaq('time', 'content', 'working')} eyebrow="Your questions. Answered." heading="Common questions" />
+</RmSubPage>
