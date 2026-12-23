@@ -27,7 +27,8 @@ for (const f of fs.readdirSync('./src/content/blog').filter((f) => f.endsWith('.
 // https://astro.build/config
 // Unlisted pages (shared by direct link only): never in the sitemap. Each also sets noindex in its <Base> props.
 const UNLISTED = ['/commercial/', '/commission-recovery/', '/booked/', '/real-estate-marketing-services/', '/real-estate-marketing-services/pricing/',
-  '/real-estate-marketing-services/how-it-works/', '/real-estate-marketing-services/compare/', '/real-estate-marketing-services/lead-capture/'];
+  '/real-estate-marketing-services/how-it-works/', '/real-estate-marketing-services/compare/', '/real-estate-marketing-services/lead-capture/',
+  '/real-estate-marketing-services/proof/'];
 
 export default defineConfig({
   site: 'https://www.deepvine.ai',

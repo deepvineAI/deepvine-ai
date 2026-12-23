@@ -1,5 +1,5 @@
 ---
-// Frame for the short pages that sit under the real estate marketing offer (how it works, compare, lead capture).
+// Frame for the short pages that sit under the real estate marketing offer (how it works, compare, lead capture, proof).
 // Each is a second landing page for an ad sitelink: slim header with the booking button, a heading band, the page's own
 // content, links to its sister pages, a closing band, and the same on-page booking window as the offer page.
 // Unlisted like the offer page: served with noindex and kept out of the sitemap (astro.config.mjs).
@@ -25,6 +25,7 @@ const pages = [
   { slug: 'pricing', label: 'Pricing' },
   { slug: 'compare', label: 'Compare to an agency' },
   { slug: 'lead-capture', label: 'Lead capture & CRM' },
+  { slug: 'proof', label: 'See it in action' },
 ];
 const others = pages.filter((p) => p.slug !== slug);
 const og = `${SITE}/og/real-estate-marketing-services-v2.jpg`;
