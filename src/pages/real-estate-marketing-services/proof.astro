@@ -1,0 +1,116 @@
+---
+// Proof: real screens from one client's account, shown in the order a month runs.
+// The client stays anonymous. Every screenshot here is a masked copy: names, city, brokerage, office, site link, guest
+// names and the outside question tool are replaced with bracketed labels, and a guest's thumbnail is blurred. The
+// calendar is cropped to four days. The
+// unmasked originals are not in this repository and must never be added to it.
+// Captions describe what each screen shows. They make no results claim, and they do not mention paid ads.
+import RmSubPage from '../../components/RmSubPage.astro';
+import Faq from '../../components/Faq.astro';
+import { pickFaq } from '../../data/rmFaq';
+
+const shots = [
+  {
+    t: 'Your filming plan',
+    d: 'Hooks written word for word. Talking points for the long video, so you speak in your own words.',
+    img: 'rm-proof-plan', w: 1280, h: 782, ml: -112,
+    alt: 'A monthly filming plan: the long form video theme, the filming order in four steps and how the document is laid out.',
+    cap: 'One seller video: 12 hooks and 42 talking points for about 28 minutes on camera.',
+  },
+  {
+    t: 'Why each topic made the list',
+    d: 'Every topic shows the reason it was picked and the source behind it.',
+    img: 'rm-proof-why', w: 1287, h: 774, ml: -112,
+    alt: 'A research view listing why each topic was picked, each with a dated source, and the evidence behind the first topic.',
+    cap: 'This plan drew on last month\u2019s results, the team\u2019s own ideas and 137 audience questions.',
+  },
+  {
+    t: 'You approve before anything posts',
+    d: 'Deepvine messages you in Slack when the month is ready. You review each video and approve it.',
+    img: 'rm-proof-approve', w: 1375, h: 552, fade: true,
+    alt: 'An approval queue listing a month of videos by date with their keywords, and the details of one selected video.',
+    cap: 'A month of videos waiting for approval, with the keyword, post time and channels for each.',
+  },
+  {
+    t: 'Approved videos go on the calendar',
+    d: 'Each one is scheduled by day and time across your channels.',
+    img: 'rm-proof-schedule', w: 1010, h: 599, pw: 1010,
+    alt: 'A posting calendar showing four days, each with several posts scheduled by time across Facebook, Instagram, TikTok and YouTube.',
+    cap: 'Four days from one week of a client\u2019s posting calendar.',
+  },
+  {
+    t: 'You see what worked',
+    d: 'A live dashboard tracks views by channel, by format and by video, and ranks your top videos.',
+    img: 'rm-proof-dashboard', w: 1358, h: 750,
+    alt: 'A results dashboard: total views by channel over time, a table by channel and format, and the ten top videos ranked.',
+    cap: 'One client\u2019s dashboard, December 1 to 22.',
+  },
+];
+---
+<RmSubPage
+  slug="proof"
+  title="Inside the System: Real Estate Marketing, Fully Managed | Deepvine.AI"
+  description="Real screens from a live client: the monthly filming plan, the research behind each topic, the approval queue and the results dashboard. Client details are masked."
+  eyebrow="Inside the system"
+  h1="See what you get every month."
+  h1b="Real screens from a live client."
+  lead="From a mega team with 50+ agents and $2B+ in lifetime sales. Client details are masked."
+>
+  <section class="rs-sec" aria-labelledby="rp-h">
+    <div class="container">
+      <h2 id="rp-h">One month, start to finish.</h2>
+      <ol class="rp-list">
+        {shots.map((s, i) => (
+          <li>
+            <div class="rp-head">
+              <span class="rp-num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </div>
+            </div>
+            <figure class:list={['rp-shot', { 'rp-shot--fade': s.fade }]} style={`--nw:${s.w}px;--pw:${s.pw || 900}px;--ml:${s.ml || 0}px`}>
+              <div class="rp-shot__scroll" tabindex="0" role="group" aria-label={`${s.t}: screenshot`}>
+                <img src={`/assets/img/${s.img}.webp`} width={s.w} height={s.h} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </div>
+              <figcaption>
+                <span>{s.cap}</span>
+                <span class="rp-swipe">Swipe sideways to see the whole screen.</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <p class="rp-note">These are real screens from one client&rsquo;s account. Names, the city, the brokerage and guest details are replaced with bracketed labels. Your topics, volume and results depend on your market, footage and strategy.</p>
+    </div>
+  </section>
+
+  <Faq items={pickFaq('content', 'working', 'guarantee')} eyebrow="Your questions. Answered." heading="Common questions" />
+</RmSubPage>
+
+<style>
+  .rp-list{list-style:none;margin:0;padding:0}
+  .rp-list>li{padding:clamp(22px,2.6vw,36px) 0 clamp(26px,3.2vw,46px);border-top:1px solid var(--line)}
+  .rp-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,2.6vw,40px);align-items:center;margin-bottom:clamp(16px,2vw,26px)}
+  .rp-num{min-width:1.05em;font-size:clamp(40px,4.6vw,64px);font-weight:700;letter-spacing:-.05em;line-height:1;color:#24543b}
+  .rp-head h3{margin:0;font-size:clamp(19px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink);text-wrap:balance}
+  .rp-head p{margin:6px 0 0;max-width:40em;font-size:clamp(16px,1.25vw,18px);line-height:1.5;color:var(--muted)}
+
+  .rp-shot{margin:0;max-width:min(1180px,var(--nw));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -44px rgba(16,16,16,.45)}
+  .rp-shot__scroll{overflow-x:auto;background:#fff}
+  .rp-shot__scroll:focus-visible{outline:2px solid #24543b;outline-offset:-2px}
+  .rp-shot img{display:block;width:100%;height:auto}
+  .rp-shot--fade img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .rp-shot figcaption{display:flex;flex-wrap:wrap;gap:2px 14px;padding:11px 16px;border-top:1px solid var(--line);background:#f8f7f2;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+  .rp-swipe{display:none;color:var(--muted)}
+  .rp-note{margin:clamp(4px,.8vw,10px) 0 0;padding-top:clamp(18px,2vw,26px);border-top:1px solid var(--line);max-width:46em;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
+  /* Phones: a full desktop screenshot shrunk to the screen is unreadable, so show it larger and let it scroll sideways
+     inside its own frame. The page itself never scrolls sideways. */
+  @media (max-width:760px){
+    .rp-head{align-items:start}
+    .rp-shot{border-radius:12px}
+    .rp-shot img{width:var(--pw);max-width:none;margin-left:var(--ml)}
+    .rp-swipe{display:inline}
+  }
+</style>
